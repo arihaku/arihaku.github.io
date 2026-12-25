@@ -1,4 +1,4 @@
-const name = "oyako-v30";
+const name = "oyako-v31";
 const files = ["./","./index.html","./style.css","./app.js","./videos.json","./app.webmanifest","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
 files.push("./counting.html","./shapes.html","./colors.html","./privacy.html","./reading.css");
 self.addEventListener("install", event => event.waitUntil(caches.open(name).then(cache => cache.addAll(files))));

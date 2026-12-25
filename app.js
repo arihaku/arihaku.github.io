@@ -16,7 +16,7 @@ function matchesSearch(video,terms) {
   return terms.every(term=>comparable.some(field=>field.includes(term)));
 }
 const collections = {
-  "おやこポケット":["サイト内で見られるオリジナル動画","▸"],
+  "おやこチューブ":["サイト内で見られるオリジナル動画","▸"],
   "シナぷしゅch":["赤ちゃんと歌・ふれあい","♫"],
   "アンパンマン【アニメ公式】":["おはなし・ごっこ遊び","▤"],
   "しまじろうチャンネル":["ひらがな・数・生活習慣","あ"],
