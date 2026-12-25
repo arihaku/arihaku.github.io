@@ -1,0 +1,960 @@
+[
+  {
+    "id": "fN1Cyr0ZK9M",
+    "topic": "english",
+    "title": "英語で Hello!",
+    "channel": "Super Simple Songs",
+    "activity": "手を振ったり、手をたたいたりしながら「Hello!」と言ってみましょう。",
+    "age": "2–4歳",
+    "watch": "https://www.youtube.com/watch?v=fN1Cyr0ZK9M",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "まねっこあいさつ",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "向かい合って手を振り、「Hello!」と言う。",
+        "交代で好きなポーズをして、相手がまねをする。",
+        "ぬいぐるみや家族にも「Hello!」とあいさつする。"
+      ],
+      "prompt": "「Hello!」って、今度は小さな声で言ってみようか？",
+      "keywords": [
+        "あいさつ",
+        "手あそび"
+      ]
+    },
+    "language": "en",
+    "picture": 0,
+    "pictureLabel": "てを ふろう"
+  },
+  {
+    "id": "wuNoaCuz_Ds",
+    "topic": "kana",
+    "title": "ひらがなで遊ぼう",
+    "channel": "しまじろうチャンネル",
+    "activity": "お子さんの名前にあるひらがなを、絵本の中から探してみましょう。",
+    "age": "4–6歳",
+    "watch": "https://www.youtube.com/watch?v=wuNoaCuz_Ds",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "名前のひらがな探し",
+      "minutes": 5,
+      "ages": [
+        4,
+        5,
+        6
+      ],
+      "materials": "紙とえんぴつ",
+      "steps": [
+        "紙に子どもの名前をひらがなで書く。",
+        "好きな文字を一つ選び、指でなぞる。",
+        "絵本の表紙などから同じ文字を見つける。"
+      ],
+      "prompt": "この文字、ほかのところにもあるかな？",
+      "keywords": [
+        "あいうえお",
+        "文字",
+        "名前"
+      ]
+    },
+    "language": "ja",
+    "picture": 1,
+    "pictureLabel": "もじを さがそう"
+  },
+  {
+    "id": "m7lOyan13uw",
+    "topic": "numbers",
+    "title": "ドーナツを数えよう",
+    "channel": "しまじろうチャンネル",
+    "activity": "お皿にスプーンを並べ、一本ずつ指さしながら数えてみましょう。",
+    "age": "3–5歳",
+    "watch": "https://www.youtube.com/watch?v=m7lOyan13uw",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "スプーンを数えよう",
+      "minutes": 4,
+      "ages": [
+        3,
+        4,
+        5
+      ],
+      "materials": "スプーンとお皿",
+      "steps": [
+        "スプーンを三本並べる。",
+        "一本ずつ指さしながら数える。",
+        "一本増やしたり減らしたりして、もう一度数える。"
+      ],
+      "prompt": "もう一本置いたら、何本になるかな？",
+      "keywords": [
+        "算数",
+        "数える",
+        "数字"
+      ]
+    },
+    "language": "ja",
+    "picture": 2,
+    "pictureLabel": "ドーナツを かぞえよう"
+  },
+  {
+    "id": "Ixc4ajY2HJw",
+    "topic": "habits",
+    "title": "はみがきのうた",
+    "channel": "しまじろうチャンネル",
+    "activity": "鏡を見ながら、上の歯と下の歯を探してみましょう。",
+    "age": "2–4歳",
+    "watch": "https://www.youtube.com/watch?v=Ixc4ajY2HJw",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "鏡を見ながら歯みがき",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "materials": "鏡といつもの歯ブラシ",
+      "steps": [
+        "親子で鏡の前に並んで、にっこり笑う。",
+        "口を開けて、上の歯と下の歯を見つける。",
+        "いつものように歯をみがき、最後に保護者が確認する。"
+      ],
+      "prompt": "上の歯と下の歯、どっちから見てみようか？",
+      "keywords": [
+        "歯みがき",
+        "歯磨き",
+        "仕上げみがき"
+      ]
+    },
+    "language": "ja",
+    "picture": 3,
+    "pictureLabel": "はみがき しよう"
+  },
+  {
+    "id": "2iAu2j49Fe4",
+    "topic": "baby",
+    "title": "はじまりぷしゅ 2026",
+    "channel": "シナぷしゅch",
+    "language": "ja",
+    "activity": "赤ちゃんの声や動きに合わせて、ゆっくり手をたたいてみましょう。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=2iAu2j49Fe4",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "手拍子でこんにちは",
+      "minutes": 2,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "なし",
+      "steps": [
+        "おうちの人がゆっくり手をたたく。",
+        "目が合ったら、にっこり笑ってもう一度たたく。",
+        "赤ちゃんが声を出したり体を動かしたりしたら、まねをして応える。"
+      ],
+      "prompt": "こんにちは。もう一回、ぱちぱちしようか。",
+      "keywords": [
+        "赤ちゃん",
+        "シナプシュ",
+        "テレ東"
+      ]
+    },
+    "picture": 4,
+    "pictureLabel": "てを たたこう"
+  },
+  {
+    "id": "PkDfrVdCwCs",
+    "topic": "story",
+    "title": "アンパンマンが生まれた日",
+    "channel": "アンパンマン【アニメ公式】",
+    "language": "ja",
+    "activity": "好きなパンを描いて、パン屋さんごっこをしてみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=PkDfrVdCwCs",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "パン屋さんごっこ",
+      "minutes": 5,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "紙とクレヨン",
+      "steps": [
+        "紙に好きな形のパンを描く。",
+        "パン屋さん役とお客さん役を決める。",
+        "描いたパンでやり取りをして、役を交代する。"
+      ],
+      "prompt": "どんなパンを、だれに届けたい？",
+      "keywords": [
+        "アンパンマン",
+        "アニメ",
+        "おはなし"
+      ]
+    },
+    "picture": 5,
+    "pictureLabel": "パンの おはなし"
+  },
+  {
+    "id": "eMAAmivsXN4",
+    "topic": "habits",
+    "title": "キキと手の洗い方を学ぼう",
+    "channel": "BabyBus 日本語",
+    "language": "ja",
+    "activity": "手のひらや指の間を、親子で確かめながら洗いましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=eMAAmivsXN4",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "まねっこ手洗い",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "石けんとタオル",
+      "steps": [
+        "手をぬらして石けんをつける。",
+        "手のひら、手の甲、指の間を順番に洗う。",
+        "水で流してタオルでふく。"
+      ],
+      "prompt": "指の間にも泡がついたかな？",
+      "keywords": [
+        "ベビーバス",
+        "手洗い",
+        "生活"
+      ]
+    },
+    "picture": 6,
+    "pictureLabel": "てを あらおう"
+  },
+  {
+    "id": "eBVqcTEC3zQ",
+    "topic": "english",
+    "title": "One Little Finger",
+    "channel": "Super Simple Songs",
+    "language": "en",
+    "activity": "鼻や頭を指さして、英語で名前を言ってみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=eBVqcTEC3zQ",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "英語で体の名前",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "おうちの人が自分の鼻を指さして「nose」と言う。",
+        "次に、自分の頭を指さして「head」と言う。",
+        "お子さんが指さした場所の名前を英語で言ってみる。"
+      ],
+      "prompt": "Where is your nose? お鼻はどこかな？",
+      "keywords": [
+        "体",
+        "英語の歌",
+        "手遊び"
+      ]
+    },
+    "picture": 7,
+    "pictureLabel": "ゆびで さしてみよう"
+  },
+  {
+    "id": "hXxHonmYz6c",
+    "topic": "english",
+    "title": "Open Shut Them",
+    "channel": "Super Simple Songs",
+    "language": "en",
+    "activity": "手を開いたり閉じたりしながら「open」「shut」と言ってみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=hXxHonmYz6c",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "手を開いて、閉じて",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手を開いて「open」と言う。",
+        "手を握って「shut」と言う。",
+        "交代で合図を出し、相手は手を動かす。"
+      ],
+      "prompt": "Open! 次は開くかな、閉じるかな？",
+      "keywords": [
+        "反対",
+        "英語の歌",
+        "手遊び"
+      ]
+    },
+    "picture": 8,
+    "pictureLabel": "てを ひらこう"
+  },
+  {
+    "id": "hTqtGJwsJVE",
+    "topic": "english",
+    "title": "First Words & Songs",
+    "channel": "Ms Rachel",
+    "language": "en",
+    "activity": "ボールを転がしながら「ball」と声をかけてみましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=hTqtGJwsJVE",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "ボールをころころ",
+      "minutes": 4,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "やわらかいボール",
+      "steps": [
+        "ボールを見せて「ball」と言う。",
+        "床でボールをゆっくり転がす。",
+        "お子さんがボールを受け取ったら、もう一度「ball」と声をかける。"
+      ],
+      "prompt": "Ball! こっちまで転がってくるかな？",
+      "keywords": [
+        "ミスレイチェル",
+        "語りかけ",
+        "英単語"
+      ]
+    },
+    "picture": 9,
+    "pictureLabel": "ボールで あそぼう"
+  },
+  {
+    "id": "emy_SBGqLLA",
+    "topic": "english",
+    "title": "Wash Your Hands Song",
+    "channel": "CoComelon",
+    "language": "en",
+    "activity": "いつもの手洗いに、短い英語を取り入れてみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=emy_SBGqLLA",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "手洗いでひとこと英語",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "石けんとタオル",
+      "steps": [
+        "手を見せて「hands」と言う。",
+        "石けんをつけて手を洗いながら「wash」と言う。",
+        "手洗いが終わったら、お互いの手を見せ合う。"
+      ],
+      "prompt": "Clean hands! 手がきれいになったね。",
+      "keywords": [
+        "ココメロン",
+        "手洗い",
+        "生活英語"
+      ]
+    },
+    "picture": 10,
+    "pictureLabel": "えいごで てあらい"
+  },
+  {
+    "id": "GnVLJowv6eU",
+    "topic": "numbers",
+    "title": "Numberblocks で1から10まで",
+    "channel": "Numberblocks",
+    "language": "en",
+    "activity": "積み木を一つ、二つ、三つと並べて、英語でも数えてみましょう。",
+    "age": "4–6歳",
+    "watch": "https://www.youtube.com/watch?v=GnVLJowv6eU",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "積み木で数の階段",
+      "minutes": 5,
+      "ages": [
+        4,
+        5,
+        6
+      ],
+      "materials": "積み木やブロック",
+      "steps": [
+        "積み木を一つ置く。",
+        "隣に二つ、その隣に三つ並べる。",
+        "積み木を一つずつ指さしながら、英語でも数える。"
+      ],
+      "prompt": "Which has more? どっちが多いかな？",
+      "keywords": [
+        "ナンバーブロックス",
+        "英語の数字",
+        "算数"
+      ]
+    },
+    "picture": 11,
+    "pictureLabel": "つみきを かぞえよう"
+  },
+  {
+    "id": "aeQlnlMpizI",
+    "topic": "english",
+    "title": "The Hello Song",
+    "channel": "Dream English Kids",
+    "language": "en",
+    "activity": "家族やぬいぐるみに、手を振って「Hello!」とあいさつしましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=aeQlnlMpizI",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "手を振って Hello!",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "手を振って「Hello!」とあいさつする。",
+        "相手と向かい合い、交代であいさつする。",
+        "ぬいぐるみや家族にも「Hello!」と言ってみる。"
+      ],
+      "prompt": "Hello! 次はだれにあいさつしようか？",
+      "keywords": [
+        "ドリームイングリッシュ",
+        "あいさつ",
+        "体を動かす"
+      ]
+    },
+    "picture": 12,
+    "pictureLabel": "ハローって いってみよう"
+  },
+  {
+    "id": "oyako-donuts",
+    "source": "original",
+    "media": "donuts.mp4",
+    "topic": "numbers",
+    "title": "ドーナツを かぞえよう",
+    "picture": "donuts",
+    "pictureLabel": "ドーナツは いくつ？",
+    "channel": "おやこポケット",
+    "language": "ja",
+    "activity": "ドーナツが一つ増えるたびに、指を一本ずつ立ててみましょう。",
+    "age": "2–5歳",
+    "play": {
+      "name": "ドーナツを数えよう",
+      "minutes": 2,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "絵を指して、ひとつ、ふたつ、みっつと言う。",
+        "おうちにあるものを三つ並べる。",
+        "ひとつずつ指さして数える。"
+      ],
+      "prompt": "全部でいくつになったかな？",
+      "keywords": [
+        "オリジナル",
+        "数"
+      ]
+    }
+  },
+  {
+    "id": "oyako-shapes",
+    "source": "original",
+    "media": "shapes.mp4",
+    "topic": "numbers",
+    "title": "まる・さんかく・しかく",
+    "picture": "shapes",
+    "pictureLabel": "かたちを みつけよう",
+    "channel": "おやこポケット",
+    "language": "ja",
+    "activity": "丸、三角、四角を、指で空中に描いてみましょう。",
+    "age": "2–5歳",
+    "play": {
+      "name": "おうちで形探し",
+      "minutes": 2,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "画面に出てくる形を指でなぞる。",
+        "部屋の中で同じ形のものを一つ見つける。",
+        "見つけたものを指さして、形の名前を言う。"
+      ],
+      "prompt": "この部屋のどこに丸いものがあるかな？",
+      "keywords": [
+        "オリジナル",
+        "図形"
+      ]
+    }
+  },
+  {
+    "id": "oyako-kana-ri",
+    "source": "original",
+    "media": "kana-ri.mp4",
+    "topic": "kana",
+    "title": "「り」で はじまる ことば",
+    "picture": "kana-ri",
+    "pictureLabel": "「り」を さがそう",
+    "channel": "おやこポケット",
+    "language": "ja",
+    "activity": "「り」で始まる言葉を親子で探してみましょう。",
+    "age": "3–6歳",
+    "play": {
+      "name": "「り」から始まる言葉",
+      "minutes": 2,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "りんご、りす、りぼんの順に声に出す。",
+        "「り」の形を空中に指で描く。",
+        "ほかにも「り」で始まる言葉を探す。"
+      ],
+      "prompt": "「り」で始まるもの、ほかに何があるかな？",
+      "keywords": [
+        "オリジナル",
+        "ひらがな",
+        "りんご",
+        "りす",
+        "りぼん"
+      ]
+    }
+  },
+  {
+    "id": "oyako-wash-hands",
+    "source": "original",
+    "media": "wash-hands.mp4",
+    "topic": "habits",
+    "title": "てを きれいに あらおう",
+    "picture": "wash-hands",
+    "pictureLabel": "てあらい できるかな？",
+    "channel": "おやこポケット",
+    "language": "ja",
+    "activity": "手のひらや指の間を、石けんで丁寧に洗いましょう。",
+    "age": "2–6歳",
+    "play": {
+      "name": "親子で手洗い",
+      "minutes": 2,
+      "ages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "石けんと清潔なタオル",
+      "steps": [
+        "手を水でぬらして石けんをつける。",
+        "手のひら、手の甲、指の間、指先や手首まで丁寧に洗う。",
+        "水でよくすすいで、清潔なタオルでふく。"
+      ],
+      "prompt": "指の間もきれいになったかな？",
+      "keywords": [
+        "オリジナル",
+        "手洗い",
+        "石けん",
+        "生活習慣"
+      ]
+    }
+  },
+  {
+    "id": "oyako-balloons",
+    "source": "original",
+    "media": "balloons.mp4",
+    "topic": "english",
+    "title": "英語で色の名前を覚えよう",
+    "picture": "balloons",
+    "pictureLabel": "ふうせんの いろは？",
+    "channel": "おやこポケット",
+    "language": "en",
+    "activity": "風船の色を見ながら、英語で色の名前を言ってみましょう。",
+    "age": "2–6歳",
+    "play": {
+      "name": "英語で色探し",
+      "minutes": 2,
+      "ages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "赤いものを指さして「red」と言う。",
+        "黄色や青のものも探し、「yellow」「blue」と言う。",
+        "交代で色の名前を言い、相手がその色を探す。"
+      ],
+      "prompt": "Can you find something blue? 青いものはどこかな？",
+      "keywords": [
+        "オリジナル",
+        "色",
+        "カラー",
+        "ふうせん",
+        "red",
+        "yellow",
+        "blue"
+      ]
+    }
+  },
+  {
+    "id": "oyako-seed-story",
+    "source": "original",
+    "media": "seed-story.mp4",
+    "topic": "story",
+    "title": "たねから おはなへ",
+    "picture": "seed-story",
+    "pictureLabel": "ちいさな たねの おはなし",
+    "channel": "おやこポケット",
+    "language": "ja",
+    "activity": "小さな種が芽を出し、花が咲くまでを身ぶりで表してみましょう。",
+    "age": "2–5歳",
+    "play": {
+      "name": "種から花へ",
+      "minutes": 2,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "体を小さく丸めて、種になる。",
+        "両手を少しずつ上に伸ばし、芽が出る様子を表す。",
+        "手を大きく広げて、花が咲くまねをする。"
+      ],
+      "prompt": "どんな色のお花が咲いたかな？",
+      "keywords": [
+        "オリジナル",
+        "花",
+        "たね",
+        "植物",
+        "絵本"
+      ]
+    }
+  },
+  {
+    "id": "4vw1cL9LkEQ",
+    "topic": "story",
+    "title": "ヒカリの森の黒うさぎ まとめ60",
+    "channel": "シナぷしゅch",
+    "activity": "小さなうさぎの気持ちを、表情や動きから想像してみましょう。",
+    "age": "2–4歳",
+    "watch": "https://www.youtube.com/watch?v=4vw1cL9LkEQ",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "うさぎの耳ごっこ",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手を頭の上に当てて、うさぎの耳を作る。",
+        "耳をぴんと立てたり、そっと伏せたりする。",
+        "交代で動きをまねして、うさぎの気持ちを話す。"
+      ],
+      "prompt": "うさぎさん、何を見つけたのかな？",
+      "keywords": [
+        "うさぎ",
+        "切り絵",
+        "森"
+      ]
+    },
+    "language": "ja",
+    "picture": "bunny",
+    "pictureLabel": "うさぎの もり"
+  },
+  {
+    "id": "WfnD8otttIQ",
+    "topic": "baby",
+    "title": "ぷしゅにゅうのまいにち まとめ",
+    "channel": "シナぷしゅch",
+    "activity": "おうちにあるタオルで、見え隠れする遊びを楽しみましょう。",
+    "age": "2–3歳",
+    "watch": "https://www.youtube.com/watch?v=WfnD8otttIQ",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "タオルのかくれんぼ",
+      "minutes": 3,
+      "ages": [
+        2,
+        3
+      ],
+      "materials": "ハンドタオルとぬいぐるみ",
+      "steps": [
+        "ぬいぐるみをタオルの後ろに隠す。",
+        "タオルの端から、ぬいぐるみの顔を少しだけのぞかせる。",
+        "お子さんが見つけたら、タオルをどけて顔を見せる。"
+      ],
+      "prompt": "どこにいるかな？　あ、見つけたね！",
+      "keywords": [
+        "にゅう",
+        "タオル",
+        "いないいないばあ"
+      ]
+    },
+    "language": "ja",
+    "picture": "towels",
+    "pictureLabel": "タオルで あそぼう"
+  },
+  {
+    "id": "tR_85MOIb5U",
+    "topic": "habits",
+    "title": "えらいこっちゃで おかたづけ",
+    "channel": "しまじろうチャンネル",
+    "activity": "お気に入りのおもちゃを一つずつ、いつもの場所に戻してみましょう。",
+    "age": "2–3歳",
+    "watch": "https://www.youtube.com/watch?v=tR_85MOIb5U",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "おもちゃのおうち",
+      "minutes": 3,
+      "ages": [
+        2,
+        3
+      ],
+      "materials": "おもちゃと収納箱",
+      "steps": [
+        "片づけるおもちゃを一つ選ぶ。",
+        "おもちゃの置き場所まで一緒に運ぶ。",
+        "しまえたら、次のおもちゃを選ぶ。"
+      ],
+      "prompt": "このおもちゃのおうちは、どこかな？",
+      "keywords": [
+        "片付け",
+        "おかたづけ",
+        "収納"
+      ]
+    },
+    "language": "ja",
+    "picture": "tidy",
+    "pictureLabel": "おもちゃを しまおう"
+  },
+  {
+    "id": "_ujO5Tthhjo",
+    "topic": "habits",
+    "title": "ごはんのあとはトイレに行こう",
+    "channel": "しまじろうチャンネル",
+    "activity": "食事のあとの流れを、ぬいぐるみと一緒に確認してみましょう。",
+    "age": "2–3歳",
+    "watch": "https://www.youtube.com/watch?v=_ujO5Tthhjo",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "ごはんのあとのお約束",
+      "minutes": 3,
+      "ages": [
+        2,
+        3
+      ],
+      "materials": "ぬいぐるみ",
+      "steps": [
+        "ぬいぐるみにごはんを食べさせるまねをする。",
+        "「ごちそうさま」と言って、トイレの場所を一緒に確かめる。",
+        "ぬいぐるみと手を洗うまねをする。"
+      ],
+      "prompt": "ごちそうさまのあとは、どこに行こうか？",
+      "keywords": [
+        "トイレ",
+        "トイレトレーニング",
+        "食事"
+      ]
+    },
+    "language": "ja",
+    "picture": "toilet",
+    "pictureLabel": "トイレに いこう"
+  },
+  {
+    "id": "zM0eEq6KqQM",
+    "topic": "habits",
+    "title": "横断歩道を渡るときは手をつなごう",
+    "channel": "しまじろうチャンネル",
+    "activity": "紙に横断歩道を描いて、手をつなぐ練習をしましょう。",
+    "age": "3–5歳",
+    "watch": "https://www.youtube.com/watch?v=zM0eEq6KqQM",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "おうちで横断歩道ごっこ",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5
+      ],
+      "materials": "紙とクレヨン",
+      "steps": [
+        "紙に横断歩道を描く。",
+        "おうちの人と手をつなぎ、道の手前で止まるまねをする。",
+        "左右を見て、紙の上を指でゆっくり歩く。"
+      ],
+      "prompt": "道を渡る前に、何をしようか？",
+      "keywords": [
+        "交通安全",
+        "横断歩道",
+        "お散歩"
+      ]
+    },
+    "language": "ja",
+    "picture": "crossing",
+    "pictureLabel": "てを つなごう"
+  },
+  {
+    "id": "jYAWf8Y91hA",
+    "topic": "english",
+    "title": "I See Something Blue",
+    "channel": "Super Simple Songs",
+    "activity": "お部屋にある青いものを探して、英語で色を言ってみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=jYAWf8Y91hA",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "青いもの探し",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "おうちの人が青いものを指さして「blue」と言う。",
+        "お子さんと一緒に、ほかの青いものを探す。",
+        "交代で青いものを指さして、色を言う。"
+      ],
+      "prompt": "Can you find something blue? 青いもの、どこにあるかな？",
+      "keywords": [
+        "色",
+        "青",
+        "カラー"
+      ]
+    },
+    "language": "en",
+    "picture": "blue",
+    "pictureLabel": "あおを さがそう"
+  },
+  {
+    "id": "-jBfb33_KHU",
+    "topic": "english",
+    "title": "Put On Your Shoes",
+    "channel": "Super Simple Songs",
+    "activity": "お出かけの支度をしながら、靴の名前を英語で言ってみましょう。",
+    "age": "2–4歳",
+    "watch": "https://www.youtube.com/watch?v=-jBfb33_KHU",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "靴のペア探し",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "materials": "お子さんの靴とおうちの人の靴",
+      "steps": [
+        "玄関で靴を見せて「shoes」と言う。",
+        "左右の靴を組み合わせて、持ち主ごとに並べる。",
+        "自分の靴を選び、履くまねをする。"
+      ],
+      "prompt": "Where are your shoes? どれがきみのくつかな？",
+      "keywords": [
+        "靴",
+        "お出かけ",
+        "身支度"
+      ]
+    },
+    "language": "en",
+    "picture": "shoes",
+    "pictureLabel": "くつを はこう"
+  },
+  {
+    "id": "zXEq-QO3xTg",
+    "topic": "english",
+    "title": "The Animals On The Farm",
+    "channel": "Super Simple Songs",
+    "activity": "動物の名前を英語で言って、鳴き声をまねしてみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=zXEq-QO3xTg",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "牧場の音当てクイズ",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "動物の絵本",
+      "steps": [
+        "絵本で牛を探して「cow」と言う。",
+        "牛の鳴き声をまねして、どの動物か当ててもらう。",
+        "ほかの動物を選び、出題する人を交代する。"
+      ],
+      "prompt": "Which animal is it? 何の鳴き声かな？",
+      "keywords": [
+        "動物",
+        "牧場",
+        "鳴き声"
+      ]
+    },
+    "language": "en",
+    "picture": "farm",
+    "pictureLabel": "どうぶつの なきごえ"
+  }
+]

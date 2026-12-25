@@ -1,0 +1,1081 @@
+const $ = id => document.getElementById(id);
+const topics = {baby:["赤ちゃん・歌","♫"],story:["おはなし","▤"],english:["おうち英語","Aa"],kana:["ひらがな","あ"],numbers:["数・かたち","123"],habits:["生活習慣","✦"]};
+const filters = {all:["すべて"],...topics,favorites:["お気に入り"]};
+const shelfTitles = {baby:"あかちゃんの うた", story:"おはなし", english:"えいご", kana:"ひらがな", numbers:"かずと かたち", habits:"まいにちの したく"};
+const shelfPictures = {baby:4,story:5,english:0,kana:1,numbers:11,habits:3};
+function searchKey(text) {
+  return text.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0)-96));
+}
+function searchTerms(value) {
+  return searchKey(value).split(/[\s、,]+/).filter(Boolean);
+}
+function matchesSearch(video,terms) {
+  if (!terms.length) return true;
+  const fields = [video.title,video.channel,topics[video.topic][0],video.pictureLabel,video.play.name,...video.play.keywords];
+  const comparable = fields.map(field=>searchKey(field).replace(/\s+/g,""));
+  return terms.every(term=>comparable.some(field=>field.includes(term)));
+}
+const collections = {
+  "おやこポケット":["サイト内で見られるオリジナル動画","▸"],
+  "シナぷしゅch":["赤ちゃんと歌・ふれあい","♫"],
+  "アンパンマン【アニメ公式】":["おはなし・ごっこ遊び","▤"],
+  "しまじろうチャンネル":["ひらがな・数・生活習慣","あ"],
+  "BabyBus 日本語":["暮らしのルール","✦"],
+  "Super Simple Songs":["まねしやすい英語の歌","Aa"],
+  "Ms Rachel":["英語の語りかけ・身ぶり","Hi"],
+  "Dream English Kids":["体を動かす英語の歌","↟"],
+  "Numberblocks":["ブロックで学ぶ数と数え方","123"],
+  "CoComelon":["いつもの生活を英語の歌で","♪"]
+};
+const storageKey = "oyako-pocket-v1";
+const guideKey = "oyako-guide-seen-v1";
+let preferences;
+try { preferences = JSON.parse(localStorage.getItem(storageKey)); } catch {}
+preferences ??= {allowed:null, favorites:[], limit:null, day:"", opened:0};
+document.body.classList.toggle("child", Boolean(preferences.childMode));
+let videos = [];
+let filter = "all";
+let channelFilter = "";
+let answer = 0;
+let limitRefreshTimer;
+const today = () => new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo"}).format();
+function currentCheck(video) {
+  const age = Date.now() - Date.parse(video.embedCheckedAt);
+  return age >= 0 && age < 30 * 86400000;
+}
+function youtubeReady(video) {
+  return currentCheck(video) && video.embedVerified === true && typeof video.madeForKids === "boolean";
+}
+function canHandOver(video, allowYouTube = preferences.allowYouTube) {
+  return video.source === "original" || Boolean(allowYouTube && youtubeReady(video) && ["https:", "http:"].includes(location.protocol));
+}
+function boxReady(ids, allowYouTube = preferences.allowYouTube) {
+  return videos.filter(v => ids?.includes(v.id) && canHandOver(v, allowYouTube));
+}
+function permitted(video) {
+  return !preferences.childMode || Boolean(preferences.allowed?.includes(video.id) && canHandOver(video));
+}
+function renderChannels() {
+  const available = videos.filter(permitted);
+  const nodes = Object.entries(collections).flatMap(([name,[subtitle,symbol]],index) => {
+    const count = available.filter(video => video.channel === name).length;
+    if (!count || preferences.hiddenChannels?.includes(name)) return [];
+    const node = button("",()=>{
+      document.body.classList.remove("setup");
+      channelFilter = channelFilter === name ? "" : name;
+      filter = "all";
+      $("query").value = "";
+      $("age").value = "";
+      $("language").value = "";
+      render();
+      $("library-title").focus();
+      $("library-title").scrollIntoView({block:"nearest"});
+    },"channel channel-"+index);
+    node.setAttribute("aria-pressed",String(channelFilter === name));
+    const mark = element("span",symbol,"channel-mark");
+    mark.setAttribute("aria-hidden","true");
+    node.append(mark,element("strong",name),element("span",subtitle,"channel-description"),element("span",count+"本","channel-count"));
+    return node;
+  });
+  $("channels").replaceChildren(...nodes);
+  $("channels").parentElement.hidden = !available.length;
+}
+function renderToday() {
+  const choices = videos.filter(v=>permitted(v) && canHandOver(v));
+  const dateIndex = Math.floor(Date.parse(today()) / 86400000);
+  const pick = choices[dateIndex % choices.length];
+  $("today-card").hidden = !pick;
+  if (!pick) return;
+  $("today-title").textContent = pick.title;
+  $("today-detail").textContent = topics[pick.topic][0] + " ・ あそび " + pick.play.minutes + "分";
+  $("today-open").onclick = () => openCard(pick);
+}
+function save(next = preferences) {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(next));
+    return true;
+  } catch {
+    return false;
+  }
+}
+function updateWatchCount() {
+  const day = today();
+  const count = preferences.day === day ? preferences.opened : 0;
+  const limit = preferences.childMode && preferences.limit;
+  const finished = Boolean(limit && count >= limit);
+  $("counter").textContent = limit ? `きょう ${count} / ${limit} かい` : "";
+  const finishedTitle = $("limit-finished-title");
+  const focusWasOnFinished = document.activeElement === finishedTitle;
+  $("limit-finished").hidden = !finished;
+  $("shelf-summary").hidden = finished;
+  $("cards").hidden = finished;
+  $("category-nav").hidden = finished || $("category-nav").childElementCount < 2;
+  if (!finished && focusWasOnFinished) $("library-title").focus();
+
+  clearTimeout(limitRefreshTimer);
+  if (finished) {
+    const nextMidnight = Date.parse(day+"T00:00:00+09:00") + 86400000;
+    limitRefreshTimer = setTimeout(updateWatchCount, Math.max(1,nextMidnight-Date.now()));
+  }
+}
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function button(label, action, className) {
+  const node = element("button",label,className);
+  node.type = "button";
+  node.addEventListener("click",action);
+  return node;
+}
+async function json(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(path);
+  return res.json();
+}
+function renderSavedBoxes() {
+  const canResume = !preferences.childMode && boxReady(preferences.allowed).length > 0;
+  $("resume-box").hidden = !canResume;
+  if (canResume) $("resume-box").textContent = "「"+activeBasketName()+"」を渡す";
+  $("resume-box").classList.toggle("primary",canResume);
+  $("setup-hero").classList.toggle("primary",!canResume);
+  $("setup-hero").textContent = canResume ? "カード箱を編集" : "見せたい動画を選ぶ";
+
+  const items = [];
+  if (!preferences.childMode) {
+    for (const box of preferences.baskets ?? []) {
+      if (canResume && box.id === preferences.activeBasket) continue;
+      const count = boxReady(box.cards).length;
+      if (!count) continue;
+      const item = element("li", "");
+      item.append(button(`「${box.name}」を渡す（${count}枚）`,()=>{
+        const allowed = boxReady(box.cards).map(video=>video.id);
+        if (!allowed.length) return;
+        preferences.activeBasket = box.id;
+        preferences.allowed = allowed;
+        enterChildMode();
+      }));
+      items.push(item);
+    }
+  }
+  $("saved-box-list").replaceChildren(...items);
+  $("saved-boxes").hidden = !items.length;
+  if (!items.length) $("saved-boxes").open = false;
+}
+const quickPicks = new Set();
+function refreshQuickPicks() {
+  for (const toggle of $("home-picks").querySelectorAll("[data-pick]")) {
+    const saved = preferences.allowed?.includes(toggle.dataset.pick);
+    const selected = quickPicks.has(toggle.dataset.pick);
+    toggle.disabled = Boolean(saved);
+    toggle.setAttribute("aria-pressed",String(Boolean(saved || selected)));
+    toggle.textContent = saved ? "✓ 追加済み" : selected ? "✓ 選択中" : "＋ 選ぶ";
+    toggle.setAttribute("aria-label",toggle.dataset.label + (saved ? "はカード箱に追加済み" : selected ? "の選択を解除" : "を選ぶ"));
+    toggle.closest(".card").classList.toggle("picked",selected);
+  }
+  $("quick-review").hidden = !quickPicks.size;
+  $("quick-preview").textContent = `${quickPicks.size}枚を追加して確認`;
+}
+function renderHomeCards(playable) {
+  const cards = playable.map(video=>{
+    const card = renderVideoCard(video);
+    const pick = button("",()=>{
+      if (quickPicks.has(video.id)) quickPicks.delete(video.id);
+      else quickPicks.add(video.id);
+      refreshQuickPicks();
+    },"pick-button");
+    pick.dataset.pick = video.id;
+    pick.dataset.label = video.pictureLabel;
+    card.querySelector(".actions").replaceChildren(pick);
+    card.querySelector(".meta").textContent = topics[video.topic][0];
+    return card;
+  });
+  $("home-picks").replaceChildren(...cards);
+  refreshQuickPicks();
+}
+$("quick-clear").onclick = ()=>{
+  quickPicks.clear();
+  refreshQuickPicks();
+  $("home-picks-title").scrollIntoView({block:"nearest"});
+};
+$("quick-preview").onclick = ()=>{
+  if (!quickPicks.size || preferences.childMode) return;
+  openParent();
+  const draft = basketDrafts[draftIndex];
+  draft.cards = [...new Set([...draft.cards,...quickPicks])];
+  renderBasketChoices();
+  previewBasket();
+};
+function render() {
+  document.body.classList.toggle("child", Boolean(preferences.childMode));
+  renderToday();
+  renderChannels();
+  $("home-return").hidden = !preferences.childMode && document.body.classList.contains("setup");
+  $("settings").hidden = Boolean(preferences.childMode);
+  $("history-open").hidden = Boolean(preferences.childMode);
+  const catalogFailed = !$("catalog-error").hidden;
+  $("home-library").hidden = catalogFailed || Boolean(preferences.childMode);
+  const playable = videos.filter(v=>canHandOver(v));
+  renderHomeCards(preferences.childMode ? [] : playable);
+  $("home-availability").textContent = "絵を押して動画を確認。「選ぶ」でカード箱に追加。";
+  $("guide-start").disabled = catalogFailed;
+  renderWeekday();
+  $("setup-hero").disabled = catalogFailed;
+  $("settings").disabled = catalogFailed;
+  $("browse-library").hidden = catalogFailed;
+  renderSavedBoxes();
+  $("library-title").textContent = preferences.childMode ? activeBasketName() : channelFilter || "動画カード一覧";
+  $("clear-channel").hidden = !channelFilter;
+  $("filters").replaceChildren(...Object.entries(filters).map(([key,[label]])=>{
+    const node = button(label,()=>{filter=key;render();$("filters").querySelector('[aria-pressed=true]').focus();});
+    node.setAttribute("aria-pressed",filter===key);
+    return node;
+  }));
+  const terms = searchTerms($("query").value);
+  const matches = videos.filter(v =>
+    permitted(v) &&
+    (!channelFilter || channelFilter===v.channel) &&
+    (!$("language").value || $("language").value===v.language) &&
+    (!$("age").value || v.play.ages.includes(Number($("age").value))) &&
+    (filter==="all" || filter===v.topic || (filter==="favorites" && preferences.favorites.includes(v.id))) &&
+    matchesSearch(v,terms)
+  );
+  const shelves = [];
+  const shortcuts = [];
+  for (const [key,title] of Object.entries(shelfTitles)) {
+    const entries = matches.filter(video => video.topic === key);
+    if (!entries.length) continue;
+    const label = preferences.childMode ? title : topics[key][0];
+    const {section,heading} = buildShelf(entries,key,label);
+    shelves.push(section);
+    const shortcut = button("",()=>{
+      heading.focus({preventScroll:true});
+      section.scrollIntoView({block:"start"});
+    },"category-link");
+    shortcut.setAttribute("aria-label",label+"のカード（"+entries.length+"枚）");
+    const mark = element("span","","picture category-picture art-"+shelfPictures[key]);
+    mark.setAttribute("aria-hidden","true");
+    shortcut.append(mark,element("span",label));
+    shortcuts.push(shortcut);
+  }
+  $("cards").replaceChildren(...shelves);
+  $("cards").classList.toggle("compact-shelf", Boolean(preferences.childMode && matches.length<=6));
+  $("category-nav").replaceChildren(...shortcuts);
+  $("shelf-summary").textContent = preferences.childMode ? "みたい どうがの えを おしてね。" : matches.length+"枚のカード";
+  if (!matches.length) $("cards").append(element("p",
+    preferences.childMode && !videos.some(permitted) ? "みられる どうがが ないよ。おうちの ひとを よんでね。" : "条件に合うカードがありません。"));
+  updateWatchCount();
+}
+function buildShelf(entries,key,label,preview = false) {
+  const section = element("section","","shelf-group"+(entries.length>2 ? " shelf-wide" : ""));
+  const prefix = preview ? "preview-" : "";
+  section.id = prefix+"shelf-"+key;
+  const heading = element("h3",label,"shelf-title");
+  heading.id = prefix+"heading-"+key;
+  heading.tabIndex = -1;
+  section.setAttribute("aria-labelledby",heading.id);
+  const grid = element("div","","shelf-grid");
+  grid.append(...entries.map(video=>renderVideoCard(video,preview)));
+  section.append(heading,grid);
+  return {section,heading};
+}
+function renderVideoCard(v,preview = false) {
+  const childView = preferences.childMode || preview;
+  const card = element("article","","card");
+  const cover = button("",()=>openCard(v,preview),"cover-button");
+  if (!childView && !canHandOver(v)) cover.classList.add("external-card");
+  const drawing = element("span","","picture art-"+v.picture);
+  drawing.setAttribute("aria-hidden","true");
+  cover.append(drawing,element("span",v.pictureLabel,"cover-name"));
+  cover.setAttribute("aria-label",v.pictureLabel+(childView ? "、どうがを みる" : "のカードを開く"));
+  card.append(cover);
+  if (childView) return card;
+
+  const actions = element("div","","actions");
+  const favorite = button("お気に入り",()=>{
+    preferences.favorites = preferences.favorites.includes(v.id) ?
+      preferences.favorites.filter(id=>id!==v.id) : [...preferences.favorites,v.id];
+    save();
+    if (filter==="favorites") {
+      render();
+      $("filters").querySelector('[aria-pressed=true]').focus();
+    } else favorite.setAttribute("aria-pressed",preferences.favorites.includes(v.id));
+  });
+  favorite.setAttribute("aria-pressed",preferences.favorites.includes(v.id));
+  favorite.setAttribute("aria-label",v.title+"をお気に入りにする");
+  actions.append(favorite);
+  const source = canHandOver(v) ? "ここで再生" : "公式 YouTube";
+  card.append(element("p",source+" ・ "+v.channel,"meta"),actions);
+  return card;
+}
+function openCard(video,preview = false) {
+  if (!permitted(video) || (preview && !canHandOver(video,$("include-youtube").checked))) return;
+  const add = $("viewer-add");
+  add.hidden = preferences.childMode || preview;
+  add.textContent = canHandOver(video) ? "今のカード箱に追加" : "カード箱の下書きに追加";
+  add.onclick = add.hidden ? null : () => chooseVideoInOrganizer(video);
+  $("dialog-picture").className = "picture dialog-picture art-"+video.picture;
+  $("video-title").textContent = video.pictureLabel;
+  $("video-source").textContent = video.title+" · "+video.channel;
+  $("activity-title").textContent = video.play.name;
+  $("activity").textContent = video.activity;
+  $("materials").textContent = "用意するもの：" + video.play.materials + " ／ あそびの目安：" + video.play.minutes + "分";
+  $("steps").replaceChildren(...video.play.steps.map(step => element("li",step)));
+  $("prompt").textContent = "声のかけ方：「" + video.play.prompt + "」";
+  $("print").onclick = () => window.print();
+  const completed = $("complete");
+  function renderCompletion() {
+    const done = preferences.played?.[video.id] === today();
+    completed.setAttribute("aria-pressed",String(done));
+    completed.textContent = done ? "今日の遊びを記録済み" : "遊んだことを記録する";
+  }
+  renderCompletion();
+  completed.onclick = () => {
+    preferences.played ??= {};
+    if (preferences.played[video.id] === today()) delete preferences.played[video.id];
+    else preferences.played[video.id] = today();
+    save();
+    renderCompletion();
+  };
+  const returnToCards = preferences.childMode || preview;
+  renderPlayback(video,returnToCards);
+  if (!$("viewer").open) $("viewer").showModal();
+  if (returnToCards) $("watch").querySelector("button")?.click();
+}
+let nextTimer;
+function stopNext() {
+  clearInterval(nextTimer);
+  $("next-countdown").hidden = true;
+}
+function renderHistory() {
+  const since = new Date(Date.parse(today())-29*86400000).toISOString().slice(0,10);
+  const days = new Map();
+  for (const item of preferences.history ?? []) {
+    if (item.day < since) continue;
+    if (!days.has(item.day)) days.set(item.day,[]);
+    days.get(item.day).push(videos.find(v=>v.id===item.id)?.pictureLabel ?? "配信終了の動画");
+  }
+  const list = $("history-list");
+  list.replaceChildren();
+  for (const [day,items] of days) {
+    const group = element("details","");
+    group.append(element("summary",day.replaceAll("-","/")+"　"+items.length+"回"));
+    const rows = element("ul","");
+    rows.append(...items.map(title=>element("li",title)));
+    group.append(rows);
+    list.append(group);
+  }
+  if (!days.size) list.append(element("p","視聴履歴はまだありません。"));
+  $("history-clear").hidden = !days.size;
+}
+$("history-open").onclick = ()=>{
+  renderHistory();
+  $("history").showModal();
+};
+$("history-close").onclick = ()=>$("history").close();
+$("history-clear").onclick = ()=>{
+  if (!window.confirm("視聴履歴を消去しますか？ 今日の視聴回数はそのままです。")) return;
+  if (!save({...preferences,history:[]})) return;
+  preferences.history = [];
+  renderHistory();
+};
+function showPlaybackNavigation(video) {
+  const sequence = Object.keys(shelfTitles).flatMap(key=>videos.filter(v=>v.topic===key && permitted(v)));
+  const current = sequence.indexOf(video);
+  const previous = sequence[current-1];
+  const next = sequence[current+1];
+  $("play-nav").hidden = false;
+  for (const [id,entry] of [["previous-card",previous],["repeat-card",video],["next-card",next]]) {
+    $(id).hidden = !entry;
+    $(id).onclick = entry ? ()=>openCard(entry) : null;
+  }
+  return next;
+}
+function renderPlayback(video,returnToCards) {
+  stopNext();
+  $("play-nav").hidden = true;
+  const player = $("player");
+  const watch = $("watch");
+  const viewer = $("viewer");
+  player.replaceChildren();
+  watch.replaceChildren();
+  viewer.classList.remove("watching");
+
+  function canStartPlayback() {
+    if (preferences.childMode && preferences.limit && preferences.day === today() && preferences.opened >= preferences.limit) {
+      watch.replaceChildren(element("p","きょうの どうがは おしまい。また あした みようね。"));
+      return false;
+    }
+    return true;
+  }
+  function countChildPlayback() {
+    if (!preferences.childMode) return;
+    const day = today();
+    if (preferences.day !== day) Object.assign(preferences,{day,opened:0});
+    preferences.opened++;
+    const history = preferences.history ?? [];
+    const from = new Date(Date.parse(day)-29*86400000).toISOString().slice(0,10);
+    preferences.history = [{day,id:video.id},...history.filter(item=>item.day>=from)];
+    save();
+    updateWatchCount();
+    if (!$("limit-finished").hidden) $("play-nav").hidden = true;
+  }
+
+  if (video.source === "original") {
+    watch.append(button("▶ どうがを みる", () => {
+      if (!canStartPlayback()) return;
+      const film = document.createElement("video");
+      film.controls = true;
+      film.playsInline = true;
+      film.disablePictureInPicture = true;
+      film.setAttribute("aria-label",video.title);
+      film.src = video.media;
+      film.addEventListener("playing", () => {
+        if (viewer.open && player.firstElementChild === film) countChildPlayback();
+      }, {once:true});
+      film.addEventListener("ended", () => {
+        if (!viewer.open || player.firstElementChild !== film) return;
+        if (returnToCards) {
+          if (preferences.childMode && preferences.autoNext && next?.source === "original" && $("limit-finished").hidden) {
+            let seconds = 5;
+            $("next-countdown").hidden = false;
+            $("next-message").textContent = `あと ${seconds} びょうで つぎの どうが`;
+            nextTimer = setInterval(()=>{
+              if (!viewer.open || document.hidden) return stopNext();
+              seconds--;
+              if (seconds === 0) return openCard(next);
+              $("next-message").textContent = `あと ${seconds} びょうで つぎの どうが`;
+            },1000);
+            return;
+          }
+          viewer.close();
+          return;
+        }
+        renderPlayback(video,false);
+        $("activity-title").focus();
+      }, {once:true});
+      film.addEventListener("error", () => {
+        watch.replaceChildren(element("p","どうがが うつらないよ。カードに もどって、もういちど おしてね。"));
+      }, {once:true});
+      player.replaceChildren(film);
+      const next = preferences.childMode ? showPlaybackNavigation(video) : null;
+      viewer.classList.add("watching");
+      watch.replaceChildren();
+      viewer.scrollTop = 0;
+      film.play().catch(() => { if (film.isConnected && !film.error) watch.textContent = "▶ をおしてね。"; });
+    }, "primary"));
+    return;
+  }
+  const checked = currentCheck(video);
+  const eligible = youtubeReady(video);
+  const hasOrigin = ["https:","http:"].includes(location.protocol);
+  if (eligible && hasOrigin) {
+    const start = button("▶ どうがを みる", () => {
+      if (!canStartPlayback()) return;
+      const frame = document.createElement("iframe");
+      frame.title = video.title+"（YouTube）";
+      frame.allowFullscreen = true;
+      frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.src = "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(video.id)+"?playsinline=1&autoplay=1&rel=0";
+      player.replaceChildren(frame);
+      if (preferences.childMode) showPlaybackNavigation(video);
+      countChildPlayback();
+      viewer.classList.add("watching");
+      watch.replaceChildren(element("p","どうがが うつらないときは「カードにもどる」を おしてね。","helper"));
+      viewer.scrollTop = 0;
+      frame.focus();
+    }, "primary");
+    watch.append(start);
+    return;
+  }
+
+  let message = "この どうがは じゅんびちゅうだよ。";
+  if (!preferences.childMode) {
+    if (eligible) message = "このプレビューでは、YouTube 動画は別のタブで開きます。";
+    else if (checked) message = "この動画は現在、カード内では再生できません。";
+    else message = "このサイトで再生できるか確認中です。";
+  } else if (checked) message = "この どうがは いま ここでは みられないよ。";
+  watch.append(element("p", message, "helper"));
+  if (preferences.childMode) return;
+  const link = element("a","YouTube の公式動画を開く（別のタブ）");
+  link.href = video.watch;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  watch.append(link);
+}
+
+const starterBaskets = [
+  {name:"はじめての数とかたち", ids:["oyako-donuts","oyako-shapes"]},
+  {name:"ことばと色", ids:["oyako-kana-ri","oyako-balloons"]},
+  {name:"くらしと自然", ids:["oyako-wash-hands","oyako-seed-story"]},
+  {name:"朝のしたく", ids:["2iAu2j49Fe4","Ixc4ajY2HJw","eMAAmivsXN4"]},
+  {name:"英語で手遊び", ids:["fN1Cyr0ZK9M","eBVqcTEC3zQ","hXxHonmYz6c"]},
+  {name:"ひらがなと数", ids:["wuNoaCuz_Ds","m7lOyan13uw","GnVLJowv6eU"]}
+];
+let basketDrafts = [];
+let draftIndex = 0;
+let openedBasketState = "";
+function basketState() {
+  const boxes = basketDrafts.map(box=>({...box,cards:[...box.cards].sort()}));
+  const limit = $("limit").validity.badInput ? "invalid" : $("limit").value;
+  return JSON.stringify([boxes,$("include-youtube").checked,limit,$("auto-next").checked]);
+}
+function activeBasketName() {
+  return preferences.baskets?.find(box => box.id === preferences.activeBasket)?.name || "わが家のカード箱";
+}
+function previewBasket() {
+  const draft = basketDrafts[draftIndex];
+  const ready = boxReady(draft.cards,$("include-youtube").checked);
+  if (!ready.length) return;
+  const shelves = [];
+  for (const [key,title] of Object.entries(shelfTitles)) {
+    const entries = ready.filter(video=>video.topic===key);
+    if (entries.length) shelves.push(buildShelf(entries,key,title,true).section);
+  }
+  const limit = $("limit").valueAsNumber;
+  const count = preferences.day===today() ? preferences.opened : 0;
+  $("preview-basket-name").textContent = draft.name;
+  $("preview-watch-count").textContent = $("limit").validity.valid && limit ? `今日の視聴：${count}回 / 上限${limit}回` : "";
+  $("preview-cards").replaceChildren(...shelves);
+  $("preview-handoff").textContent = `${ready.length}枚を子どもに渡す`;
+  $("handoff-preview").showModal();
+  $("handoff-preview").scrollTop = 0;
+}
+function updateBasketCount() {
+  const count = basketDrafts[draftIndex].cards.length;
+  const ready = boxReady(basketDrafts[draftIndex].cards, $("include-youtube").checked).length;
+  $("basket-count").textContent = count ? "選択中 "+count+"枚 ・ お子さんに渡せるのは "+ready+"枚" : "見せたい動画を選んでください。";
+  $("draft-choice-count").textContent = count > ready ? "（選択中 "+(count-ready)+"枚）" : "";
+  $("show-handoff-preview").hidden = ready === 0;
+  $("open-print").hidden = ready === 0;
+  $("handoff").disabled = ready === 0;
+  $("handoff").textContent = ready ? ready+"枚を子どもに渡す" : "こども画面を開く";
+}
+function renderBasket() {
+  const draft = basketDrafts[draftIndex];
+  $("basket-select").replaceChildren(...basketDrafts.map((box,index) => {
+    const option = element("option",box.name);
+    option.value = String(index);
+    return option;
+  }));
+  $("basket-select").value = String(draftIndex);
+  $("basket-name").value = draft.name;
+  renderBasketChoices();
+}
+function renderBasketChoices() {
+  const draft = basketDrafts[draftIndex];
+  const allowYouTube = $("include-youtube").checked;
+  const terms = searchTerms($("basket-query").value);
+  const matches = videos.filter(video=>matchesSearch(video,terms));
+  const ready = matches.filter(video=>canHandOver(video,allowYouTube));
+  const readyIds = new Set(ready.map(video=>video.id));
+  const later = matches.filter(video=>!readyIds.has(video.id));
+  $("basket-search-status").textContent = terms.length
+    ? (matches.length ? `検索結果：${matches.length}件` : "条件に合う動画はありません。") : "";
+  $("ready-choices").hidden = Boolean(terms.length && !ready.length);
+  $("ready-choices").replaceChildren(...renderChoiceGroups(ready,draft));
+  if (!ready.length) $("ready-choices").append(element("p","今すぐ渡せる動画はありません。","helper"));
+  $("draft-choices").hidden = !later.length;
+  $("draft-choice-list").replaceChildren(...renderChoiceGroups(later,draft));
+  updateBasketCount();
+}
+function renderChoiceGroups(entries,draft) {
+  const groups = [];
+  for (const [topic,[name]] of Object.entries(topics)) {
+    const members = entries.filter(video=>video.topic===topic);
+    if (!members.length) continue;
+    const group = element("fieldset","","choice-group");
+    const boxes = [];
+    const toggle = button("",()=>{
+      const add = !boxes.every(input=>input.checked);
+      for (const input of boxes) input.checked = add;
+      changed();
+    },"group-toggle");
+    function changed() {
+      const groupIds = new Set(boxes.map(input=>input.value));
+      const otherCards = draft.cards.filter(id=>!groupIds.has(id));
+      draft.cards = [...otherCards,...boxes.filter(input=>input.checked).map(input=>input.value)];
+      $("basket-message").textContent = "";
+      syncGroup();
+      updateBasketCount();
+    }
+    function syncGroup() {
+      const all = boxes.every(input=>input.checked);
+      toggle.textContent = all ? "すべて外す" : "すべて選ぶ";
+      toggle.setAttribute("aria-label", name+"のカードを"+toggle.textContent);
+    }
+    group.append(element("legend",name),toggle);
+    for (const video of members) {
+      const label = element("label","","choice-option");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = video.id;
+      input.checked = draft.cards.includes(video.id);
+      input.addEventListener("change",changed);
+      boxes.push(input);
+      const copy = element("span","","choice-copy");
+      const status = video.source === "original" ? "サイト内で再生できます" : canHandOver(video, true) ? "サイト内で再生できる YouTube 動画" : "サイト内での再生は準備中";
+      copy.append(element("strong",video.pictureLabel),element("small",video.channel+" ・ "+status));
+      const illustration = element("span","","picture choice-picture art-"+video.picture);
+      illustration.setAttribute("aria-hidden","true");
+      label.append(input,illustration,copy);
+      group.append(label);
+    }
+    syncGroup();
+    groups.push(group);
+  }
+  return groups;
+}
+function renderBasketPresets() {
+  const allowYouTube = $("include-youtube").checked;
+  const presets = starterBaskets.flatMap(preset=>{
+    const ids = boxReady(preset.ids,allowYouTube).map(video=>video.id);
+    if (!ids.length) return [];
+    return [button(preset.name+"（"+ids.length+"枚）",()=>{
+      const draft = basketDrafts[draftIndex];
+      const added = ids.filter(id=>!draft.cards.includes(id));
+      draft.cards.push(...added);
+      renderBasketChoices();
+      $("basket-message").textContent = added.length ? added.length+"枚を追加しました。" : "この組み合わせの動画はすでに選ばれています。";
+    },"preset")];
+  });
+  $("basket-presets").replaceChildren(...presets);
+  $("preset-section").hidden = !presets.length;
+}
+function showOrganizer() {
+  $("parent-title").textContent = "カード箱の設定";
+  $("parent-close").textContent = "編集を閉じる";
+  $("gate").hidden = true;
+  $("controls").hidden = false;
+  $("basket-save-error").hidden = true;
+  const validIds = new Set(videos.map(video=>video.id));
+  // Earlier versions stored a single allowlist directly in preferences.
+  const boxes = preferences.baskets?.length ? preferences.baskets : [
+    {id:"first",name:"わが家のカード箱",cards:preferences.allowed ?? []}
+  ];
+  basketDrafts = boxes.map(box=>({...box,cards:box.cards.filter(id=>validIds.has(id))}));
+  draftIndex = Math.max(0,basketDrafts.findIndex(box=>box.id===preferences.activeBasket));
+  $("basket-message").textContent = "";
+  $("basket-query").value = "";
+  $("include-youtube").checked = preferences.allowYouTube === true;
+  $("youtube-settings").hidden = !videos.some(v=>v.source !== "original" && canHandOver(v,true));
+  $("limit").value = preferences.limit ?? "";
+  updateLimitButtons();
+  $("auto-next").checked = Boolean(preferences.autoNext);
+  openedBasketState = basketState();
+  $("draft-choices").open = false;
+  renderBasketPresets();
+  renderBasket();
+  $("basket-select").focus();
+}
+$("basket-select").addEventListener("change",()=>{
+  draftIndex = Number($("basket-select").value);
+  $("basket-message").textContent = "";
+  renderBasket();
+});
+$("basket-name").addEventListener("input",()=>{
+  const name = $("basket-name").value.trim() || "わが家のカード箱";
+  basketDrafts[draftIndex].name = name;
+  $("basket-select").options[draftIndex].textContent = name;
+});
+$("basket-new").addEventListener("click",()=>{
+  draftIndex = basketDrafts.length;
+  basketDrafts.push({id:crypto.randomUUID(),name:"カード箱 "+(draftIndex+1),cards:[]});
+  $("basket-message").textContent = "";
+  renderBasket();
+  $("basket-name").select();
+});
+function openParent() {
+  if (preferences.childMode || !videos.length) return;
+  $("parent").showModal();
+  showOrganizer();
+}
+function chooseVideoInOrganizer(video) {
+  $("viewer").close();
+  openParent();
+  const draft = basketDrafts[draftIndex];
+  const alreadySelected = draft.cards.includes(video.id);
+  if (!alreadySelected) {
+    draft.cards.push(video.id);
+    renderBasketChoices();
+  }
+  const draftOnly = !canHandOver(video,$("include-youtube").checked);
+  $("draft-choices").open = draftOnly;
+  const title = `「${video.pictureLabel}」`;
+  $("basket-message").textContent = alreadySelected
+    ? `${title}はすでにこのカード箱で選ばれています。`
+    : `${title}を${draftOnly ? "下書きに" : "編集中のカード箱に"}追加しました。内容を確認して保存してください。`;
+}
+function showParentGate() {
+  $("parent-title").textContent = "保護者の確認";
+  $("parent-close").textContent = "カード箱に戻る";
+  const a = 4 + Math.floor(Math.random()*6), b = 3 + Math.floor(Math.random()*7);
+  answer = a+b;
+  $("challenge").textContent = `${a} ＋ ${b}`;
+  $("gate").reset();
+  $("gate-error").textContent = "";
+  $("gate").hidden = false;
+  $("controls").hidden = true;
+  $("parent").showModal();
+  $("answer").focus();
+}
+$("gate").addEventListener("submit",event=>{
+  event.preventDefault();
+  if (Number($("answer").value.normalize("NFKC"))!==answer) {
+    $("gate-error").textContent = "計算の答えをもう一度ご確認ください。";
+    $("answer").select();
+    return;
+  }
+  $("parent").close();
+  enterHome();
+});
+function resetLibraryFilters() {
+  filter = "all";
+  $("query").value = $("age").value = $("language").value = "";
+  channelFilter = "";
+}
+function showHome(message = "") {
+  document.body.classList.add("setup");
+  $("home-status").textContent = message;
+  resetLibraryFilters();
+  render();
+  $("home-title").focus();
+  window.scrollTo(0,0);
+}
+function enterHome() {
+  preferences.childMode = false;
+  save();
+  showHome();
+}
+function returnHome(event) {
+  event.preventDefault();
+  if (preferences.childMode) showParentGate();
+  else enterHome();
+}
+function showChildMode() {
+  resetLibraryFilters();
+  render();
+  $("library-title").focus();
+  window.scrollTo(0,0);
+}
+function enterChildMode() {
+  quickPicks.clear();
+  preferences.childMode = true;
+  save();
+  showChildMode();
+}
+function saveBasket(handToChild) {
+  const error = $("basket-save-error");
+  error.hidden = true;
+  if (!$("limit").checkValidity()) {
+    $("handoff-preview").close();
+    $("limit").reportValidity();
+    return;
+  }
+  const draft = basketDrafts[draftIndex];
+  const allowYouTube = $("include-youtube").checked;
+  const allowed = boxReady(draft.cards,allowYouTube).map(video=>video.id);
+  if (handToChild && !allowed.length) return;
+  const next = {...preferences,allowYouTube,allowed,
+    baskets:structuredClone(basketDrafts),
+    activeBasket:draft.id,
+    limit:$("limit").valueAsNumber || null,
+    autoNext:$("auto-next").checked,
+    childMode:handToChild
+  };
+  $("handoff-preview").close();
+  if (!save(next)) {
+    error.hidden = false;
+    error.focus();
+    return;
+  }
+  preferences = next;
+  quickPicks.clear();
+  $("parent").close();
+  if (handToChild) showChildMode();
+  else showHome("「"+draft.name+"」を保存しました。");
+}
+$("include-youtube").addEventListener("change",()=>{
+  renderBasketPresets();
+  renderBasketChoices();
+});
+function updateLimitButtons() {
+  for (const button of $("limit-options").children) {
+    button.setAttribute("aria-pressed",String(button.dataset.limit === $("limit").value && $("limit").validity.valid));
+  }
+}
+$("limit").addEventListener("input",updateLimitButtons);
+$("limit-options").addEventListener("click",event=>{
+  const option = event.target.closest("button[data-limit]");
+  if (!option) return;
+  $("limit").value = option.dataset.limit;
+  updateLimitButtons();
+});
+$("basket-query").addEventListener("input",()=>{
+  renderBasketChoices();
+  if (searchTerms($("basket-query").value).length && !$("draft-choices").hidden) $("draft-choices").open = true;
+});
+$("browse-library").addEventListener("click",event=>{
+  event.preventDefault();
+  document.body.classList.remove("setup");
+  $("home-return").hidden = false;
+  $("library-title").focus();
+  $("library-title").scrollIntoView({block:"start"});
+});
+$("save").addEventListener("click",()=>saveBasket(false));
+$("handoff").addEventListener("click",()=>saveBasket(true));
+$("show-handoff-preview").addEventListener("click",previewBasket);
+$("preview-close").addEventListener("click",()=>$("handoff-preview").close());
+$("preview-handoff").addEventListener("click",()=>saveBasket(true));
+function requestParentClose() {
+  if (!$("controls").hidden && basketState() !== openedBasketState) {
+    $("discard-basket").showModal();
+    return;
+  }
+  $("parent").close();
+}
+$("parent-close").addEventListener("click",requestParentClose);
+$("parent").addEventListener("cancel",event=>{
+  event.preventDefault();
+  requestParentClose();
+});
+$("discard-cancel").addEventListener("click",()=>$("discard-basket").close());
+$("discard-confirm").addEventListener("click",()=>{
+  quickPicks.clear();
+  refreshQuickPicks();
+  $("discard-basket").close();
+  $("parent").close();
+});
+$("viewer").querySelector(".close").addEventListener("click",()=>$("viewer").close());
+$("viewer").addEventListener("close",() => {
+  if ($("viewer").open) return;
+  stopNext();
+  $("play-nav").hidden = true;
+  $("player").replaceChildren();
+  $("watch").replaceChildren();
+  $("viewer").classList.remove("watching");
+  if (!$("limit-finished").hidden) $("limit-finished-title").focus();
+});
+document.addEventListener("visibilitychange", () => {
+  if (!preferences.childMode) return;
+  if (document.hidden) {
+    stopNext();
+    $("player").querySelector("video")?.pause();
+    return;
+  }
+  updateWatchCount();
+});
+$("settings").addEventListener("click",openParent);
+function editChannels() {
+  const list = $("channel-choices");
+  const names = Object.keys(collections).filter(name=>videos.some(video=>video.channel===name));
+  list.replaceChildren(...names.map(name=>{
+    const label = element("label","", "choice-option");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = name;
+    input.checked = !preferences.hiddenChannels?.includes(name);
+    label.append(input,element("span",name));
+    return label;
+  }));
+  $("channel-status").textContent = "";
+  $("channel-settings").showModal();
+}
+$("channel-edit").onclick = editChannels;
+$("channel-close").onclick = ()=>$("channel-settings").close();
+$("channel-all").onclick = ()=>{
+  for (const input of $("channel-choices").querySelectorAll("input")) input.checked = true;
+};
+$("channel-save").onclick = ()=>{
+  const hiddenChannels = [...$("channel-choices").querySelectorAll("input:not(:checked)")].map(input=>input.value);
+  if (!save({...preferences,hiddenChannels})) {
+    $("channel-status").textContent = "保存できませんでした。もう一度お試しください。";
+    return;
+  }
+  preferences.hiddenChannels = hiddenChannels;
+  $("channel-settings").close();
+  renderChannels();
+};
+$("open-print").onclick = ()=>{
+  const ready = boxReady(basketDrafts[draftIndex].cards,$("include-youtube").checked);
+  const pages = $("print-pages");
+  pages.replaceChildren();
+  for (let offset=0; offset<ready.length; offset+=4) {
+    const sheet = element("section","","print-sheet");
+    for (const video of ready.slice(offset,offset+4)) {
+      const card = element("article","","print-card");
+      card.append(element("span","","picture art-"+video.picture),element("strong",video.pictureLabel));
+      sheet.append(card);
+    }
+    pages.append(sheet);
+  }
+  $("print-preview").showModal();
+};
+$("print-close").onclick = ()=>$("print-preview").close();
+$("print-cards").onclick = ()=>{
+  document.body.classList.add("printing-cards");
+  window.print();
+};
+window.addEventListener("afterprint",()=>document.body.classList.remove("printing-cards"));
+function showGuide() {
+  if (preferences.childMode || $("guide").open) return;
+  $("guide").showModal();
+  $("guide").scrollTop = 0;
+}
+function showFirstGuide() {
+  if (preferences.childMode || preferences.baskets?.length || preferences.allowed?.length ||
+      !document.body.classList.contains("setup") || document.querySelector("dialog[open]")) return;
+  try {
+    if (localStorage.getItem(guideKey)) return;
+  } catch {}
+  showGuide();
+}
+$("guide-open").addEventListener("click",showGuide);
+$("guide-close").addEventListener("click",()=>$("guide").close());
+$("guide").addEventListener("close",()=>{
+  try { localStorage.setItem(guideKey,"1"); } catch {}
+});
+$("guide-start").addEventListener("click",()=>{ $("guide").close(); openParent(); });
+$("guide-sample").addEventListener("click",()=>{
+  $("guide").close();
+  openParent();
+  const sample = $("basket-presets").querySelector("button");
+  if (sample) sample.click();
+  $("show-handoff-preview").focus();
+});
+ $("stop-next").addEventListener("click",()=>{stopNext(); $("viewer").close();});
+$("setup-hero").addEventListener("click",openParent);
+$("home-return").addEventListener("click",returnHome);
+$("brand-home").addEventListener("click",returnHome);
+$("resume-box").addEventListener("click",()=>{
+  if (!boxReady(preferences.allowed).length) return;
+  enterChildMode();
+});
+$("query").addEventListener("input",render);
+$("age").addEventListener("change",render);
+$("language").addEventListener("change",render);
+$("clear-channel").addEventListener("click",()=>{
+  channelFilter = "";
+  render();
+  $("library-title").focus();
+});
+async function loadCatalog() {
+  const error = $("catalog-error");
+  const retry = $("catalog-retry");
+  const recovering = !error.hidden;
+  const previousCatalog = videos;
+  retry.disabled = true;
+  try {
+    const catalog = await json("videos.json");
+    if (!Array.isArray(catalog)) throw new Error("Invalid video catalog");
+    videos = catalog;
+    error.hidden = true;
+    render();
+    if (recovering) {
+      const onHome = !preferences.childMode && document.body.classList.contains("setup");
+      $(onHome ? "home-title" : "library-title").focus();
+    }
+    if (videos.length) showFirstGuide();
+  } catch {
+    videos = previousCatalog;
+    error.hidden = false;
+    render();
+  } finally {
+    retry.disabled = false;
+  }
+}
+$("catalog-retry").addEventListener("click",loadCatalog);
+const weekdayLabels = ["月", "火", "水", "木", "金", "土", "日"];
+function weekdayIndex() {
+  return (new Date(today()+"T00:00:00Z").getUTCDay()+6)%7;
+}
+function weekdayBoxes() {
+  return (preferences.baskets ?? []).filter(box=>boxReady(box.cards).length);
+}
+function initWeekday() {
+  const panel = $("weekday-plan");
+  panel.hidden = true;
+  panel.innerHTML = `
+    <div class="week-today">
+      <span id="week-day"></span>
+      <strong id="week-name"></strong>
+    </div>
+    <div class="week-actions">
+      <button type="button" id="week-start" class="primary" hidden>子どもに渡す</button>
+      <button type="button" id="week-edit">曜日ごとに設定</button>
+    </div>`;
+  const editor = document.createElement("dialog");
+  editor.id = "week-editor";
+  editor.setAttribute("aria-labelledby","week-title");
+  editor.innerHTML = `
+    <button type="button" class="close" id="week-close">閉じる</button>
+    <h2 id="week-title">曜日ごとのカード箱</h2>
+    <p class="helper">曜日ごとに、使いたいカード箱を選びます。お子さんの画面に切り替わるのは、保護者が「子どもに渡す」を押したときです。</p>
+    <div id="week-fields"></div>
+    <p role="alert" id="week-error" hidden>保存できませんでした。ブラウザーの設定を確認して、もう一度お試しください。</p>
+    <button type="button" id="week-save" class="primary">保存してホームへ</button>`;
+  document.body.append(editor);
+  $("week-close").onclick = ()=>editor.close();
+  $("week-edit").onclick = ()=>{
+    if (preferences.childMode) return;
+    const boxes = weekdayBoxes();
+    const rows = weekdayLabels.map((day,index)=>{
+      const row = document.createElement("label");
+      const select = document.createElement("select");
+      select.add(new Option("指定なし",""));
+      for (const box of boxes) select.add(new Option(box.name,box.id));
+      select.value = preferences.weekdays?.[index] ?? "";
+      if (select.selectedIndex < 0) select.value = "";
+      row.append(day+"曜日",select);
+      return row;
+    });
+    $("week-fields").replaceChildren(...rows);
+    $("week-error").hidden = true;
+    editor.showModal();
+    rows[weekdayIndex()].querySelector("select").focus();
+  };
+  $("week-save").onclick = ()=>{
+    const weekdays = [...$("week-fields").querySelectorAll("select")].map(select=>select.value);
+    if (!save({...preferences,weekdays})) {
+      $("week-error").hidden = false;
+      return;
+    }
+    preferences.weekdays = weekdays;
+    editor.close();
+    renderWeekday();
+  };
+  $("week-start").onclick = ()=>{
+    if (preferences.childMode) return;
+    const box = weekdayBoxes().find(item=>item.id===preferences.weekdays?.[weekdayIndex()]);
+    if (!box || box.id!==$("week-start").dataset.box) {
+      renderWeekday();
+      return;
+    }
+    preferences.activeBasket = box.id;
+    preferences.allowed = boxReady(box.cards).map(video=>video.id);
+    enterChildMode();
+  };
+  document.addEventListener("visibilitychange",()=>{
+    if (!document.hidden) renderWeekday();
+  });
+}
+function renderWeekday() {
+  const panel = $("weekday-plan");
+  if (!panel || !$("week-start")) return;
+  const boxes = weekdayBoxes();
+  panel.hidden = Boolean(preferences.childMode || !boxes.length);
+  if (panel.hidden) return;
+  const index = weekdayIndex();
+  const box = boxes.find(item=>item.id===preferences.weekdays?.[index]);
+  $("week-day").textContent = "今日は"+weekdayLabels[index]+"曜日";
+  $("week-name").textContent = box ? box.name : "今日のカード箱を選ぶ";
+  $("week-start").hidden = !box;
+  $("week-start").dataset.box = box?.id ?? "";
+}
+
+initWeekday();
+loadCatalog();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});

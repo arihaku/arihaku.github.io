@@ -1,0 +1,35 @@
+const name = "oyako-v30";
+const files = ["./","./index.html","./style.css","./app.js","./videos.json","./app.webmanifest","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
+files.push("./counting.html","./shapes.html","./colors.html","./privacy.html","./reading.css");
+self.addEventListener("install", event => event.waitUntil(caches.open(name).then(cache => cache.addAll(files))));
+self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("oyako-") && key !== name).map(key => caches.delete(key))))));
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET" || !files.some(file => new URL(file,self.registration.scope).href === request.url)) return;
+  event.respondWith(fetch(request).catch(() => cachedResponse(request)));
+});
+
+async function cachedResponse(request) {
+  const cache = await caches.open(name);
+  const cached = await cache.match(request.url);
+  if (!cached) return Response.error();
+
+  const range = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get("Range") ?? "");
+  if (!range || !(range[1] || range[2]) || request.headers.has("If-Range") || !request.url.endsWith(".mp4") || cached.status !== 200) return cached;
+
+  const media = await cached.blob();
+  const start = range[1] ? Number(range[1]) : Math.max(0,media.size-Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(media.size-1,Number(range[2])) : media.size-1;
+  if (start >= media.size || end < start) {
+    return new Response(null,{status:416,headers:{"Content-Range":`bytes */${media.size}`}});
+  }
+  return new Response(media.slice(start,end+1),{
+    status:206,
+    headers:{
+      "Accept-Ranges":"bytes",
+      "Content-Range":`bytes ${start}-${end}/${media.size}`,
+      "Content-Length":String(end-start+1),
+      "Content-Type":cached.headers.get("Content-Type") ?? "video/mp4"
+    }
+  });
+}

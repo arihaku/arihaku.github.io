@@ -1,0 +1,20 @@
+.reading {max-width:740px;margin:2rem auto 3rem;width:calc(100% - 2rem)}
+.reading h1 {font-size:clamp(1.65rem,4.5vw,2.3rem);line-height:1.45;letter-spacing:-.035em}
+.reading h2 {font-size:1.3rem;margin:1.8rem 0 .5rem}
+.reading p, .reading li {line-height:1.95;margin:.7rem 0}
+.reading .intro {display:flex;gap:1.4rem;align-items:center;margin-bottom:1.4rem}
+.reading .picture {flex:0 0 24%;aspect-ratio:1;border-radius:18px}
+.reading .tag {color:var(--teal);font-weight:bold;font-size:.9rem;margin:0 0 .3rem}
+.reading .example {background:#fff3d6;padding:1rem 1.25rem;border-radius:16px;margin:1.3rem 0}
+.reading .example p {margin:.35rem 0}
+.reading nav {display:flex;flex-wrap:wrap;gap:1rem 1.5rem;margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.reading nav a {font-weight:bold;display:inline-flex;align-items:center;min-height:44px}
+.reading .ad-slot {text-align:center;margin:2rem auto;color:var(--muted);font-size:.8rem}
+.reading .ad-slot:empty {display:none}
+.reading video {display:block;width:100%;max-width:480px;margin:1rem auto;border-radius:16px}
+@media(max-width:490px) {
+  .reading .intro {gap:.8rem;align-items:flex-start}
+  .reading .picture {flex-basis:21%;margin-top:.45rem}
+  .reading h1 {font-size:1.45rem}
+  .reading nav {gap:.25rem 1rem}
+}
