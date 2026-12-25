@@ -62,6 +62,7 @@
       <a href="counting.html">身近なもので数あそび</a>
       <a href="shapes.html">おへやで形探し</a>
       <a href="colors.html">英語で色探し</a>
+      <a href="finish.html">「もう1回！」と言われたら</a>
     </nav>
     <section class="library" aria-labelledby="library-title">
       <div class="bar">
@@ -108,7 +109,7 @@
     <h2 id="guide-title" tabindex="-1" autofocus>おやこチューブへようこそ</h2>
     <p id="guide-intro">おうちの人が選んだ動画だけが、お子さんの画面に並びます。</p>
     <ol class="guide-steps">
-      <li><strong>動画を選ぶ</strong><p>見せたいカードにチェックを入れます。お試しは数と形の2本です。</p></li>
+      <li><strong>動画を選ぶ</strong><p>ホームで「選ぶ」を押すか、設定画面でカードにチェックを入れます。お試しは数と形の2本です。</p></li>
       <li><strong>お子さんに渡す</strong><p>「こども画面を確認」で試しに再生し、「2枚を子どもに渡す」などのボタンで切り替えます。</p></li>
       <li><strong>保護者ホームに戻る</strong><p>「保護者ホームへ」を押して、計算の答えを入力します。</p></li>
     </ol>
@@ -182,6 +183,14 @@
         <p id="basket-count" aria-live="polite"></p>
         <button id="show-handoff-preview" type="button" hidden>こども画面を確認</button>
         <button id="open-print" type="button" hidden>絵カードを印刷</button>
+        <label for="limit">1日の視聴回数</label>
+        <div id="limit-options" class="actions" aria-label="視聴回数の目安">
+          <button type="button" data-limit="1">1回</button>
+          <button type="button" data-limit="3">3回</button>
+          <button type="button" data-limit="5">5回</button>
+          <button type="button" data-limit="">制限なし</button>
+        </div>
+        <input type="number" id="limit" min="1" max="99" placeholder="回数を入力" inputmode="numeric">
         <label id="basket-search-label" for="basket-query">カードを探す</label>
         <input type="search" id="basket-query" placeholder="動画名・チャンネル名など">
         <p id="basket-search-status" class="helper" role="status"></p>
@@ -194,14 +203,6 @@
           </details>
         </div>
       </section>
-      <label for="limit">1日の視聴回数</label>
-      <div id="limit-options" class="actions" aria-label="視聴回数の目安">
-        <button type="button" data-limit="1">1回</button>
-        <button type="button" data-limit="3">3回</button>
-        <button type="button" data-limit="5">5回</button>
-        <button type="button" data-limit="">制限なし</button>
-      </div>
-      <input type="number" id="limit" min="1" max="99" placeholder="回数を入力" inputmode="numeric">
       <label class="youtube-option"><input type="checkbox" id="auto-next"> オリジナル動画が終わったら、5秒後に次の動画を再生する</label>
       <div class="save-row">
         <p id="basket-save-error" role="alert" tabindex="-1" hidden>カード箱を保存できませんでした。編集内容はこの画面に残っています。ブラウザーのサイトデータ設定や空き容量を確認してから、もう一度お試しください。</p>

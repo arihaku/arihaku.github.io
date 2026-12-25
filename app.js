@@ -323,7 +323,7 @@ function openCard(video,preview = false) {
   $("activity").textContent = video.activity;
   $("materials").textContent = "用意するもの：" + video.play.materials + " ／ あそびの目安：" + video.play.minutes + "分";
   $("steps").replaceChildren(...video.play.steps.map(step => element("li",step)));
-  $("prompt").textContent = "声のかけ方：「" + video.play.prompt + "」";
+  $("prompt").textContent = "声かけの例：" + video.play.prompt;
   $("print").onclick = () => window.print();
   const completed = $("complete");
   function renderCompletion() {
@@ -540,6 +540,10 @@ function previewBasket() {
   $("preview-basket-name").textContent = draft.name;
   $("preview-watch-count").textContent = $("limit").validity.valid && limit ? `今日の視聴：${count}回 / 上限${limit}回` : "";
   $("preview-cards").replaceChildren(...shelves);
+  $("preview-cards").classList.toggle("compact-shelf",ready.length<=6);
+  if ($("limit").validity.valid && limit && count>=limit) {
+    $("preview-watch-count").textContent += "　今日は上限に達しています。お子さんの画面では明日まで再生できません。";
+  }
   $("preview-handoff").textContent = `${ready.length}枚を子どもに渡す`;
   $("handoff-preview").showModal();
   $("handoff-preview").scrollTop = 0;

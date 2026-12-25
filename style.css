@@ -492,16 +492,16 @@ body.child .cover-button .picture::after {width:38px;height:38px}
 .hero-illustration {mix-blend-mode:normal}
 .cover-name {text-wrap:balance;line-break:strict}
 body.child .library:has(.compact-shelf) #category-nav,
-body.child .compact-shelf .shelf-title {display:none}
-body.child .compact-shelf .shelf-group,body.child .compact-shelf .shelf-grid {display:contents}
-body.child .compact-shelf .card {max-width:none;height:100%}
-body.child #cards.compact-shelf {grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.compact-shelf .shelf-title {display:none}
+.compact-shelf .shelf-group,.compact-shelf .shelf-grid {display:contents}
+#preview-cards.compact-shelf .card,body.child .compact-shelf .card {max-width:none;height:100%}
+:is(#cards,#preview-cards).compact-shelf {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 body.child .card .cover-button {height:100%;display:flex;flex-direction:column}
 body.child .card .cover-name {width:100%;font-size:clamp(1.08rem,3.8vw,1.4rem)}
 @media(max-width:650px) {
   .hero-illustration {height:auto;width:calc(100% + 4rem);max-height:none;margin-left:-2rem;object-fit:contain;mask-image:radial-gradient(ellipse 60% 60% at center,black 65%,transparent 85%)}
   .hero-content {padding-right:0}
-  body.child #cards.compact-shelf {grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  :is(#cards,#preview-cards).compact-shelf {grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
   body.child .library .bar {margin-bottom:1.2rem}
   #home-picks .cover-name {font-size:.98rem}
 }
