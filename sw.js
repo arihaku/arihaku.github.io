@@ -1,6 +1,7 @@
-const name = "oyako-v35";
+const name = "oyako-v36";
 const files = ["./","./index.html","./style.css","./app.js","./videos.json","./app.webmanifest","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
 files.push("./counting.html","./shapes.html","./colors.html","./finish.html","./privacy.html","./reading.css");
+files.push("./apple-touch-icon.png","./icon-192.png","./icon-512.png");
 self.addEventListener("install", event => event.waitUntil(caches.open(name).then(cache => cache.addAll(files))));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("oyako-") && key !== name).map(key => caches.delete(key))))));
 self.addEventListener("fetch", event => {

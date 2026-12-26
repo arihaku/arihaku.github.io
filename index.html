@@ -8,6 +8,9 @@
   <meta name="description" content="保護者が選んだ動画を、子どもが絵カードから楽しめる無料サイトです。英語、ひらがな、数、生活習慣の動画をまとめられます。">
   <title>おやこチューブ</title>
   <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="おやこチューブ">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -37,7 +40,10 @@
         <div class="hero-actions">
           <button class="primary" id="setup-hero" type="button">見せたい動画を選ぶ</button>
           <button id="resume-box" type="button" hidden></button>
+        </div>
+        <div class="home-help">
           <button id="guide-open" type="button">使い方を見る</button>
+          <button id="install-open" type="button" hidden>ホーム画面に追加</button>
         </div>
         <details id="saved-boxes" hidden>
           <summary>ほかのカード箱を渡す</summary>
@@ -104,6 +110,28 @@
     <p>カードの絵は、おうちでの遊びを表すオリジナルのイラストです。オリジナル動画はこのサイトで制作しました。YouTube 動画は各配信元の公式投稿です。このサイトは配信元の公式サービスではありません。設定やあそびの記録はこのブラウザーに保存されます。会員登録なしで無料で使えます。</p>
     <p>対応ブラウザーのメニューから「ホーム画面に追加」または「アプリをインストール」を選んでください。オフライン用の保存が済むと、カードや遊び方を見たり、オリジナル動画を再生したりできます。YouTube 動画の再生にはインターネット接続が必要です。</p>
   </details><p><a href="privacy.html">プライバシーポリシー</a></p></footer>
+
+  <dialog id="install-guide" aria-labelledby="install-title">
+    <div class="install-heading">
+      <img src="apple-touch-icon.png" alt="" width="56" height="56">
+      <h2 id="install-title" tabindex="-1" autofocus>ホーム画面に追加</h2>
+    </div>
+    <div id="apple-steps">
+      <p>iPhone・iPadのSafariで開きます。</p>
+      <ol class="guide-steps">
+        <li><strong>「共有」をタップ</strong><p>見当たらないときは「…」から「共有」を選びます。</p></li>
+        <li><strong>「ホーム画面に追加」を選ぶ</strong><p>メニューを下にスクロールします。</p></li>
+        <li><strong>「追加」をタップ</strong><p>「Webアプリとして開く」があれば、先にオンにします。</p></li>
+      </ol>
+      <details>
+        <summary>追加の項目が見つからないとき</summary>
+        <p>共有メニューの一番下で「アクションを編集」を開き、「ホーム画面に追加」を選んでください。</p>
+      </details>
+      <p id="install-note" class="helper"></p>
+    </div>
+    <p id="android-steps" hidden>Chromeでこのページを開き、右上の「⋮」から「ホーム画面に追加」を選びます。画面の案内に沿って追加してください。</p>
+    <button type="button" class="primary" id="install-close">閉じる</button>
+  </dialog>
 
   <dialog id="guide" aria-labelledby="guide-title" aria-describedby="guide-intro">
     <div class="guide-art"><img src="pocket-hero.jpg" alt="" width="960" height="640"></div>

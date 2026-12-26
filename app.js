@@ -986,6 +986,46 @@ $("print-cards").onclick = ()=>{
   window.print();
 };
 window.addEventListener("afterprint",()=>document.body.classList.remove("printing-cards"));
+const standalone = matchMedia("(display-mode: standalone)");
+let installPrompt;
+function updateInstallButton() {
+  $("install-open").hidden = standalone.matches || navigator.standalone === true || !isSecureContext || location.protocol === "file:";
+}
+updateInstallButton();
+standalone.addEventListener?.("change",updateInstallButton);
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  installPrompt = event;
+});
+window.addEventListener("appinstalled",()=>{
+  installPrompt = null;
+  $("install-open").hidden = true;
+});
+function showInstallGuide() {
+  const android = /Android/i.test(navigator.userAgent);
+  $("android-steps").hidden = !android;
+  $("apple-steps").hidden = android;
+  $("install-note").textContent = preferences.baskets?.length || preferences.allowed?.length
+    ? "Safariのカード箱は引き継がれません。アイコンから開いて作り直してください。"
+    : "追加したアイコンからカード箱を作りましょう。";
+  $("install-guide").showModal();
+  $("install-guide").scrollTop = 0;
+}
+$("install-open").addEventListener("click",async()=>{
+  if (preferences.childMode || $("install-open").hidden) return;
+  const prompt = installPrompt;
+  installPrompt = null;
+  if (prompt) {
+    try {
+      await prompt.prompt();
+      return;
+    } catch {
+      // Installation may have become unavailable since the page was opened.
+    }
+  }
+  showInstallGuide();
+});
+$("install-close").addEventListener("click",()=>$("install-guide").close());
 function showGuide() {
   if (preferences.childMode || $("guide").open) return;
   $("guide-sample").hidden = Boolean(preferences.allowed?.length || preferences.baskets?.length || quickPicks.size);
