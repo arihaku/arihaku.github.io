@@ -382,6 +382,8 @@ body.child .shelf-group {scroll-margin-top:5.5rem}
 .hero-actions button {font-size:1rem;min-height:52px;border-radius:14px;padding:.65rem 1.15rem}
 #guide-open {background:transparent;border:0;text-decoration:underline;text-underline-offset:.3em;white-space:nowrap}
 #resume-box {order:-1}
+#home-remaining {margin:.5rem 0 .85rem;color:var(--teal);font-weight:700;font-size:1rem}
+#resume-box:disabled {box-shadow:none}
 #setup-hero:not(.primary) {background:#fffaf1;color:var(--teal);border-color:#98b7aa}
 button.primary {background:var(--teal);border-color:var(--teal);box-shadow:0 3px 0 #0c4d43}
 button.primary:hover {background:#0a564a}

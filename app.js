@@ -103,6 +103,16 @@ function updateWatchCount() {
   const count = preferences.day === day ? preferences.opened : 0;
   const limit = preferences.childMode && preferences.limit;
   const finished = Boolean(limit && count >= limit);
+  const remaining = preferences.limit ? Math.max(0, preferences.limit - count) : null;
+  const hasBox = !$("resume-box").hidden || !$("saved-boxes").hidden;
+  $("home-remaining").hidden = !hasBox || remaining === null;
+  $("home-remaining").textContent = remaining === 0
+    ? "今日は上限に達しました。明日また見られます。"
+    : `今日はあと${remaining}回見られます。`;
+  $("resume-box").disabled = remaining === 0;
+  for (const saved of $("saved-box-list").querySelectorAll("button")) {
+    saved.disabled = remaining === 0;
+  }
   $("counter").textContent = limit ? `きょう ${count} / ${limit} かい` : "";
   const finishedTitle = $("limit-finished-title");
   const focusWasOnFinished = document.activeElement === finishedTitle;
@@ -113,7 +123,7 @@ function updateWatchCount() {
   if (!finished && focusWasOnFinished) $("library-title").focus();
 
   clearTimeout(limitRefreshTimer);
-  if (finished) {
+  if (finished || (hasBox && remaining !== null)) {
     const nextMidnight = Date.parse(day+"T00:00:00+09:00") + 86400000;
     limitRefreshTimer = setTimeout(updateWatchCount, Math.max(1,nextMidnight-Date.now()));
   }
@@ -864,8 +874,8 @@ $("viewer").addEventListener("close",() => {
   if (!$("limit-finished").hidden) $("limit-finished-title").focus();
 });
 document.addEventListener("visibilitychange", () => {
-  if (!preferences.childMode) return;
   if (document.hidden) {
+    if (!preferences.childMode) return;
     stopNext();
     $("player").querySelector("video")?.pause();
     return;
