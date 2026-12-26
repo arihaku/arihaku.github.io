@@ -101,6 +101,7 @@ function save(next = preferences) {
 function updateWatchCount() {
   const day = today();
   const count = preferences.day === day ? preferences.opened : 0;
+  if ($("parent").open && !$("controls").hidden) updateDraftLimit(count);
   const limit = preferences.childMode && preferences.limit;
   const finished = Boolean(limit && count >= limit);
   const remaining = preferences.limit ? Math.max(0, preferences.limit - count) : null;
@@ -123,7 +124,7 @@ function updateWatchCount() {
   if (!finished && focusWasOnFinished) $("library-title").focus();
 
   clearTimeout(limitRefreshTimer);
-  if (finished || (hasBox && remaining !== null)) {
+  if (finished || (hasBox && remaining !== null) || ($("parent").open && count > 0)) {
     const nextMidnight = Date.parse(day+"T00:00:00+09:00") + 86400000;
     limitRefreshTimer = setTimeout(updateWatchCount, Math.max(1,nextMidnight-Date.now()));
   }
@@ -545,18 +546,23 @@ function previewBasket() {
     const entries = ready.filter(video=>video.topic===key);
     if (entries.length) shelves.push(buildShelf(entries,key,title,true).section);
   }
-  const limit = $("limit").valueAsNumber;
-  const count = preferences.day===today() ? preferences.opened : 0;
   $("preview-basket-name").textContent = draft.name;
-  $("preview-watch-count").textContent = $("limit").validity.valid && limit ? `今日の視聴：${count}回 / 上限${limit}回` : "";
   $("preview-cards").replaceChildren(...shelves);
   $("preview-cards").classList.toggle("compact-shelf",ready.length<=6);
-  if ($("limit").validity.valid && limit && count>=limit) {
-    $("preview-watch-count").textContent += "　今日は上限に達しています。お子さんの画面では明日まで再生できません。";
-  }
   $("preview-handoff").textContent = `${ready.length}枚を子どもに渡す`;
   $("handoff-preview").showModal();
+  updateWatchCount();
   $("handoff-preview").scrollTop = 0;
+}
+function updateDraftLimit(count = preferences.day === today() ? preferences.opened : 0) {
+  const limit = $("limit").validity.valid && $("limit").valueAsNumber;
+  const reached = Boolean(limit && count >= limit);
+  const message = reached ? "今日は上限に達しました。今すぐ見るには、上限を増やすか「制限なし」を選んでください。" : "";
+  $("draft-limit-note").textContent = message;
+  $("draft-limit-note").hidden = !reached;
+  $("preview-watch-count").textContent = limit ? `今日の視聴：${count}回 / 上限${limit}回　${message}` : "";
+  $("preview-handoff").disabled = reached;
+  $("handoff").disabled = reached || $("show-handoff-preview").hidden;
 }
 function updateBasketCount() {
   const count = basketDrafts[draftIndex].cards.length;
@@ -565,7 +571,7 @@ function updateBasketCount() {
   $("draft-choice-count").textContent = count > ready ? "（選択中 "+(count-ready)+"枚）" : "";
   $("show-handoff-preview").hidden = ready === 0;
   $("open-print").hidden = ready === 0;
-  $("handoff").disabled = ready === 0;
+  updateDraftLimit();
   $("handoff").textContent = ready ? ready+"枚を子どもに渡す" : "こども画面を開く";
 }
 function renderBasket() {
@@ -793,6 +799,10 @@ function saveBasket(handToChild) {
   const allowYouTube = $("include-youtube").checked;
   const allowed = boxReady(draft.cards,allowYouTube).map(video=>video.id);
   if (handToChild && !allowed.length) return;
+  if (handToChild && preferences.day === today() && preferences.opened >= $("limit").valueAsNumber) {
+    updateDraftLimit();
+    return;
+  }
   const next = {...preferences,allowYouTube,allowed,
     baskets:structuredClone(basketDrafts),
     activeBasket:draft.id,
@@ -817,6 +827,7 @@ $("include-youtube").addEventListener("change",()=>{
   renderBasketChoices();
 });
 function updateLimitButtons() {
+  updateDraftLimit();
   for (const button of $("limit-options").children) {
     button.setAttribute("aria-pressed",String(button.dataset.limit === $("limit").value && $("limit").validity.valid));
   }
