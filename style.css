@@ -146,7 +146,6 @@ body.child .cover-name {text-align:center;padding:.75rem .45rem .85rem;font-size
 #preview-cards {margin-top:1rem}
 #preview-cards .shelf-grid {grid-template-columns:repeat(auto-fit,minmax(min(105px,100%),1fr))}
 #preview-cards .card {max-width:205px}
-#show-handoff-preview {margin-top:.55rem}
 @media(max-width:840px){
   .shelf-grid {grid-template-columns:repeat(4,minmax(0,1fr))}.hero {grid-template-columns:minmax(0,1.25fr) minmax(180px,.75fr)}.hero-art {min-height:210px}
 }
@@ -192,8 +191,7 @@ body.child .cover-name {text-align:center;padding:.75rem .45rem .85rem;font-size
 .hero-illustration {display:block;width:100%;height:100%;object-fit:cover;object-position:center;min-width:0}
 .choice-picture {flex:0 0 48px;width:48px;height:48px;border-radius:9px}
 .save-row {position:sticky;bottom:-1px;z-index:2;background:#fffdf8;padding:.7rem 0;margin-bottom:0;border-top:1px solid var(--rule)}
-#parent {scroll-padding-bottom:9rem}
-@media (min-width:480px) {#parent {scroll-padding-bottom:6.5rem}}
+#parent {scroll-padding-bottom:6.5rem}
 #basket-save-error {flex-basis:100%;padding:.6rem .7rem;border-radius:10px;background:#f8eadf;color:#763c21;font-size:.9rem}
 #cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:1.3rem}
 .shelf-group {min-width:0;margin:0 0 1rem}.shelf-wide {grid-column:1/-1}
@@ -219,7 +217,7 @@ body.child .cover-name {text-align:center;padding:.75rem .45rem .85rem;font-size
   #viewer.watching #watch:empty {display:none}
 }
 
-body.setup:not(.child) main > :is(.library,.today) {display:none}
+body.setup:not(.child) main > :is(.library,.today),body:not(.setup) .hero {display:none}
 body:not(.setup) :is(#home-library,#weekday-plan,.parent-links),
 body.child :is(#home-library,#weekday-plan,.parent-links) {display:none}
 body.setup:not(.child) .skip {display:none}
@@ -229,11 +227,11 @@ body.setup:not(.child) .skip {display:none}
 
 label.youtube-option {display:flex;align-items:center;gap:.6rem}
 label.youtube-option input {width:1.2rem;height:1.2rem}
-body.child .masthead {position:sticky;top:0;z-index:3}
+body.child .masthead,body:not(.setup) .masthead {position:sticky;top:0;z-index:3}
 .top-actions #home-return {border:1px solid #a9bab1;min-height:44px;white-space:nowrap}
 #home-status:empty {display:none}
 #home-status:not(:empty) {font-weight:700;overflow-wrap:anywhere}
-body.child .shelf-group {scroll-margin-top:5.5rem}
+.library .shelf-group,#library-title {scroll-margin-top:5.6rem}
 #discard-basket {width:min(430px,calc(100% - 24px))}
 #discard-description {margin:.75rem 0 1rem}
 #discard-basket button {min-height:44px}
@@ -397,14 +395,20 @@ button:active:not(:disabled) {transform:translateY(1px)}
 #home-picks .card,#cards .card,#preview-cards .card {background:white;border:1px solid #e0e5df;border-radius:18px;box-shadow:0 3px 7px #213d3109}
 #home-picks .card {padding:.55rem;transition:box-shadow .18s,border-color .18s}
 #home-picks .card:hover {transform:none;box-shadow:0 5px 18px #21423417}
-#home-picks .card.picked {border-color:var(--teal);box-shadow:0 0 0 2px var(--teal);background:#f1faf4}
+#home-picks .card.picked,#cards .card.picked {border-color:var(--teal);box-shadow:0 0 0 2px var(--teal);background:#f1faf4}
 #home-picks .cover-button {background:transparent;border-radius:12px}
 #home-picks .picture {border-radius:12px}
 #home-picks .cover-name {font-size:1rem;line-height:1.5;padding:.65rem .15rem .2rem;text-align:center}
 #home-picks .meta {display:block;text-align:center;font-size:.83rem;padding:0 .1rem .5rem;color:#526963}
 #home-picks .actions {display:block;padding:0}
 .pick-button {width:100%;border-radius:10px;color:var(--teal);background:#edf5f0;border:1px solid transparent;min-height:44px;font-weight:750}
-#home-picks .pick-button:disabled {opacity:1;color:#415d55;background:#edf2ef;font-size:.82rem;padding:.45rem .25rem}
+.pick-button:disabled {opacity:1;color:#415d55;background:#edf2ef;font-size:.82rem;padding:.45rem .25rem}
+#cards .actions {display:grid;gap:.35rem}
+#cards .actions button {min-height:44px}
+#cards .actions button:not(.pick-button) {border-color:transparent}
+#playable-only {font-size:.9rem;padding:.55rem .75rem;min-height:44px}
+html:has(#quick-review:not([hidden])) {scroll-padding-bottom:6rem}
+body:not(.setup) #quick-review {scroll-margin-top:5.6rem}
 #home-picks .actions button {font-size:.96rem}
 #quick-review {position:sticky;bottom:1rem;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:.5rem;max-width:460px;margin:1rem auto 0;padding:.75rem;background:white;border:1px solid #d1dfd6;border-radius:18px;box-shadow:0 8px 32px #25423e24}
 #quick-preview {flex:1}
@@ -419,6 +423,22 @@ button:active:not(:disabled) {transform:translateY(1px)}
 #parent,#viewer,#handoff-preview {padding:clamp(1.1rem,3vw,1.85rem);border:0;border-radius:22px;background:#fff}
 #parent {width:min(720px,calc(100% - 24px))}
 #parent-title,#video-title {font-size:clamp(1.4rem,3.2vw,1.85rem)}
+.parent-heading {display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:white;padding-block:.3rem}
+.parent-heading .close {margin:0;white-space:nowrap;min-height:44px}
+@media(min-height:480px) {
+  .parent-heading {position:sticky;top:0;z-index:3}
+  #parent {scroll-padding-top:4.5rem}
+}
+#basket-switch {margin-bottom:.75rem}
+.basket-tools {margin:0;align-items:center}
+#basket-name {margin:0}
+#basket-new {font-size:.9rem;padding:.55rem .7rem;min-height:44px}
+#parent .save-row {display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.6rem 0}
+#parent .save-row button {min-height:48px;font-size:.93rem;padding:.5rem .3rem}
+#basket-save-error {grid-column:1/-1}
+.gate-row {display:grid;grid-template-columns:minmax(4em,7em) minmax(0,1fr);gap:.55rem}
+#gate-submit {min-height:48px;padding:.5rem .3rem}
+#challenge {display:block;font-size:1.5rem;letter-spacing:.05em;margin-top:.5rem}
 #parent .planner-section {margin:.9rem 0;padding:.75rem 0 1.15rem}
 #parent .planner-section h3 {font-size:1.15rem}
 #parent .choice-option {gap:.75rem;padding:.85rem .2rem}
@@ -493,14 +513,25 @@ body.child .cover-button .picture::after {width:38px;height:38px}
 @media print {body.printing-cards .print-card .picture {print-color-adjust:exact}}
 .hero-illustration {mix-blend-mode:normal}
 .cover-name {text-wrap:balance;line-break:strict}
-body.child .library:has(.compact-shelf) #category-nav,
+.library:has(.compact-shelf) #category-nav,
 .compact-shelf .shelf-title {display:none}
 .compact-shelf .shelf-group,.compact-shelf .shelf-grid {display:contents}
 #preview-cards.compact-shelf .card,body.child .compact-shelf .card {max-width:none;height:100%}
 :is(#cards,#preview-cards).compact-shelf {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 body.child .card .cover-button {height:100%;display:flex;flex-direction:column}
 body.child .card .cover-name {width:100%;font-size:clamp(1.08rem,3.8vw,1.4rem)}
+body:not(.child) #cards:not(.compact-shelf) {grid-template-columns:minmax(0,1fr);gap:1.5rem}
+body:not(.child) #cards.compact-shelf {grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+body:not(.child) #cards.compact-shelf .cover-name {text-align:center}
+body:not(.child) #cards.compact-shelf .meta {text-align:center}
+body:not(.child) #cards.compact-shelf .card {height:100%}
+body:not(.child) .compact-shelf .card .actions {gap:0}
+body:not(.child) #cards .shelf-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr))}
+body:not(.child) #cards .card {max-width:none}
 @media(max-width:650px) {
+  body:not(.child) #cards.compact-shelf {grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  body:not(.child) #cards .shelf-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.setup) .top-actions #settings span {display:none}
   .hero-illustration {height:auto;width:calc(100% + 4rem);max-height:none;margin-left:-2rem;object-fit:contain;mask-image:radial-gradient(ellipse 60% 60% at center,black 65%,transparent 85%)}
   .hero-content {padding-right:0}
   :is(#cards,#preview-cards).compact-shelf {grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
@@ -509,7 +540,15 @@ body.child .card .cover-name {width:100%;font-size:clamp(1.08rem,3.8vw,1.4rem)}
 }
 @media(max-width:360px) {
   .top-actions #settings span {display:none}
+  .top-actions #home-return {padding:.4rem .5rem;font-size:.8rem}
+  .parent-heading .close {font-size:.88rem;padding:.5rem .65rem}
+  #parent .save-row button {font-size:.85rem}
+  #gate-submit {font-size:.87rem}
   .brand {font-size:1rem}
   .hero h1 {font-size:1.17rem}
   .hero-illustration {width:calc(100% + 3rem);margin-left:-1.5rem}
+}
+:is(body.child #cards,#preview-cards).compact-shelf:has(.shelf-group:only-child .card:only-child) {
+  grid-template-columns:minmax(0,260px);
+  justify-content:center;
 }

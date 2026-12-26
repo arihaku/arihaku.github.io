@@ -52,10 +52,6 @@
       <div class="bar"><h2 id="home-picks-title">すぐに見られる動画</h2><a id="browse-library" href="#library-title">動画一覧を見る</a></div>
       <p id="home-availability" class="helper"></p>
       <div id="home-picks"></div>
-      <div id="quick-review" hidden>
-        <button id="quick-clear" type="button">選択を解除</button>
-        <button id="quick-preview" class="primary" type="button"></button>
-      </div>
     </section>
 
     <nav class="parent-reading" aria-label="保護者向けのおうち遊び">
@@ -68,6 +64,7 @@
     <section class="library" aria-labelledby="library-title">
       <div class="bar">
         <div><h2 id="library-title" tabindex="-1">動画カード一覧</h2><p id="shelf-summary" role="status"></p></div>
+        <button id="playable-only" type="button" aria-pressed="false">ここで再生できる動画</button>
         <button id="clear-channel" type="button" hidden>チャンネルの絞り込みを解除</button>
         <div id="counter" aria-live="polite"></div>
       </div>
@@ -97,6 +94,10 @@
       <button type="button" id="channel-edit">表示するチャンネルを選ぶ</button>
       <div id="channels" class="channels"></div>
     </section>
+    <div id="quick-review" hidden>
+      <button id="quick-clear" type="button">選択を解除</button>
+      <button id="quick-preview" class="primary" type="button"></button>
+    </div>
   </main>
   <footer class="wrap"><details>
     <summary>このサイトについて・ホーム画面に追加する方法</summary>
@@ -110,12 +111,12 @@
     <h2 id="guide-title" tabindex="-1" autofocus>おやこチューブへようこそ</h2>
     <p id="guide-intro">おうちの人が選んだ動画だけが、お子さんの画面に並びます。</p>
     <ol class="guide-steps">
-      <li><strong>動画を選ぶ</strong><p>ホームで「選ぶ」を押すか、設定画面でカードにチェックを入れます。お試しは数と形の2本です。</p></li>
-      <li><strong>お子さんに渡す</strong><p>「こども画面を確認」で試しに再生し、「2枚を子どもに渡す」などのボタンで切り替えます。</p></li>
-      <li><strong>保護者ホームに戻る</strong><p>「保護者ホームへ」を押して、計算の答えを入力します。</p></li>
+      <li><strong>動画を選ぶ</strong><p>ホームで「選ぶ」を押して、カードを集めます。</p></li>
+      <li><strong>お子さんに渡す</strong><p>「子どもに渡す」を押すと、選んだカードが並びます。</p></li>
+      <li><strong>保護者ホームに戻る</strong><p>右上の「保護者ホームへ」を押して、計算に答えます。</p></li>
     </ol>
     <div class="guide-actions">
-      <button id="guide-sample" type="button" class="primary">お試しの2枚を選ぶ</button>
+      <button id="guide-sample" type="button" class="primary">数と形の2枚を試す</button>
       <button id="guide-start" type="button">自分で選ぶ</button>
       <button id="guide-close" type="button">あとで見る</button>
     </div>
@@ -164,17 +165,23 @@
   </dialog>
 
   <dialog id="parent" aria-labelledby="parent-title">
-    <button type="button" id="parent-close" class="close">閉じる</button><h2 id="parent-title">カード箱の設定</h2>
+    <div class="parent-heading">
+      <h2 id="parent-title" tabindex="-1">カード箱の設定</h2>
+      <button type="button" id="parent-close" class="close">閉じる</button>
+    </div>
     <form id="gate">
-      <label for="answer">保護者の方は、次の計算の答えを入力してください。<strong id="challenge"></strong></label>
+      <label for="answer">保護者の方は、計算の答えを入力してください。<strong id="challenge"></strong></label>
       <div class="gate-row"><input id="answer" inputmode="numeric" required autocomplete="off" aria-label="答え"><button id="gate-submit" class="primary" type="submit">保護者ホームに戻る</button></div>
       <p id="gate-error" role="status"></p>
     </form>
     <section id="controls" hidden>
       <div class="planner-section">
-        <div class="basket-tools"><label for="basket-select">編集するカード箱</label><select id="basket-select"></select><button type="button" id="basket-new">新しいカード箱を作る</button></div>
-        <label for="basket-name">カード箱の名前</label>
-        <input type="text" id="basket-name" maxlength="30">
+        <div id="basket-switch" hidden><label for="basket-select">編集するカード箱</label><select id="basket-select"></select></div>
+        <div class="basket-tools">
+          <label for="basket-name">カード箱の名前</label>
+          <input type="text" id="basket-name" maxlength="30">
+          <button type="button" id="basket-new" aria-label="新しいカード箱を作る">新しく作る</button>
+        </div>
         <p id="basket-message" role="status"></p>
       </div>
       <section class="planner-section" id="preset-section"><h3>おすすめの組み合わせ</h3><div id="basket-presets"></div></section>
@@ -182,8 +189,10 @@
       <section class="planner-section">
         <h3>お子さんに渡せる動画</h3>
         <p id="basket-count" aria-live="polite"></p>
-        <button id="show-handoff-preview" type="button" hidden>こども画面を確認</button>
-        <button id="open-print" type="button" hidden>絵カードを印刷</button>
+        <div class="actions">
+          <button id="show-handoff-preview" type="button" hidden>こども画面を確認</button>
+          <button id="open-print" type="button" hidden>絵カードを印刷</button>
+        </div>
         <label for="limit">1日の視聴回数</label>
         <div id="limit-options" class="actions" aria-label="視聴回数の目安">
           <button type="button" data-limit="1">1回</button>
@@ -208,7 +217,7 @@
       <label class="youtube-option"><input type="checkbox" id="auto-next"> オリジナル動画が終わったら、5秒後に次の動画を再生する</label>
       <div class="save-row">
         <p id="basket-save-error" role="alert" tabindex="-1" hidden>カード箱を保存できませんでした。編集内容はこの画面に残っています。ブラウザーのサイトデータ設定や空き容量を確認してから、もう一度お試しください。</p>
-        <button type="button" id="save">保存してホームへ</button><button class="primary" type="button" id="handoff">こども画面を開く</button>
+        <button type="button" id="save">保存してホームへ</button><button class="primary" type="button" id="handoff">子どもに渡す</button>
       </div>
     </section>
   </dialog>
@@ -223,9 +232,10 @@
   </dialog>
   <dialog id="discard-basket" aria-labelledby="discard-title" aria-describedby="discard-description">
     <h2 id="discard-title">保存していない変更があります</h2>
-    <p id="discard-description">ここで閉じると、今回の編集内容は保存されません。</p>
+    <p id="discard-description">変更を保存してホームに戻りますか？</p>
     <div class="actions">
       <button type="button" id="discard-cancel" class="primary" autofocus>編集を続ける</button>
+      <button type="button" id="discard-save">保存してホームへ</button>
       <button type="button" id="discard-confirm">保存せずに閉じる</button>
     </div>
   </dialog>
