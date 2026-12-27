@@ -956,5 +956,1186 @@
     "language": "en",
     "picture": "farm",
     "pictureLabel": "どうぶつの なきごえ"
+  },
+  {
+    "id": "cq7WZs973GE",
+    "topic": "english",
+    "title": "メイシーちゃん｜Bath",
+    "channel": "メイシーちゃん（Maisy）",
+    "activity": "おふろの場面で、泡を表す英語「bubbles」を聞いてみましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=cq7WZs973GE",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "泡のまねっこ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "なし",
+      "steps": [
+        "手のひらで泡を作るまねをする。",
+        "指で小さな泡を描きながら「Bubbles!」と言う。",
+        "両手を広げ、大きな泡を作ってみる。"
+      ],
+      "prompt": "「Big bubbles!」大きな泡、できるかな？",
+      "keywords": [
+        "お風呂",
+        "泡",
+        "バブル",
+        "入浴"
+      ]
+    },
+    "language": "en",
+    "picture": "bath",
+    "pictureLabel": "おふろの あわ"
+  },
+  {
+    "id": "TZTIkzAMvnY",
+    "topic": "english",
+    "title": "メイシーちゃん｜Bedtime",
+    "channel": "メイシーちゃん（Maisy）",
+    "activity": "眠る前のあいさつを、メイシーちゃんと一緒に聞いてみましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=TZTIkzAMvnY",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "ぬいぐるみにおやすみ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "ぬいぐるみ、ハンカチ",
+      "steps": [
+        "ぬいぐるみをそっと寝かせる。",
+        "ハンカチを布団に見立ててかける。",
+        "「Good night」と小さな声であいさつする。"
+      ],
+      "prompt": "「Good night, teddy.」くまさんにも言ってみる？",
+      "keywords": [
+        "寝る",
+        "寝かしつけ",
+        "就寝",
+        "夜",
+        "ベッド"
+      ]
+    },
+    "language": "en",
+    "picture": "bed",
+    "pictureLabel": "おやすみの じかん"
+  },
+  {
+    "id": "jAieOnVLIk8",
+    "topic": "english",
+    "title": "メイシーちゃん｜Train",
+    "channel": "メイシーちゃん（Maisy）",
+    "activity": "汽車に乗ってくる動物に注目。英語の数え方を聞いてみましょう。",
+    "age": "2–4歳",
+    "watch": "https://www.youtube.com/watch?v=jAieOnVLIk8",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "動物の汽車",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "materials": "ぬいぐるみ2〜3個",
+      "steps": [
+        "ぬいぐるみを一列に並べて汽車にする。",
+        "「One, two」と一つずつ指さす。",
+        "先頭のぬいぐるみを交代して出発する。"
+      ],
+      "prompt": "「All aboard!」次は誰が乗るかな？",
+      "keywords": [
+        "汽車",
+        "電車",
+        "乗り物",
+        "数",
+        "のりもの"
+      ]
+    },
+    "language": "en",
+    "picture": "train",
+    "pictureLabel": "どうぶつの きしゃ"
+  },
+  {
+    "id": "QFrmYWi31nE",
+    "topic": "english",
+    "title": "メイシーちゃん｜Playground",
+    "channel": "メイシーちゃん（Maisy）",
+    "activity": "ブランコや滑り台で遊ぶ場面から、公園の遊具の名前を聞いてみましょう。",
+    "age": "2–4歳",
+    "watch": "https://www.youtube.com/watch?v=QFrmYWi31nE",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "指のブランコ",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "片方の手のひらをブランコの座面にする。",
+        "もう片方の指を座らせて前後に揺らす。",
+        "「Swing!」と言って、揺らす役を交代する。"
+      ],
+      "prompt": "「Up and down!」手を上下に動かしてみる？",
+      "keywords": [
+        "公園",
+        "ブランコ",
+        "すべりだい",
+        "おそと"
+      ]
+    },
+    "language": "en",
+    "picture": "swing",
+    "pictureLabel": "こうえんで あそぼう"
+  },
+  {
+    "id": "KQwghyCyMZQ",
+    "topic": "english",
+    "title": "メイシーちゃん｜Rabbit",
+    "channel": "メイシーちゃん（Maisy）",
+    "activity": "散歩中に出会ううさぎに注目して、動物の名前を英語で呼んでみましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=KQwghyCyMZQ",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "うさぎの耳",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "なし",
+      "steps": [
+        "頭の上に両手を立てて耳にする。",
+        "「Rabbit」と言って耳をぴょこぴょこ動かす。",
+        "うさぎが隠れるまねをして、手を下ろす。"
+      ],
+      "prompt": "「Where’s the rabbit?」うさぎさんはどこかな？",
+      "keywords": [
+        "うさぎ",
+        "動物",
+        "どうぶつ",
+        "みみ"
+      ]
+    },
+    "language": "en",
+    "picture": "meadow",
+    "pictureLabel": "うさぎと おさんぽ"
+  },
+  {
+    "id": "52nUno2IesA",
+    "topic": "english",
+    "title": "メイシーちゃん｜Farm",
+    "channel": "メイシーちゃん（Maisy）",
+    "activity": "牧場でメイシーちゃんを手伝う黒い猫を見つけましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=52nUno2IesA",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "猫のかくれんぼ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "猫の絵やぬいぐるみ、タオル",
+      "steps": [
+        "猫をタオルの陰に隠す。",
+        "耳だけを見せて「Where’s the cat?」と聞く。",
+        "猫を見せて「Here it is!」と声をかける。"
+      ],
+      "prompt": "「A black cat!」黒い猫を見つけたね。",
+      "keywords": [
+        "牧場",
+        "農場",
+        "ねこ",
+        "猫",
+        "farm",
+        "cat",
+        "くろ"
+      ]
+    },
+    "language": "en",
+    "picture": "barn",
+    "pictureLabel": "ぼくじょうの ねこ"
+  },
+  {
+    "id": "-ASvZYsr3Ws",
+    "topic": "food",
+    "title": "おじゃがのたび まとめ1",
+    "channel": "シナぷしゅch",
+    "activity": "ころころ転がるじゃがいもが、どんな料理になるか見てみましょう。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=-ASvZYsr3Ws",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "おいもがころころ",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "丸めたタオル",
+      "steps": [
+        "タオルを丸めておいもに見立てる。",
+        "大人が床でゆっくり転がす。",
+        "止まったら、おいもを手で包んでお皿にのせるまねをする。"
+      ],
+      "prompt": "おいも、ころころ。どこまで行くかな？",
+      "keywords": [
+        "じゃがいも",
+        "野菜",
+        "料理",
+        "ころころ"
+      ]
+    },
+    "language": "ja",
+    "picture": "potato",
+    "pictureLabel": "おじゃがの たび"
+  },
+  {
+    "id": "RGrkmj5Cznk",
+    "topic": "sounds",
+    "title": "どてっ まとめ1",
+    "channel": "シナぷしゅch",
+    "activity": "物が倒れる動きと、その瞬間の音を一緒に楽しみましょう。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=RGrkmj5Cznk",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "倒れる音のまね",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "柔らかい積み木",
+      "steps": [
+        "大人が積み木を一つ立てる。",
+        "ゆっくり倒しながら「ぱたっ」と声を添える。",
+        "倒し方を変えて「どてっ」と言ってみる。"
+      ],
+      "prompt": "今度は、どんな音がするかな？",
+      "keywords": [
+        "オノマトペ",
+        "擬音",
+        "つみき"
+      ]
+    },
+    "language": "ja",
+    "picture": "tumble",
+    "pictureLabel": "どてっ ぱたっ"
+  },
+  {
+    "id": "yVEXqKkhb-Y",
+    "topic": "baby",
+    "title": "せかいのいないいないばぁ まとめ1",
+    "channel": "シナぷしゅch",
+    "activity": "いろいろな言葉で「いないいないばあ」を楽しめる動画です。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=yVEXqKkhb-Y",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "ふたつのばあ",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "なし",
+      "steps": [
+        "大人が手で自分の顔を隠す。",
+        "ゆっくり手を開き、日本語で「ばあ」と言う。",
+        "次は「Peekaboo!」と言って手を開く。"
+      ],
+      "prompt": "次はどっちの「ばあ」にしようか？",
+      "keywords": [
+        "いないいないばぁ",
+        "かくれんぼ",
+        "英語",
+        "多言語",
+        "peekaboo"
+      ]
+    },
+    "language": "ja",
+    "picture": "peek",
+    "pictureLabel": "せかいの いないいないばあ"
+  },
+  {
+    "id": "sqw_hY2k_rs",
+    "topic": "movement",
+    "title": "ぷぷっとすとっぷ まとめ",
+    "channel": "シナぷしゅch",
+    "activity": "動いて、止まって、また動く。親子で合図に合わせて遊びましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=sqw_hY2k_rs",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "ぴたっと止まろう",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "なし",
+      "steps": [
+        "座ったまま両手をゆっくり振る。",
+        "大人の「ストップ」で手を止める。",
+        "今度は子どもの合図で大人が止まる。"
+      ],
+      "prompt": "次はどんなポーズで止まろうか？",
+      "keywords": [
+        "だるまさんがころんだ",
+        "ダンス",
+        "からだ"
+      ]
+    },
+    "language": "ja",
+    "picture": "stop",
+    "pictureLabel": "ぷぷっと すとっぷ"
+  },
+  {
+    "id": "K3NSFwaAgf4",
+    "topic": "numbers",
+    "title": "ぼくたちかたちたち まとめ",
+    "channel": "シナぷしゅch",
+    "activity": "丸、三角、四角が仲間を探す様子を見て、同じ形を探しましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=K3NSFwaAgf4",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "形の仲間探し",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "丸いお皿、四角いハンカチ",
+      "steps": [
+        "大人が丸いお皿を見せる。",
+        "指でお皿のふちを一周する。",
+        "ハンカチに持ち替え、角を一つずつ触る。"
+      ],
+      "prompt": "丸い形と四角い形、どっちを見つけた？",
+      "keywords": [
+        "まる",
+        "さんかく",
+        "しかく",
+        "図形"
+      ]
+    },
+    "language": "ja",
+    "picture": "puzzle",
+    "pictureLabel": "ぼくたち かたちたち"
+  },
+  {
+    "id": "sitoWNldUfY",
+    "topic": "sounds",
+    "title": "おとのカタチ まとめ1",
+    "channel": "シナぷしゅch",
+    "activity": "おもちゃ箱や台所、公園の音が、どんな形に見えるか想像してみましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=sitoWNldUfY",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "音を指で描こう",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "なし",
+      "steps": [
+        "大人が手を一度たたく。",
+        "次に手のひらをこすって音を出す。",
+        "音に合わせて空中に点や線を描く。"
+      ],
+      "prompt": "「パン」と「すりすり」、どんな形に見える？",
+      "keywords": [
+        "耳",
+        "音あそび",
+        "台所",
+        "公園"
+      ]
+    },
+    "language": "ja",
+    "picture": "bell",
+    "pictureLabel": "おとの かたち"
+  },
+  {
+    "id": "fso6oHt4gQg",
+    "topic": "food",
+    "title": "くだものあわせ まとめ",
+    "channel": "シナぷしゅch",
+    "activity": "同じ果物が重なる場面を見ながら、色や形を比べてみましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=fso6oHt4gQg",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "同じ果物を探そう",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "同じ果物が2つ、別の果物が1つ",
+      "steps": [
+        "果物を三つ並べる。",
+        "大人が一つを指さし、同じものを探す。",
+        "見つけた二つを隣に置いて名前を言う。"
+      ],
+      "prompt": "このりんごと同じなのは、どっちかな？",
+      "keywords": [
+        "りんご",
+        "果物",
+        "色",
+        "形",
+        "マッチング"
+      ]
+    },
+    "language": "ja",
+    "picture": "apples",
+    "pictureLabel": "くだもの あわせ"
+  },
+  {
+    "id": "kedD2MXri2Q",
+    "topic": "kana",
+    "title": "あいうえおえかき まとめ",
+    "channel": "シナぷしゅch",
+    "activity": "ひらがなと絵の組み合わせを眺めて、好きな音を一つ選びましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=kedD2MXri2Q",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "あから始まる絵",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "紙、クレヨン",
+      "steps": [
+        "大人が紙に「あ」と大きく書く。",
+        "隣に赤いりんごを描く。",
+        "「あかの、あ」と声に出して一緒に色を塗る。"
+      ],
+      "prompt": "「あ」から始まるもの、ほかにあるかな？",
+      "keywords": [
+        "あいうえお",
+        "文字",
+        "お絵かき",
+        "ひらがな"
+      ]
+    },
+    "language": "ja",
+    "picture": "crayon",
+    "pictureLabel": "あいうえお おえかき"
+  },
+  {
+    "id": "_iDv_jxhsL0",
+    "topic": "baby",
+    "title": "いないいないばあ｜こどもちゃれんじぷち",
+    "channel": "しまじろうチャンネル",
+    "activity": "顔を隠して、また見せる。次に顔が出てくる瞬間を一緒に待ちましょう。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=_iDv_jxhsL0",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "ゆっくり、ばあ",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "なし",
+      "steps": [
+        "大人が手で自分の顔を隠す。",
+        "指の間から少しだけ顔を見せる。",
+        "目が合ったら、手を開いて笑いかける。"
+      ],
+      "prompt": "お顔が見えてきたよ。ばあ！",
+      "keywords": [
+        "こどもちゃれんじ",
+        "ぷち",
+        "いないいないばあ"
+      ]
+    },
+    "language": "ja",
+    "picture": "paws",
+    "pictureLabel": "しまじろうと ばあ！"
+  },
+  {
+    "id": "_5t1gU_vj5c",
+    "topic": "movement",
+    "title": "しまじろうとあそぼ｜ボールあそび",
+    "channel": "しまじろうチャンネル",
+    "activity": "転がるボールの動きに合わせて「ころころ」と声をかけましょう。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=_5t1gU_vj5c",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "ボールをどうぞ",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "柔らかい大きなボール",
+      "steps": [
+        "床に座り、向かい合う。",
+        "大人がボールをゆっくり転がす。",
+        "子どもが触れたら「届いたね」と声をかける。"
+      ],
+      "prompt": "ころころ、そっちまで届いたかな？",
+      "keywords": [
+        "こどもちゃれんじ",
+        "ぼーる",
+        "オノマトペ"
+      ]
+    },
+    "language": "ja",
+    "picture": "ballplay",
+    "pictureLabel": "ボールを ころころ"
+  },
+  {
+    "id": "Sp8c9VfkTJo",
+    "topic": "colors",
+    "title": "しまじろうとあそぼ｜カップあそび",
+    "channel": "しまじろうチャンネル",
+    "activity": "重ねたり並べたりするカップの色を、親子で見つけましょう。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=Sp8c9VfkTJo",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "カップのかくれんぼ",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "色の違うプラスチックのコップ2個",
+      "steps": [
+        "大人がコップを一つずつ見せて色を言う。",
+        "小さなコップを大きなコップに重ねる。",
+        "一つずつ取り出して、もう一度色を言う。"
+      ],
+      "prompt": "どっちの色のコップが出てくるかな？",
+      "keywords": [
+        "色あそび",
+        "コップ",
+        "かさねる",
+        "こどもちゃれんじ"
+      ]
+    },
+    "language": "ja",
+    "picture": "cups",
+    "pictureLabel": "いろいろ カップ"
+  },
+  {
+    "id": "Bu-Ewwy4mJ0",
+    "topic": "vehicles",
+    "title": "しまじろうとあそぼ｜のりもの",
+    "channel": "しまじろうチャンネル",
+    "activity": "車が走る様子を見て、身近な乗り物の音をまねしてみましょう。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=Bu-Ewwy4mJ0",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "手のひらの道路",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "なし",
+      "steps": [
+        "大人が腕を伸ばして道路にする。",
+        "反対の手を車に見立てて腕の上を走らせる。",
+        "手のひらまで来たら「ピタッ」と止まる。"
+      ],
+      "prompt": "ブーブー、どこにお出かけする？",
+      "keywords": [
+        "車",
+        "自動車",
+        "こどもちゃれんじ",
+        "ぶーぶー"
+      ]
+    },
+    "language": "ja",
+    "picture": "car",
+    "pictureLabel": "くるまが はしるよ"
+  },
+  {
+    "id": "ls74POvu-s0",
+    "topic": "animals",
+    "title": "うみのダンス",
+    "channel": "ピンキッツ・ベイビーシャーク",
+    "activity": "海の動物たちの動きに合わせて、手をゆっくり動かしてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=ls74POvu-s0",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "海の生き物になろう",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手を合わせて小さな魚を作る。",
+        "指を広げてタコの足のように動かす。",
+        "両手を頭の上で開いてクジラの潮を表す。"
+      ],
+      "prompt": "お魚とタコ、どっちになってみたい？",
+      "keywords": [
+        "海",
+        "さかな",
+        "たこ",
+        "くじら",
+        "ダンス"
+      ]
+    },
+    "language": "ja",
+    "picture": "ocean",
+    "pictureLabel": "うみの ダンス"
+  },
+  {
+    "id": "k9ws2L3rAt0",
+    "topic": "animals",
+    "title": "うみのどうぶつ｜ラッコ",
+    "channel": "ピンキッツ・ベイビーシャーク",
+    "activity": "水に浮かぶラッコの姿を見ながら、どんなふうに手を使うか探してみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=k9ws2L3rAt0",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "ラッコのまね",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "ハンカチ",
+      "steps": [
+        "ハンカチを小さくたたんで貝に見立てる。",
+        "座ったまま両手で貝を抱える。",
+        "ラッコが波に揺られるように、体を左右にゆっくり揺らす。"
+      ],
+      "prompt": "ラッコさん、何を抱っこしているのかな？",
+      "keywords": [
+        "海",
+        "らっこ",
+        "水族館",
+        "どうぶつ"
+      ]
+    },
+    "language": "ja",
+    "picture": "otter",
+    "pictureLabel": "ラッコと うみ"
+  },
+  {
+    "id": "Y1C3biM_ZLA",
+    "topic": "vehicles",
+    "title": "乗り物のなまえ｜のりものパズル",
+    "channel": "ピンキッツ・ベイビーシャーク",
+    "activity": "バスや新幹線などの乗り物を見比べて、知っている名前を探しましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=Y1C3biM_ZLA",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "何の乗り物かな？",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "大人がハンドルを回すまねをする。",
+        "子どもに車やバスを思い浮かべてもらう。",
+        "今度は腕を車輪のように回して、列車のまねをする。"
+      ],
+      "prompt": "おうちの近くで見た乗り物はどれ？",
+      "keywords": [
+        "バス",
+        "新幹線",
+        "電車",
+        "ごみ収集車",
+        "パズル"
+      ]
+    },
+    "language": "ja",
+    "picture": "townbus",
+    "pictureLabel": "まちの のりもの"
+  },
+  {
+    "id": "N8vOpV8iTiw",
+    "topic": "habits",
+    "title": "ねるじかん",
+    "channel": "ピンキッツ・ベイビーシャーク",
+    "activity": "寝る前の支度を親子で振り返り、いつものあいさつを決めてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=N8vOpV8iTiw",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "おやすみの合図",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "ぬいぐるみ",
+      "steps": [
+        "ぬいぐるみの寝る場所を決める。",
+        "「もう寝る時間だね」と声をかける。",
+        "一緒に手を振って「おやすみ」とあいさつする。"
+      ],
+      "prompt": "今日は何に「おやすみ」を言おうか？",
+      "keywords": [
+        "ねんね",
+        "寝る",
+        "就寝",
+        "おやすみ",
+        "寝かしつけ"
+      ]
+    },
+    "language": "ja",
+    "picture": "starbed",
+    "pictureLabel": "ねる じかん"
+  },
+  {
+    "id": "m5icAwgl1j8",
+    "topic": "food",
+    "title": "くだもの・やさいあそびうた",
+    "channel": "ピンキッツ・ベイビーシャーク",
+    "activity": "身近な果物や野菜の名前を聞いて、食卓に出てくるものを探しましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=m5icAwgl1j8",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "お買い物ごっこ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "果物や野菜の絵、袋",
+      "steps": [
+        "大人が絵を二つ並べて店員になる。",
+        "「りんごをください」と声をかけ、絵を選んで袋に入れる。",
+        "店員とお客さんの役を交代する。"
+      ],
+      "prompt": "今日はどんな野菜を買おうか？",
+      "keywords": [
+        "果物",
+        "野菜",
+        "いちご",
+        "にんじん",
+        "食べ物"
+      ]
+    },
+    "language": "ja",
+    "picture": "produce",
+    "pictureLabel": "くだものと やさい"
+  },
+  {
+    "id": "EIEJQRRZFko",
+    "topic": "animals",
+    "title": "なんのこえ？｜What Do You Hear?",
+    "channel": "Super Simple 日本語",
+    "activity": "動物の鳴き声を聞いて、どの動物か考えてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=EIEJQRRZFko",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "鳴き声クイズ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "大人が「ワンワン」と声を出す。",
+        "子どもが犬を思い浮かべたら、手で耳のまねをする。",
+        "次は猫や牛の鳴き声で遊ぶ。"
+      ],
+      "prompt": "「ニャー」と鳴くのはだあれ？",
+      "keywords": [
+        "動物",
+        "鳴き声",
+        "いぬ",
+        "犬",
+        "ねこ"
+      ]
+    },
+    "language": "ja",
+    "picture": "puppy",
+    "pictureLabel": "なんの こえ？"
+  },
+  {
+    "id": "MWbqDo34rSs",
+    "topic": "baby",
+    "title": "いない いない ばあ｜Peek-A-Boo",
+    "channel": "Super Simple 日本語",
+    "activity": "隠れている猫を探しながら、顔を出すタイミングで一緒に「ばあ」と言ってみましょう。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=MWbqDo34rSs",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "ねこちゃん、ばあ",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "ぬいぐるみ、タオル",
+      "steps": [
+        "大人がぬいぐるみをタオルの後ろに隠す。",
+        "耳を少しだけ出し、子どもの反応を待つ。",
+        "ぬいぐるみを見せて「ばあ」と声をかける。"
+      ],
+      "prompt": "お耳が見えたよ。だれかな？",
+      "keywords": [
+        "いないいないばあ",
+        "ねこ",
+        "かくれんぼ",
+        "peekaboo"
+      ]
+    },
+    "language": "ja",
+    "picture": "kitten",
+    "pictureLabel": "ねこちゃん どこ？"
+  },
+  {
+    "id": "hRGU1xrAmPI",
+    "topic": "movement",
+    "title": "はじまるよ｜手遊び",
+    "channel": "うたスタ クラップクラップ",
+    "activity": "手遊びの動きに合わせて、指を少しずつ開いてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=hRGU1xrAmPI",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "指がひらくよ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "大人が手を軽く握って見せる。",
+        "指を一つずつゆっくり開く。",
+        "両手を開いたら、子どもと手を振り合う。"
+      ],
+      "prompt": "今度は何本の指を開こうか？",
+      "keywords": [
+        "うたスタ",
+        "手あそび",
+        "指",
+        "童謡"
+      ]
+    },
+    "language": "ja",
+    "picture": "hands",
+    "pictureLabel": "てあそび はじまるよ"
+  },
+  {
+    "id": "04PXLLciBzs",
+    "topic": "food",
+    "title": "おべんとウインナー",
+    "channel": "おどりっぴぃのおへや",
+    "activity": "お弁当の中に入る食べ物を見つけて、お弁当屋さんになってみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=04PXLLciBzs",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "おべんとう屋さん",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "紙、クレヨン",
+      "steps": [
+        "紙に大きなお弁当箱を描く。",
+        "好きなおかずを一つ選んで中に描く。",
+        "親子で一品ずつ足し、お弁当の名前を考える。"
+      ],
+      "prompt": "次はどんなおかずを入れようか？",
+      "keywords": [
+        "うたスタ",
+        "おにぎり",
+        "ウインナー",
+        "お弁当",
+        "おかず"
+      ]
+    },
+    "language": "ja",
+    "picture": "bento",
+    "pictureLabel": "おべんとうを つくろう"
+  },
+  {
+    "id": "qMegstUNaj4",
+    "topic": "phonics",
+    "title": "Alphablocks｜The Letter A",
+    "channel": "Alphablocks",
+    "activity": "アルファベットの名前と、単語の中で聞こえる音を聞き分けてみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=qMegstUNaj4",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "Aを探そう",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "紙、ペン",
+      "steps": [
+        "大人が紙に「A」と「a」を書く。",
+        "「apple」と言いながら最初の音に耳を傾ける。",
+        "紙にりんごを描いて、文字の横に並べる。"
+      ],
+      "prompt": "「Apple」の最初にどんな音が聞こえる？",
+      "keywords": [
+        "A",
+        "apple",
+        "アルファベット",
+        "英語",
+        "発音"
+      ]
+    },
+    "language": "en",
+    "picture": "letter-a",
+    "pictureLabel": "Aの おと"
+  },
+  {
+    "id": "IaNo0YV4MTU",
+    "topic": "phonics",
+    "title": "Alphablocks｜The Letter S",
+    "channel": "Alphablocks",
+    "activity": "Sの音を聞いて、息がどんなふうに出るか試してみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=IaNo0YV4MTU",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "へびの音",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "指で空中に大きなSを描く。",
+        "口から息を細く出して「sss」と言う。",
+        "「sun」とゆっくり言い、最初の音を聞く。"
+      ],
+      "prompt": "「Sun」の最初の音を一緒に言ってみる？",
+      "keywords": [
+        "S",
+        "sun",
+        "アルファベット",
+        "英語",
+        "発音"
+      ]
+    },
+    "language": "en",
+    "picture": "letter-s",
+    "pictureLabel": "Sの おと"
+  },
+  {
+    "id": "-FcJYS-TAZE",
+    "topic": "phonics",
+    "title": "Alphablocks｜Cat",
+    "channel": "Alphablocks",
+    "activity": "三つの文字の音がつながって一つの言葉になる様子を見てみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=-FcJYS-TAZE",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "音をつなげよう",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "紙、ペン",
+      "steps": [
+        "大人が紙に「cat」と書く。",
+        "一文字ずつ指さしながら、動画で聞いた音をまねする。",
+        "指を左から右へ動かして「cat」と続けて言う。"
+      ],
+      "prompt": "「Cat」って、どんな動物のことかな？",
+      "keywords": [
+        "cat",
+        "ねこ",
+        "英語",
+        "英単語",
+        "文字",
+        "つづり"
+      ]
+    },
+    "language": "en",
+    "picture": "catword",
+    "pictureLabel": "catを よんでみよう"
+  },
+  {
+    "id": "GzrjwOQpAl0",
+    "topic": "english",
+    "title": "The Wheels on the Bus",
+    "channel": "Super Simple Songs",
+    "activity": "バスの車輪が回る動きに合わせて、英語の音を聞いてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=GzrjwOQpAl0",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "くるくる車輪",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手で大きなハンドルを握るまねをする。",
+        "「Bus」と言いながら左右に動かす。",
+        "両腕をゆっくり回して車輪のまねをする。"
+      ],
+      "prompt": "「Where shall we go?」どこへ行こうか？",
+      "keywords": [
+        "バス",
+        "乗り物",
+        "英語",
+        "うた",
+        "bus"
+      ]
+    },
+    "language": "en",
+    "picture": "schoolbus",
+    "pictureLabel": "バスで おでかけ"
+  },
+  {
+    "id": "frN3nvhIHUk",
+    "topic": "english",
+    "title": "Do You Like Broccoli Ice Cream?",
+    "channel": "Super Simple Songs",
+    "activity": "食べ物の名前を聞いて、英語で好きなものを聞き合いましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=frN3nvhIHUk",
+    "embedVerified": false,
+    "madeForKids": null,
+    "play": {
+      "name": "好きな食べ物は？",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "大人が「Do you like apples?」と聞く。",
+        "子どもがうなずいたら「Yes!」と声を添える。",
+        "次は子どもが好きな食べ物を選び、同じ質問で遊ぶ。"
+      ],
+      "prompt": "「Do you like ice cream?」アイスは好き？",
+      "keywords": [
+        "ブロッコリー",
+        "アイスクリーム",
+        "食べ物",
+        "英語",
+        "好き"
+      ]
+    },
+    "language": "en",
+    "picture": "broccoli",
+    "pictureLabel": "なにが すき？"
   }
 ]

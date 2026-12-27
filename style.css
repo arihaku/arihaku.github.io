@@ -136,7 +136,7 @@ dialog::backdrop {background:#16303399}.close {float:right;margin:0 0 .5rem .5re
 .choice-copy strong,.choice-copy small {display:block}.choice-copy small {margin-top:.15rem;font-size:.875rem;color:var(--muted)}
 #basket-name,#limit {margin:.3rem 0 .5rem}#limit {display:block;max-width:8rem}
 .save-row {margin:.8rem 0;justify-content:flex-end}.helper {margin:.5rem 0;font-size:.95rem}.preset {font-size:.95rem}
-body.child .hero,body.child .collections,body.child .tools,body.child .today,body.child .meta,body.child #clear-channel,body.child #viewer .play,body.child .card .actions,body.child footer {display:none}
+body.child .hero,body.child .collections,body.child .tools,body.child .today,body.child .meta,body.child #viewer .play,body.child .card .actions,body.child footer {display:none}
 body.child .library {margin-top:1.5rem}
 body.child .cover-name {text-align:center;padding:.75rem .45rem .85rem;font-size:1.15rem}
 #handoff-preview .cover-name {text-align:center;padding:.6rem .45rem .7rem;font-size:1.05rem}
@@ -575,3 +575,50 @@ body:not(.child) #cards .card {max-width:none}
   grid-template-columns:minmax(0,260px);
   justify-content:center;
 }
+#series {margin:1.4rem 0 2rem}
+#series-title {font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:.85rem}
+#featured-series {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.series-link {display:grid;grid-template-columns:3.6rem minmax(0,1fr);align-items:center;text-align:left;column-gap:.75rem;padding:.7rem;border-color:var(--rule);border-radius:16px}
+.series-link .picture {grid-row:span 2;border-radius:10px}
+.series-link strong {font-size:1rem;overflow-wrap:anywhere}
+.series-count {color:var(--muted);font-weight:500;font-size:.88rem}
+#watch .youtube-link {display:flex;justify-content:center;text-align:center;background:var(--teal);color:white;font-weight:700;text-decoration:none;border-radius:12px;padding:.55rem .65rem;margin-top:.6rem}
+#watch .youtube-link:hover {background:#0a564a}
+#watch .youtube-link::after {content:"↗";margin-left:.4rem}
+.library-quick-filters {display:flex;flex-wrap:wrap;gap:.5rem}
+#young-only {font-size:.9rem;padding:.55rem .75rem}
+body.child .library-quick-filters,body:not(.setup) #series {display:none}
+@media(max-width:850px) {
+  #featured-series {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .series-link {grid-template-columns:2.6rem minmax(0,1fr);gap:0 .5rem;padding:.55rem}
+  .series-link strong {font-size:.91rem}
+  .series-count {font-size:.8rem}
+}
+@media(max-width:460px) {
+  .series-link {grid-template-columns:2.35rem minmax(0,1fr);gap:.1rem .4rem}
+  .series-link strong {font-size:.85rem}
+  .library-quick-filters {gap:.4rem}
+  #young-only,#playable-only {font-size:.86rem;padding:.45rem .68rem}
+}
+@media(max-width:360px) {
+  .series-link {grid-template-columns:2rem minmax(0,1fr);gap:0 .25rem;padding:.45rem}
+  .series-link strong {font-size:.8rem}
+}
+.picture:is(.art-bath,.art-bed,.art-train,.art-swing,.art-meadow,.art-barn,.art-potato,.art-tumble,.art-peek,.art-stop,.art-puzzle,.art-bell,.art-apples,.art-crayon,.art-paws,.art-ballplay) {background-image:url("plays-1.jpg")}
+.picture:is(.art-cups,.art-car,.art-ocean,.art-otter,.art-townbus,.art-starbed,.art-produce,.art-puppy,.art-kitten,.art-hands,.art-bento,.art-letter-a,.art-letter-s,.art-catword,.art-schoolbus,.art-broccoli) {background-image:url("plays-2.jpg")}
+.art-bath,.art-cups {background-position:0 0}
+.art-bed,.art-car {background-position:33.333333% 0}
+.art-train,.art-ocean {background-position:66.666667% 0}
+.art-swing,.art-otter {background-position:100% 0}
+.art-meadow,.art-townbus {background-position:0 33.333333%}
+.art-barn,.art-starbed {background-position:33.333333% 33.333333%}
+.art-potato,.art-produce {background-position:66.666667% 33.333333%}
+.art-tumble,.art-puppy {background-position:100% 33.333333%}
+.art-peek,.art-kitten {background-position:0 66.666667%}
+.art-stop,.art-hands {background-position:33.333333% 66.666667%}
+.art-puzzle,.art-bento {background-position:66.666667% 66.666667%}
+.art-bell,.art-letter-a {background-position:100% 66.666667%}
+.art-apples,.art-letter-s {background-position:0 100%}
+.art-crayon,.art-catword {background-position:33.333333% 100%}
+.art-paws,.art-schoolbus {background-position:66.666667% 100%}
+.art-ballplay,.art-broccoli {background-position:100% 100%}
