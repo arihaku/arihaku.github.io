@@ -11,8 +11,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="おやこチューブ">
-  <link rel="stylesheet" href="style.css?v=39">
-  <script src="app.js?v=39" defer></script>
+  <link rel="stylesheet" href="style.css?v=40">
+  <script src="app.js?v=40" defer></script>
 </head>
 <body class="setup">
   <a class="skip" href="#library-title">カードの一覧へ</a>
@@ -34,12 +34,13 @@
     </section>
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-content">
-        <h1 id="home-title" tabindex="-1">今日見せたい動画を、<br>わが家のカード箱に。</h1>
-        <p>選んだ動画だけが、お子さんの画面に並びます。</p>
+        <h1 id="home-title" tabindex="-1">好きなチャンネルから、<br>今日の動画を選ぼう。</h1>
+        <p>選んだカードだけがお子さんの画面に並びます。</p>
         <p id="home-remaining" role="status" hidden></p>
         <div class="hero-actions">
-          <button class="primary" id="setup-hero" type="button">見せたい動画を選ぶ</button>
+          <button class="primary" id="open-channels" type="button">チャンネルから選ぶ</button>
           <button id="resume-box" type="button" hidden></button>
+          <button id="setup-hero" type="button">カード箱を作る</button>
         </div>
         <div class="home-help">
           <button id="guide-open" type="button">使い方を見る</button>
@@ -55,11 +56,11 @@
     </section>
     <div id="weekday-plan"></div>
     <section id="series" aria-labelledby="series-title" hidden>
-      <h2 id="series-title">シリーズから探す</h2>
+      <div class="bar"><h2 id="series-title">チャンネルから探す</h2><button id="all-channels" type="button">すべて見る</button></div>
       <div id="featured-series"></div>
     </section>
     <section id="home-library" aria-labelledby="home-picks-title">
-      <div class="bar"><h2 id="home-picks-title">すぐに見られる動画</h2><a id="browse-library" href="#library-title">動画一覧を見る</a></div>
+      <div class="bar"><h2 id="home-picks-title">ここで再生できる動画</h2><a id="browse-library" href="#library-title">動画一覧を見る</a></div>
       <p id="home-availability" class="helper"></p>
       <div id="home-picks"></div>
     </section>
@@ -75,12 +76,14 @@
       <div class="bar">
         <div><h2 id="library-title" tabindex="-1">動画カード一覧</h2><p id="shelf-summary" role="status"></p></div>
         <div class="library-quick-filters">
+          <button id="change-channel" type="button">チャンネルを選ぶ</button>
           <button id="young-only" type="button" aria-pressed="false">0〜2歳向け</button>
           <button id="playable-only" type="button" aria-pressed="false">ここで再生できる動画</button>
         </div>
         <button id="reset-filters" type="button" hidden>絞り込みを解除</button>
         <div id="counter" aria-live="polite"></div>
       </div>
+      <p id="channel-help" class="helper" hidden>「選ぶ」でカードを集めます。YouTubeはおうちの人が開きます。</p>
       <nav id="category-nav" aria-label="動画のテーマ"></nav>
       <details class="tools">
         <summary>検索・絞り込み</summary>
@@ -102,13 +105,9 @@
       <div><p id="today-label">今日のおすすめ</p><h2 id="today-title"></h2><p id="today-detail"></p></div>
       <button id="today-open" type="button">今日のカードを開く</button>
     </section>
-    <section class="collections" aria-labelledby="collection-title">
-      <h2 id="collection-title">チャンネルから探す</h2>
-      <button type="button" id="channel-edit">表示するチャンネルを選ぶ</button>
-      <div id="channels" class="channels"></div>
-    </section>
     <div id="quick-review" hidden>
-      <button id="quick-clear" type="button">選択を解除</button>
+      <button id="quick-clear" type="button">解除</button>
+      <button id="pick-more" type="button">別のチャンネル</button>
       <button id="quick-preview" class="primary" type="button"></button>
     </div>
   </main>
@@ -146,8 +145,8 @@
     <h2 id="guide-title" tabindex="-1" autofocus>おやこチューブへようこそ</h2>
     <p id="guide-intro">おうちの人が選んだ動画だけが、お子さんの画面に並びます。</p>
     <ol class="guide-steps">
-      <li><strong>動画を選ぶ</strong><p>ホームで「選ぶ」を押して、カードを集めます。</p></li>
-      <li><strong>お子さんに渡す</strong><p>「子どもに渡す」を押すと、選んだカードが並びます。</p></li>
+      <li><strong>動画を選ぶ</strong><p>チャンネルを開き、「選ぶ」でカードを集めます。</p></li>
+      <li><strong>お子さんに渡す</strong><p>選んだカードを確認して「子どもに渡す」を押します。YouTubeは保護者が開きます。</p></li>
       <li><strong>保護者ホームに戻る</strong><p>右上の「保護者ホームへ」を押して、計算に答えます。</p></li>
     </ol>
     <div class="guide-actions">
@@ -157,6 +156,15 @@
     </div>
     <p class="guide-storage">カード箱はこのブラウザーに保存されます。</p>
     </div>
+  </dialog>
+  <dialog id="channel-browser" aria-labelledby="collection-title">
+    <button class="close" id="channel-browser-close" type="button">閉じる</button>
+    <h2 id="collection-title">チャンネルを選ぶ</h2>
+    <label for="channel-search">チャンネル名で探す</label>
+    <input type="search" id="channel-search" placeholder="例：シナぷしゅ、メイシー">
+    <p id="channel-empty" class="helper" hidden>チャンネルが見つかりません。名前を変えてお試しください。</p>
+    <div id="channels" class="channels"></div>
+    <button type="button" id="channel-edit">表示するチャンネルを選ぶ</button>
   </dialog>
   <dialog id="channel-settings" aria-labelledby="channel-settings-title">
     <button class="close" type="button" id="channel-close">閉じる</button>
@@ -205,10 +213,12 @@
       <button type="button" id="parent-close" class="close">閉じる</button>
     </div>
     <form id="gate">
+      <p id="family-title" hidden></p>
       <label for="answer">保護者の方は、計算の答えを入力してください。<strong id="challenge"></strong></label>
       <div class="gate-row"><input id="answer" inputmode="numeric" required autocomplete="off" aria-label="答え"><button id="gate-submit" class="primary" type="submit">保護者ホームに戻る</button></div>
       <p id="gate-error" role="status"></p>
     </form>
+    <div id="family-watch" hidden></div>
     <section id="controls" hidden>
       <div class="planner-section">
         <div id="basket-switch" hidden><label for="basket-select">編集するカード箱</label><select id="basket-select"></select></div>
@@ -222,7 +232,7 @@
       <section class="planner-section" id="preset-section"><h3>おすすめの組み合わせ</h3><div id="basket-presets"></div></section>
       <div id="youtube-settings" hidden><label class="youtube-option"><input type="checkbox" id="include-youtube"> YouTube 動画もお子さんに渡す</label><p class="helper">YouTube のプレーヤーには、カード箱に入れていない関連動画や YouTube へのリンクが表示されることがあります。</p></div>
       <section class="planner-section">
-        <h3>お子さんに渡せる動画</h3>
+        <h3>カード箱の動画</h3>
         <p id="basket-count" aria-live="polite"></p>
         <div class="actions">
           <button id="show-handoff-preview" type="button" hidden>こども画面を確認</button>
@@ -243,8 +253,8 @@
         <div id="choices">
           <div id="ready-choices" class="choice-list"></div>
           <details id="draft-choices">
-            <summary>保護者用の動画・下書き <span id="draft-choice-count"></span></summary>
-            <p class="helper">今の設定では、ここで選んだ動画はお子さんの画面に表示されません。</p>
+            <summary>YouTubeで親子で見る <span id="draft-choice-count"></span></summary>
+            <p class="helper">お子さんの画面で絵を押すと、保護者の確認後にYouTubeで開けます。関連動画や広告が表示されることがあります。</p>
             <div id="draft-choice-list" class="choice-list"></div>
           </details>
         </div>
@@ -259,8 +269,10 @@
   <dialog id="handoff-preview" aria-labelledby="handoff-preview-title" aria-describedby="handoff-preview-summary">
     <button type="button" id="preview-close" class="close">編集に戻る</button>
     <h2 id="handoff-preview-title">こども画面のプレビュー</h2>
-    <p id="handoff-preview-summary" class="helper">お子さんの画面に並ぶカードです。絵を押すと試しに再生できます。</p>
+    <p id="handoff-preview-summary" class="helper">絵を押すと試しに再生できます。</p>
+    <p id="family-notice" class="helper" hidden>「おうちの人と」は保護者がYouTubeで開きます。関連動画や広告が表示されることがあります。</p>
     <h3 id="preview-basket-name"></h3>
+    <button id="preview-only" type="button" hidden>今回選んだカードだけで新しい箱を作る</button>
     <p id="preview-watch-count" class="helper"></p>
     <div id="preview-cards" class="cards"></div>
     <div class="save-row"><button id="preview-handoff" type="button" class="primary"></button></div>
