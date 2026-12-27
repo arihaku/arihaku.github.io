@@ -69,12 +69,12 @@ const featuredSeries = [
   ["Super Simple Songs","英語のうた","schoolbus"]
 ];
 const starterBaskets = [
+  {id:"preset-anpanman", name:"アンパンマン体操・うた", subtitle:"定番ソング＆たいそう", picture:"5", ids:["CaqHOvgAnO0","y6lqPw8T9G4","5mLape5F0Fw","GUTHk7IjI6A"]},
   {id:"preset-morning", name:"朝のしたく", subtitle:"シナぷしゅ・しまじろう・手あらい", picture:"3", ids:["2iAu2j49Fe4","Ixc4ajY2HJw","eMAAmivsXN4"]},
-  {id:"preset-english", name:"英語で手遊び", subtitle:"まねしやすい英語のうた", picture:"0", ids:["fN1Cyr0ZK9M","eBVqcTEC3zQ","hXxHonmYz6c"]},
+  {id:"preset-vehicles", name:"のりもの・電車だいすき", subtitle:"列車・きしゃ・しょうぼうしゃ", picture:"train", ids:["3qJ0A1VED78","UEF-E_MJBJk","Bz_DOwSBkpU","SWSbejC47hk"]},
+  {id:"preset-english", name:"英語で手遊び", subtitle:"まねしやすい英語のうた", picture:"0", ids:["fN1Cyr0ZK9M","eBVqcTEC3zQ","hXxHonmYz6c","P0cpO-TM7mc"]},
   {id:"preset-kana", name:"ひらがなと数", subtitle:"しまじろう・数あそび", picture:"1", ids:["wuNoaCuz_Ds","m7lOyan13uw","GnVLJowv6eU"]},
-  {id:"preset-nums", name:"はじめての数とかたち", subtitle:"広告なしオリジナル", picture:"donuts", ids:["oyako-donuts","oyako-shapes"]},
-  {id:"preset-words", name:"ことばと色", subtitle:"広告なしオリジナル", picture:"balloons", ids:["oyako-kana-ri","oyako-balloons"]},
-  {id:"preset-life", name:"くらしと自然", subtitle:"広告なしオリジナル", picture:"wash-hands", ids:["oyako-wash-hands","oyako-seed-story"]}
+  {id:"preset-nums", name:"はじめての数とかたち", subtitle:"広告なしオリジナル", picture:"donuts", ids:["oyako-donuts","oyako-shapes"]}
 ];
 
 const storageKey = "oyako-pocket-v1";
@@ -425,6 +425,7 @@ function render() {
   $("browse-all-btn").disabled = catalogFailed;
   $("settings").disabled = catalogFailed;
   $("browse-library").hidden = catalogFailed;
+  if (videos.length) $("browse-library").textContent = `全${videos.length}本を見る`;
   renderSavedBoxes();
   renderWeekday();
 
@@ -1997,7 +1998,7 @@ async function loadCatalog() {
   const previousCatalog = videos;
   retry.disabled = true;
   try {
-    const catalog = await json("videos.json?v=47");
+    const catalog = await json("videos.json?v=48");
     if (!Array.isArray(catalog)) throw new Error("Invalid video catalog");
     videos = catalog;
     error.hidden = true;

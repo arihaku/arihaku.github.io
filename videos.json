@@ -32,7 +32,7 @@
     "language": "en",
     "picture": 0,
     "pictureLabel": "てを ふろう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -70,7 +70,7 @@
     "language": "ja",
     "picture": 1,
     "pictureLabel": "もじを さがそう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -108,7 +108,7 @@
     "language": "ja",
     "picture": 2,
     "pictureLabel": "ドーナツを かぞえよう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -146,7 +146,7 @@
     "language": "ja",
     "picture": 3,
     "pictureLabel": "はみがき しよう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -184,7 +184,7 @@
     },
     "picture": 4,
     "pictureLabel": "てを たたこう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -223,7 +223,7 @@
     },
     "picture": 5,
     "pictureLabel": "パンの おはなし",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -262,7 +262,7 @@
     },
     "picture": 6,
     "pictureLabel": "てを あらおう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -301,7 +301,7 @@
     },
     "picture": 7,
     "pictureLabel": "ゆびで さしてみよう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -340,7 +340,7 @@
     },
     "picture": 8,
     "pictureLabel": "てを ひらこう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -378,7 +378,7 @@
     },
     "picture": 9,
     "pictureLabel": "ボールで あそぼう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -417,7 +417,7 @@
     },
     "picture": 10,
     "pictureLabel": "えいごで てあらい",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -455,7 +455,7 @@
     },
     "picture": 11,
     "pictureLabel": "つみきを かぞえよう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -494,7 +494,7 @@
     },
     "picture": 12,
     "pictureLabel": "ハローって いってみよう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -751,7 +751,7 @@
     "language": "ja",
     "picture": "bunny",
     "pictureLabel": "うさぎの もり",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -788,7 +788,7 @@
     "language": "ja",
     "picture": "towels",
     "pictureLabel": "タオルで あそぼう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -825,7 +825,7 @@
     "language": "ja",
     "picture": "tidy",
     "pictureLabel": "おもちゃを しまおう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -862,7 +862,7 @@
     "language": "ja",
     "picture": "toilet",
     "pictureLabel": "トイレに いこう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -900,7 +900,7 @@
     "language": "ja",
     "picture": "crossing",
     "pictureLabel": "てを つなごう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -939,7 +939,7 @@
     "language": "en",
     "picture": "blue",
     "pictureLabel": "あおを さがそう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -977,7 +977,7 @@
     "language": "en",
     "picture": "shoes",
     "pictureLabel": "くつを はこう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1016,7 +1016,7 @@
     "language": "en",
     "picture": "farm",
     "pictureLabel": "どうぶつの なきごえ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1055,7 +1055,7 @@
     "language": "en",
     "picture": "bath",
     "pictureLabel": "おふろの あわ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1095,7 +1095,7 @@
     "language": "en",
     "picture": "bed",
     "pictureLabel": "おやすみの じかん",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1135,7 +1135,7 @@
     "language": "en",
     "picture": "train",
     "pictureLabel": "どうぶつの きしゃ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1174,7 +1174,7 @@
     "language": "en",
     "picture": "swing",
     "pictureLabel": "こうえんで あそぼう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1213,7 +1213,7 @@
     "language": "en",
     "picture": "meadow",
     "pictureLabel": "うさぎと おさんぽ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1256,7 +1256,7 @@
     "language": "en",
     "picture": "barn",
     "pictureLabel": "ぼくじょうの ねこ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1295,7 +1295,7 @@
     "language": "ja",
     "picture": "potato",
     "pictureLabel": "おじゃがの たび",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1333,7 +1333,7 @@
     "language": "ja",
     "picture": "tumble",
     "pictureLabel": "どてっ ぱたっ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1373,7 +1373,7 @@
     "language": "ja",
     "picture": "peek",
     "pictureLabel": "せかいの いないいないばあ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1411,7 +1411,7 @@
     "language": "ja",
     "picture": "stop",
     "pictureLabel": "ぷぷっと すとっぷ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1450,7 +1450,7 @@
     "language": "ja",
     "picture": "puzzle",
     "pictureLabel": "ぼくたち かたちたち",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1489,7 +1489,7 @@
     "language": "ja",
     "picture": "bell",
     "pictureLabel": "おとの かたち",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1529,7 +1529,7 @@
     "language": "ja",
     "picture": "apples",
     "pictureLabel": "くだもの あわせ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1568,7 +1568,7 @@
     "language": "ja",
     "picture": "crayon",
     "pictureLabel": "あいうえお おえかき",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1606,7 +1606,7 @@
     "language": "ja",
     "picture": "paws",
     "pictureLabel": "しまじろうと ばあ！",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1644,7 +1644,7 @@
     "language": "ja",
     "picture": "ballplay",
     "pictureLabel": "ボールを ころころ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1683,7 +1683,7 @@
     "language": "ja",
     "picture": "cups",
     "pictureLabel": "いろいろ カップ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1722,7 +1722,7 @@
     "language": "ja",
     "picture": "car",
     "pictureLabel": "くるまが はしるよ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1763,7 +1763,7 @@
     "language": "ja",
     "picture": "ocean",
     "pictureLabel": "うみの ダンス",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1803,7 +1803,7 @@
     "language": "ja",
     "picture": "otter",
     "pictureLabel": "ラッコと うみ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1844,7 +1844,7 @@
     "language": "ja",
     "picture": "townbus",
     "pictureLabel": "まちの のりもの",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1885,7 +1885,7 @@
     "language": "ja",
     "picture": "starbed",
     "pictureLabel": "ねる じかん",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1926,7 +1926,7 @@
     "language": "ja",
     "picture": "produce",
     "pictureLabel": "くだものと やさい",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -1967,7 +1967,7 @@
     "language": "ja",
     "picture": "puppy",
     "pictureLabel": "なんの こえ？",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2006,7 +2006,7 @@
     "language": "ja",
     "picture": "kitten",
     "pictureLabel": "ねこちゃん どこ？",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2046,7 +2046,7 @@
     "language": "ja",
     "picture": "hands",
     "pictureLabel": "てあそび はじまるよ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2087,7 +2087,7 @@
     "language": "ja",
     "picture": "bento",
     "pictureLabel": "おべんとうを つくろう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2128,7 +2128,7 @@
     "language": "en",
     "picture": "letter-a",
     "pictureLabel": "Aの おと",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2169,7 +2169,7 @@
     "language": "en",
     "picture": "letter-s",
     "pictureLabel": "Sの おと",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2211,7 +2211,7 @@
     "language": "en",
     "picture": "catword",
     "pictureLabel": "catを よんでみよう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2252,7 +2252,7 @@
     "language": "en",
     "picture": "schoolbus",
     "pictureLabel": "バスで おでかけ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2293,7 +2293,7 @@
     "language": "en",
     "picture": "broccoli",
     "pictureLabel": "なにが すき？",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2332,7 +2332,7 @@
     "language": "ja",
     "picture": "rainbowbus",
     "pictureLabel": "バスの いろ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2373,7 +2373,7 @@
     "language": "ja",
     "picture": "firetruck",
     "pictureLabel": "はたらく くるま",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2413,7 +2413,7 @@
     "language": "ja",
     "picture": "bullet",
     "pictureLabel": "しんかんせん",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2453,7 +2453,7 @@
     "language": "ja",
     "picture": "giraffe",
     "pictureLabel": "だれの くび？",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2493,7 +2493,7 @@
     "language": "ja",
     "picture": "slide",
     "pictureLabel": "じゅんばん だよ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2533,7 +2533,7 @@
     "language": "ja",
     "picture": "rice",
     "pictureLabel": "いただきます",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2573,7 +2573,7 @@
     "language": "ja",
     "picture": "shirt",
     "pictureLabel": "おきがえ できるよ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2612,7 +2612,7 @@
     "language": "ja",
     "picture": "elephant",
     "pictureLabel": "どうぶつの おと",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2652,7 +2652,7 @@
     "language": "en",
     "picture": "maisybus",
     "pictureLabel": "バスに のろう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2692,7 +2692,7 @@
     "language": "en",
     "picture": "shopping",
     "pictureLabel": "おかいもの",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2733,7 +2733,7 @@
     "language": "en",
     "picture": "lamb",
     "pictureLabel": "どうぶつの こえ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2773,7 +2773,7 @@
     "language": "en",
     "picture": "puddle",
     "pictureLabel": "みずたまり",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2814,7 +2814,7 @@
     "language": "en",
     "picture": "owl",
     "pictureLabel": "ほしを みよう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2856,7 +2856,7 @@
     "language": "en",
     "picture": "one",
     "pictureLabel": "ひとつ みつけよう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2896,7 +2896,7 @@
     "language": "ja",
     "picture": "body",
     "pictureLabel": "からだの なまえ",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
   },
@@ -2936,8 +2936,2568 @@
     "language": "ja",
     "picture": "cake",
     "pictureLabel": "パーティーを ひらこう",
-    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
+  },
+  {
+    "id": "CaqHOvgAnO0",
+    "topic": "movement",
+    "title": "アンパンマンたいそう（テレビサイズ）",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "音楽に合わせて両手を大きく伸ばして体操しましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=CaqHOvgAnO0",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "親子で元気たいそう",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "立ち上がって、腕をぐるぐる回す。",
+        "「もし自信をなくして」のリズムで左右にゆれる。",
+        "最後は元気よくバンザイをする。"
+      ],
+      "prompt": "いちばん大きくバンザイできたね！",
+      "keywords": [
+        "アンパンマン",
+        "体操",
+        "ダンス"
+      ]
+    },
+    "language": "ja",
+    "picture": "hands",
+    "pictureLabel": "あんぱんまん たいそう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "y6lqPw8T9G4",
+    "topic": "movement",
+    "title": "サンサンたいそう（テレビサイズ）",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "「いち・に・さん！」の掛け声で楽しく体を動かしましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=y6lqPw8T9G4",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "さんさんリズム遊び",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "「いち、に、さん！」と指を立てて数える。",
+        "両手を太陽みたいに丸く広げる。",
+        "おうちの人とハイタッチで終わる。"
+      ],
+      "prompt": "「さん！」のところ、すごく上手だったね！",
+      "keywords": [
+        "アンパンマン",
+        "サンサン体操",
+        "体あそび"
+      ]
+    },
+    "language": "ja",
+    "picture": "body",
+    "pictureLabel": "さんさん たいそう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "5mLape5F0Fw",
+    "topic": "baby",
+    "title": "アンパンマンのマーチ（公式オープニング）",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "リズムに合わせて手拍子や足踏みをしてみましょう。",
+    "age": "0–5歳",
+    "watch": "https://www.youtube.com/watch?v=5mLape5F0Fw",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "マーチで行進あそび",
+      "minutes": 2,
+      "ages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "その場でトントンと足踏みをする。",
+        "サビのところで元気に手をたたく。",
+        "部屋の中を少しだけ行進してみる。"
+      ],
+      "prompt": "元気よく歩けたね！つぎはどこへ行く？",
+      "keywords": [
+        "アンパンマン",
+        "マーチ",
+        "歌"
+      ]
+    },
+    "language": "ja",
+    "picture": "bell",
+    "pictureLabel": "あんぱんまんの まーち",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "GUTHk7IjI6A",
+    "topic": "sounds",
+    "title": "ドレミファ アンパンマン（公式エンディング）",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "ドレミの音階に合わせて手を少しずつ高く上げてみましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=GUTHk7IjI6A",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ドレミの高さあそび",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "「ド」でひざ、「レ」でおなか、「ミ」でむねに手を当てる。",
+        "高くなるにつれてバンザイまで手を上げる。",
+        "速くしたりゆっくりにしたりして遊ぶ。"
+      ],
+      "prompt": "いちばん高い音はどこまで届くかな？",
+      "keywords": [
+        "アンパンマン",
+        "ドレミ",
+        "音あそび"
+      ]
+    },
+    "language": "ja",
+    "picture": "bell",
+    "pictureLabel": "どれみふぁ あんぱんまん",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "STZ9rOXCJEY",
+    "topic": "baby",
+    "title": "勇気りんりん（公式エンディング）",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "「りんりん」のところで鈴を鳴らすまねをしてみましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=STZ9rOXCJEY",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "りんりん手拍子あそび",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "「りんりん」に合わせて手をキラキラふる。",
+        "おうちの人と向かい合ってリズムを取る。",
+        "笑顔で「がんばるぞ！」とポーズする。"
+      ],
+      "prompt": "キラキラの手、とってもかわいいね！",
+      "keywords": [
+        "アンパンマン",
+        "勇気りんりん",
+        "歌"
+      ]
+    },
+    "language": "ja",
+    "picture": "starbed",
+    "pictureLabel": "ゆうき りんりん",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "yfl2IFq3P24",
+    "topic": "kana",
+    "title": "アンパンマン絵かきうた",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "紙とクレヨンを用意して、歌に合わせて丸を描いてみましょう。",
+    "age": "2–6歳",
+    "watch": "https://www.youtube.com/watch?v=yfl2IFq3P24",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "まるまるお絵かき",
+      "minutes": 4,
+      "ages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "紙、クレヨン",
+      "steps": [
+        "大きな丸をひとつ描く。",
+        "ほっぺと鼻の丸を3つ並べて描く。",
+        "目とにっこり口を描いて完成。"
+      ],
+      "prompt": "にっこりお顔が描けたね！だれに見せようか？",
+      "keywords": [
+        "アンパンマン",
+        "お絵かき",
+        "絵かき歌"
+      ]
+    },
+    "language": "ja",
+    "picture": "crayon",
+    "pictureLabel": "えかきうた",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "3qJ0A1VED78",
+    "topic": "numbers",
+    "title": "すうじであそぼう♪アンパンマン列車",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "動画に出てきた列車を1両ずつ声に出して数えてみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=3qJ0A1VED78",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おもちゃ列車カウント",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "おもちゃや積み木",
+      "steps": [
+        "積み木やおもちゃを横に並べて列車を作る。",
+        "先頭から「1、2、3…」と指さして数える。",
+        "1つ増やして「ぜんぶでいくつ？」と聞く。"
+      ],
+      "prompt": "もう1両つなぐと、いくつになるかな？",
+      "keywords": [
+        "アンパンマン列車",
+        "数",
+        "電車"
+      ]
+    },
+    "language": "ja",
+    "picture": "train",
+    "pictureLabel": "れっしゃで かずあそび",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "f19j-D42vUU",
+    "topic": "sounds",
+    "title": "アンパンマン列車といろんな音♪",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "「ガタンゴトン」「カンカンカン」など列車の音をまねしてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=f19j-D42vUU",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "電車の音まねっこ",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "踏切の「カンカンカン」を腕を上下してまねする。",
+        "走る音「ガタンゴトン」をリズムよく言う。",
+        "駅に着いたら「プシュー」と止まる。"
+      ],
+      "prompt": "どんな音が聞こえたかな？もう一回まねしてみよう！",
+      "keywords": [
+        "アンパンマン列車",
+        "踏切",
+        "音"
+      ]
+    },
+    "language": "ja",
+    "picture": "bullet",
+    "pictureLabel": "れっしゃの おと",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "zvuWxlOt0DE",
+    "topic": "vehicles",
+    "title": "アンパンマン列車といろんななまえ",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "好きな色の列車を選んで、色や形を言葉にしてみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=zvuWxlOt0DE",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "好きな列車みつけた",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "「どの色の列車が好きだった？」と聞く。",
+        "部屋の中から同じ色のものを探す。",
+        "見つかったら「出発進行！」とポーズする。"
+      ],
+      "prompt": "どの色のアンパンマン列車に乗ってみたい？",
+      "keywords": [
+        "アンパンマン列車",
+        "乗り物",
+        "名前"
+      ]
+    },
+    "language": "ja",
+    "picture": "train",
+    "pictureLabel": "れっしゃの なまえ",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "6HrCQDXbCLw",
+    "topic": "story",
+    "title": "季節のおはなし ふゆ（アンパンマン公式）",
+    "channel": "アンパンマン【アニメ公式】",
+    "activity": "お話の中で一番好きだった場面を親子で話してみましょう。",
+    "age": "2–6歳",
+    "watch": "https://www.youtube.com/watch?v=6HrCQDXbCLw",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おはなしふり返り",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "「だれが出てきたかな？」と思い出す。",
+        "「どんなことをしていた？」とゆっくり聞く。",
+        "冬のあたたかい食べ物や遊びを1つ話す。"
+      ],
+      "prompt": "いちばんおもしろかったのはどこだった？",
+      "keywords": [
+        "アンパンマン",
+        "お話",
+        "季節"
+      ]
+    },
+    "language": "ja",
+    "picture": 5,
+    "pictureLabel": "ふゆの おはなし",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "5INJiq4Oeak",
+    "topic": "food",
+    "title": "おさるのジョージ「りんご りんご りんご」",
+    "channel": "おさるのジョージ",
+    "activity": "おうちにある果物や赤いものを探して数えてみましょう。",
+    "age": "2–6歳",
+    "watch": "https://www.youtube.com/watch?v=5INJiq4Oeak",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "りんご探しゲーム",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "果物や赤いおもちゃ",
+      "steps": [
+        "部屋の中から赤いものを3つ探す。",
+        "「1、2、3」と並べながら数える。",
+        "「いただきまーす」と食べるまねをする。"
+      ],
+      "prompt": "ジョージみたいに、いくつ見つけられるかな？",
+      "keywords": [
+        "ジョージ",
+        "りんご",
+        "食べ物"
+      ]
+    },
+    "language": "ja",
+    "picture": "apples",
+    "pictureLabel": "りんご いっぱい",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "gNDskNZpsqo",
+    "topic": "animals",
+    "title": "おさるのジョージ「しんせつなハンドリー」",
+    "channel": "おさるのジョージ",
+    "activity": "誰かに親切にするごっこ遊びをしてみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=gNDskNZpsqo",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ありがとうごっこ",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "ぬいぐるみ",
+      "steps": [
+        "ぬいぐるみが困っている場面を作る。",
+        "「どうしたの？」と声をかけて助けてあげる。",
+        "「ありがとう！」と言い合って笑顔になる。"
+      ],
+      "prompt": "ハンドリーみたいに優しくできたね！",
+      "keywords": [
+        "ジョージ",
+        "犬",
+        "やさしさ"
+      ]
+    },
+    "language": "ja",
+    "picture": "puppy",
+    "pictureLabel": "しんせつな はんどりー",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "tl7_lpSQYUY",
+    "topic": "habits",
+    "title": "おさるのジョージ「なぜ歯を磨くの？」",
+    "channel": "おさるのジョージ",
+    "activity": "見終わったら鏡の前でピカピカの歯をチェックしましょう。",
+    "age": "2–6歳",
+    "watch": "https://www.youtube.com/watch?v=tl7_lpSQYUY",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ぴかぴか歯チェック",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "歯ブラシ、鏡",
+      "steps": [
+        "鏡に向かって大きく「イー」と口を開ける。",
+        "前歯・奥歯を順番にシャカシャカ磨く。",
+        "終わったら「ピカピカになったね！」と確認する。"
+      ],
+      "prompt": "ジョージみたいに、奥の歯もピカピカにしようか！",
+      "keywords": [
+        "ジョージ",
+        "歯磨き",
+        "生活習慣"
+      ]
+    },
+    "language": "ja",
+    "picture": 3,
+    "pictureLabel": "なぜ はを みがくの？",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "X2rHvYUnP5U",
+    "topic": "habits",
+    "title": "おさるのジョージ「水はどこへ行くの？」",
+    "channel": "おさるのジョージ",
+    "activity": "洗面所でお水が流れる様子を観察して、節水の話をしてみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=X2rHvYUnP5U",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おみず観察あそび",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "コップ、水",
+      "steps": [
+        "手を洗うときにお水の流れを見る。",
+        "使い終わったらキュッと蛇口を閉める練習をする。",
+        "「お水さんありがとう」と声をかける。"
+      ],
+      "prompt": "お水を使い終わったら、キュッと閉められるかな？",
+      "keywords": [
+        "ジョージ",
+        "水",
+        "発見"
+      ]
+    },
+    "language": "ja",
+    "picture": "wash-hands",
+    "pictureLabel": "みずは どこへ いくの？",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "WCjIDnTuHJ0",
+    "topic": "story",
+    "title": "おさるのジョージ「ビルが水浸し」",
+    "channel": "おさるのジョージ",
+    "activity": "濡れたテーブルをタオルでふくお手伝い遊びをしてみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=WCjIDnTuHJ0",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ふきふきお手伝い",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "小さなタオル",
+      "steps": [
+        "テーブルの上に少しだけ水を1滴たらす。",
+        "タオルでゴシゴシきれいに拭き取る。",
+        "きれいになったら「ありがとう！」と拍手する。"
+      ],
+      "prompt": "ジョージみたいに大さわぎになる前に拭けたね！",
+      "keywords": [
+        "ジョージ",
+        "お話",
+        "お手伝い"
+      ]
+    },
+    "language": "ja",
+    "picture": "puddle",
+    "pictureLabel": "おみずの だいぼうけん",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "OTDNKxwCg1U",
+    "topic": "story",
+    "title": "おさるのジョージ「シャッターチャンスだ！」",
+    "channel": "おさるのジョージ",
+    "activity": "両手で四角を作ってカメラごっこをしてみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=OTDNKxwCg1U",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "てづくりカメラごっこ",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "指で四角いフレームを作ってカメラにする。",
+        "「はいチーズ！カシャッ」と家族やおもちゃを撮る。",
+        "何を撮ったか言葉で教えてもらう。"
+      ],
+      "prompt": "次はどんなポーズを撮ってくれる？",
+      "keywords": [
+        "ジョージ",
+        "カメラ",
+        "ごっこ遊び"
+      ]
+    },
+    "language": "ja",
+    "picture": "puzzle",
+    "pictureLabel": "しゃしんを とろう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "UN-18nWegw8",
+    "topic": "numbers",
+    "title": "チョコ5兄弟 お外でプールに泳ぎにいこう！",
+    "channel": "BabyBus 日本語",
+    "activity": "指を5本広げて1から5まで一緒に数えてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=UN-18nWegw8",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ゆび5ほんカウント",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "片手の指を1本ずつ折りながら「1、2、3、4、5」と数える。",
+        "好きな色を1つ選んで部屋の中から探す。",
+        "最後はパッと5本広げて「5！」と言う。"
+      ],
+      "prompt": "5まで一緒に数えられたね！何色が好き？",
+      "keywords": [
+        "ベビーバス",
+        "数",
+        "色"
+      ]
+    },
+    "language": "ja",
+    "picture": "cups",
+    "pictureLabel": "ちょこ 5きょうだい",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "UEF-E_MJBJk",
+    "topic": "vehicles",
+    "title": "きしゃ・じどうしゃ かぞく（乗り物の歌）",
+    "channel": "BabyBus 日本語",
+    "activity": "汽車や車の運転手さんになってハンドルを回してみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=UEF-E_MJBJk",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "うんてんしゅごっこ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし（またはお皿）",
+      "steps": [
+        "両手でハンドルを持つまねをする。",
+        "「シュッシュッポッポ」「ブーブー」と声を出す。",
+        "「赤信号、ピタッ！青信号、ゴー！」で止まったり進んだりする。"
+      ],
+      "prompt": "つぎはどんな乗り物を運転する？",
+      "keywords": [
+        "ベビーバス",
+        "汽車",
+        "乗り物"
+      ]
+    },
+    "language": "ja",
+    "picture": "train",
+    "pictureLabel": "きしゃと じどうしゃ",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "GU8vCh7PUE4",
+    "topic": "movement",
+    "title": "それいけ！スーパーヒーローあかちゃん",
+    "channel": "BabyBus 日本語",
+    "activity": "ヒーローポーズを決めて体を大きく動かしましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=GU8vCh7PUE4",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ヒーローポーズ遊び",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "腰に手を当ててカッコいいポーズを作る。",
+        "片足立ちやジャンプに挑戦する。",
+        "おうちの人を助けに走るごっこをする。"
+      ],
+      "prompt": "いちばん強いヒーローポーズを見せて！",
+      "keywords": [
+        "ベビーバス",
+        "ヒーロー",
+        "体あそび"
+      ]
+    },
+    "language": "ja",
+    "picture": "ballplay",
+    "pictureLabel": "すーぱーひーろー",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "SBLutWrSpYA",
+    "topic": "habits",
+    "title": "あぶない！たかいところの こやぎさん",
+    "channel": "BabyBus 日本語",
+    "activity": "おうちの中で危ない場所を親子で確認しましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=SBLutWrSpYA",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "あんぜんチェック",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "ソファやイスに立つと危ないことを優しく話す。",
+        "「おしりペッタンで座るよ」とやってみる。",
+        "上手に座れたら拍手する。"
+      ],
+      "prompt": "おしりペッタン、とっても上手にできたね！",
+      "keywords": [
+        "ベビーバス",
+        "安全",
+        "生活習慣"
+      ]
+    },
+    "language": "ja",
+    "picture": "crossing",
+    "pictureLabel": "たかいところは きをつけて",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "wmZhWUIANoQ",
+    "topic": "movement",
+    "title": "サメのかぞく体操（ピンキッツ童謡）",
+    "channel": "ピンキッツ・ベイビーシャーク",
+    "activity": "赤ちゃんサメからパパサメまで、手の大きさを変えて体操しましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=wmZhWUIANoQ",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "サメの大きさダンス",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "指先で小さな赤ちゃんサメを作る。",
+        "両手でママサメ、大きく腕を広げてパパサメを作る。",
+        "「にげろー！」でその場駆け足をする。"
+      ],
+      "prompt": "いちばん大きなパパサメ、できたかな？",
+      "keywords": [
+        "ベイビーシャーク",
+        "ピンキッツ",
+        "体操"
+      ]
+    },
+    "language": "ja",
+    "picture": "ocean",
+    "pictureLabel": "さめの かぞく たいそう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "sc1lN7WM9y0",
+    "topic": "animals",
+    "title": "ティラノサウルスレックス（恐竜のうた）",
+    "channel": "ピンキッツ・ベイビーシャーク",
+    "activity": "恐竜になって「ガオー！」と大きく歩いてみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=sc1lN7WM9y0",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "きょうりゅう歩き",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "手を小さく曲げてティラノサウルスのまねをする。",
+        "ドシンドシンと大きな足音で歩く。",
+        "「ガオー！」と声を出してポーズする。"
+      ],
+      "prompt": "大きな恐竜さん、すごく迫力あるね！",
+      "keywords": [
+        "ピンキッツ",
+        "恐竜",
+        "動物"
+      ]
+    },
+    "language": "ja",
+    "picture": "giraffe",
+    "pictureLabel": "きょうりゅうの うた",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "q6RWXZLuO0I",
+    "topic": "colors",
+    "title": "どんな色がすき？にじいろドーナツでいろあそび",
+    "channel": "ピンキッツ・ベイビーシャーク",
+    "activity": "動画の歌に合わせて、好きな色のものを部屋から探しましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=q6RWXZLuO0I",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "いろさがしドーナツ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "カラフルなおもちゃ",
+      "steps": [
+        "「どんな色がすき？」と親子で歌う。",
+        "赤・青・黄など1色を決めて部屋から探す。",
+        "見つけたら丸く並べてドーナツ屋さんごっこをする。"
+      ],
+      "prompt": "つぎは何色のドーナツを作ろうか？",
+      "keywords": [
+        "ピンキッツ",
+        "色あそび",
+        "ドーナツ"
+      ]
+    },
+    "language": "ja",
+    "picture": "donuts",
+    "pictureLabel": "にじいろ どーなつ",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "LxwcHr0vUBk",
+    "topic": "colors",
+    "title": "いろをかえして！にじいろでいろあそび",
+    "channel": "ピンキッツ・ベイビーシャーク",
+    "activity": "クレヨンや折り紙を並べて虹を作ってみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=LxwcHr0vUBk",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おうちミニ虹づくり",
+      "minutes": 4,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "クレヨンや折り紙",
+      "steps": [
+        "赤・オレンジ・黄・緑・青など好きな色を選ぶ。",
+        "順番に並べてきれいな虹を作る。",
+        "何色を使ったか声に出して言う。"
+      ],
+      "prompt": "きれいな虹ができたね！何色がいちばんお気に入り？",
+      "keywords": [
+        "ピンキッツ",
+        "虹",
+        "色"
+      ]
+    },
+    "language": "ja",
+    "picture": "balloons",
+    "pictureLabel": "にじいろ あそび",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "wn3ttso0ecg",
+    "topic": "kana",
+    "title": "えをかこう「I Like To Draw」",
+    "channel": "Super Simple 日本語",
+    "activity": "紙にぐるぐる線や丸を自由に描いてみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=wn3ttso0ecg",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "自由にお絵かきタイム",
+      "minutes": 5,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "紙、クレヨン",
+      "steps": [
+        "好きな色のクレヨンを1本選ぶ。",
+        "歌を思い出しながら丸や線を描く。",
+        "「これは何かな？」と親子でお話する。"
+      ],
+      "prompt": "すてきな絵だね！何を描いたか教えてくれる？",
+      "keywords": [
+        "お絵かき",
+        "Super Simple 日本語",
+        "創作"
+      ]
+    },
+    "language": "ja",
+    "picture": "crayon",
+    "pictureLabel": "えを かこう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "pRQrYP1QUgM",
+    "topic": "movement",
+    "title": "かくれんぼ（おうちバージョン）",
+    "channel": "Super Simple 日本語",
+    "activity": "タオルやぬいぐるみを隠して、かんたんなかくれんぼをしましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=pRQrYP1QUgM",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ぬいぐるみかくれんぼ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "ぬいぐるみ、タオル",
+      "steps": [
+        "ぬいぐるみにタオルをそっとかける。",
+        "「どこかな？みーつけた！」とタオルをめくる。",
+        "交代でお子さんにも隠してもらう。"
+      ],
+      "prompt": "どこに隠れたかな？みーつけた！",
+      "keywords": [
+        "かくれんぼ",
+        "Super Simple 日本語",
+        "遊び"
+      ]
+    },
+    "language": "ja",
+    "picture": "peek",
+    "pictureLabel": "おうち かくれんぼ",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "jvd3CH7rIe0",
+    "topic": "baby",
+    "title": "いない いない ばあ ハクション",
+    "channel": "Super Simple 日本語",
+    "activity": "両手で顔を隠して「いないいない…ばあ！」と笑い合いましょう。",
+    "age": "0–3歳",
+    "watch": "https://www.youtube.com/watch?v=jvd3CH7rIe0",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "にこにこ いないいないばあ",
+      "minutes": 2,
+      "ages": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手で顔を隠す。",
+        "「いないいない…ばあ！」でにっこり顔を見せる。",
+        "最後は「ハクション！」と可愛くくしゃみのまねをする。"
+      ],
+      "prompt": "ばあ！ってしたらニコニコになったね！",
+      "keywords": [
+        "赤ちゃん",
+        "いないいないばあ",
+        "ふれあい"
+      ]
+    },
+    "language": "ja",
+    "picture": "peek",
+    "pictureLabel": "いないいないばあ",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "8H4vdOuX1M4",
+    "topic": "animals",
+    "title": "アヒルだったら「If I Were A Duck」",
+    "channel": "Super Simple 日本語",
+    "activity": "アヒルの「ガーガー」やお尻フリフリをまねしてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=8H4vdOuX1M4",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "アヒルさん歩き",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "ひじを曲げて小さな羽を作る。",
+        "お尻をふりふりしながら「ガーガー」と歩く。",
+        "他の動物のまねっこも1つやってみる。"
+      ],
+      "prompt": "アヒルさんの羽、パタパタ上手だね！",
+      "keywords": [
+        "アヒル",
+        "動物",
+        "まねっこ"
+      ]
+    },
+    "language": "ja",
+    "picture": "meadow",
+    "pictureLabel": "あひる だったら",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "V15B3-ZOlyA",
+    "topic": "baby",
+    "title": "ちゃつみ（にほんごのうた）",
+    "channel": "Super Simple 日本語",
+    "activity": "向かい合って「せっせっせ」のリズムで手合わせをしましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=V15B3-ZOlyA",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おやこ手合わせ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "おうちの人と向かい合って座る。",
+        "「トントン」と自分の手と相手の手を交互に合わせる。",
+        "ゆっくりから始めて、楽しくリズムをとる。"
+      ],
+      "prompt": "リズムぴったり！もう一回やってみようか？",
+      "keywords": [
+        "手遊び",
+        "童謡",
+        "ちゃつみ"
+      ]
+    },
+    "language": "ja",
+    "picture": "hands",
+    "pictureLabel": "ちゃつみ てあそび",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "Bz_DOwSBkpU",
+    "topic": "vehicles",
+    "title": "しょうぼうしゃのうた（ヌードルとおともだち）",
+    "channel": "Super Simple 日本語",
+    "activity": "「ウーカンカン！」と消防車になってお部屋をパトロールしましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=Bz_DOwSBkpU",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "しょうぼうしゃ出動",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "「ウーカンカン！」と言いながら走るまねをする。",
+        "ホースを持って「シャー！」と水をかけるポーズをする。",
+        "火が消えたら「やったー！」とバンザイする。"
+      ],
+      "prompt": "赤い消防車、かっこよく出動できたね！",
+      "keywords": [
+        "消防車",
+        "乗り物",
+        "ごっこ遊び"
+      ]
+    },
+    "language": "ja",
+    "picture": "firetruck",
+    "pictureLabel": "しょうぼうしゃの うた",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "dugYznZfncM",
+    "topic": "movement",
+    "title": "リンゴコロコロ♪（手遊び歌）",
+    "channel": "うたスタ クラップクラップ",
+    "activity": "両手をグーにしてクルクル回しながら手遊びしましょう。",
+    "age": "0–4歳",
+    "watch": "https://www.youtube.com/watch?v=dugYznZfncM",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ころころ手遊び",
+      "minutes": 2,
+      "ages": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手をグーにして前に出し、クルクル回す。",
+        "「リンゴ」「ミカン」など果物の名前で動きを変える。",
+        "最後は「ぱくっ！」と食べるまねをする。"
+      ],
+      "prompt": "どの果物がいちばんおいしそうだった？",
+      "keywords": [
+        "手遊び",
+        "リンゴ",
+        "赤ちゃん"
+      ]
+    },
+    "language": "ja",
+    "picture": "apples",
+    "pictureLabel": "りんご ころころ",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "ch8TMb9dOjs",
+    "topic": "baby",
+    "title": "とんとんとんとんひげじいさんメドレー",
+    "channel": "うたスタ クラップクラップ",
+    "activity": "おひげやメガネを手で作って、定番の手遊びを楽しみましょう。",
+    "age": "0–4歳",
+    "watch": "https://www.youtube.com/watch?v=ch8TMb9dOjs",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ひげじいさん遊び",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "グーをトントン重ねて「ひげじいさん」を作る。",
+        "指で丸を作って目の前で「めがね」にする。",
+        "最後は「手はおひざ」でピタッと止まる。"
+      ],
+      "prompt": "めがねのポーズ、ばっちり決まったね！",
+      "keywords": [
+        "ひげじいさん",
+        "手遊び",
+        "童謡"
+      ]
+    },
+    "language": "ja",
+    "picture": "hands",
+    "pictureLabel": "ひげじいさん めどれー",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "CFmRO2igjq0",
+    "topic": "movement",
+    "title": "秘伝！ラーメン体操♪",
+    "channel": "うたスタ クラップクラップ",
+    "activity": "ラーメンを作る動きをまねして楽しく体を動かしましょう。",
+    "age": "2–6歳",
+    "watch": "https://www.youtube.com/watch?v=CFmRO2igjq0",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おやこラーメン体操",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "ゆでる・湯切りをする動きを腕でまねする。",
+        "「ツルツル！」と食べるポーズをする。",
+        "最後は元気に「ごちそうさま！」と言う。"
+      ],
+      "prompt": "おいしいラーメンができたかな？",
+      "keywords": [
+        "ラーメン体操",
+        "ダンス",
+        "運動"
+      ]
+    },
+    "language": "ja",
+    "picture": "rice",
+    "pictureLabel": "らーめん たいそう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "R8N_RaKjyss",
+    "topic": "animals",
+    "title": "むっくりくまさん♪（手遊び・ダンス）",
+    "channel": "うたスタ クラップクラップ",
+    "activity": "くまさんが寝て起きるごっこ遊びを親子でしましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=R8N_RaKjyss",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "むっくりくまさんごっこ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "親が丸くなって寝たくまさん役になる。",
+        "お子さんが周りを歩いて「起きろー！」と声をかける。",
+        "「ガオー！」と起きて優しくぎゅーっとする。"
+      ],
+      "prompt": "くまさん起きちゃった！もう一回やってみる？",
+      "keywords": [
+        "くまさん",
+        "手遊び",
+        "ふれあい"
+      ]
+    },
+    "language": "ja",
+    "picture": "paws",
+    "pictureLabel": "むっくり くまさん",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "B_OW563kGeE",
+    "topic": "habits",
+    "title": "ながぐつマーチ（雨のうた）",
+    "channel": "うたスタ クラップクラップ",
+    "activity": "雨の日のお出かけを思い浮かべながら元気に足踏みしましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=B_OW563kGeE",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "雨の日マーチ",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "長靴をはくポーズをしてみる。",
+        "「ピチャピチャ」と水たまりを歩くまねをする。",
+        "傘をさして歩くごっこをする。"
+      ],
+      "prompt": "雨の日でも楽しく歩けそうだね！",
+      "keywords": [
+        "長靴",
+        "雨",
+        "童謡"
+      ]
+    },
+    "language": "ja",
+    "picture": "shoes",
+    "pictureLabel": "ながぐつ まーち",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "pkUjfeVny9o",
+    "topic": "english",
+    "title": "Five Little Ducks（5わのアヒル・英語ソング）",
+    "channel": "おどりっぴぃのおへや",
+    "activity": "5から1へ指を減らしながら英語の数を聞いてみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=pkUjfeVny9o",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "5本の指カウント",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "指を5本立てて「Five!」と言う。",
+        "歌に合わせて1本ずつ減らしていく。",
+        "最後は5本全部戻して「Quack, quack!」と言う。"
+      ],
+      "prompt": "「Five, Four, Three…」指を折って数えられたね！",
+      "keywords": [
+        "英語の歌",
+        "アヒル",
+        "数"
+      ]
+    },
+    "language": "en",
+    "picture": "meadow",
+    "pictureLabel": "5わの あひる（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "bVsMJp6NyU4",
+    "topic": "baby",
+    "title": "ちっちゃなクモさん（指遊びの歌）",
+    "channel": "おどりっぴぃのおへや",
+    "activity": "親指と人差し指を交互にくっつけてクモの動きをしてみましょう。",
+    "age": "0–4歳",
+    "watch": "https://www.youtube.com/watch?v=bVsMJp6NyU4",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ゆびさきクモさん",
+      "minutes": 2,
+      "ages": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "指をちょこちょこ動かしてクモが登るまねをする。",
+        "雨のところで指をパラパラ下に降ろす。",
+        "おひさまが出たら両手で大きな丸を作る。"
+      ],
+      "prompt": "指先が上手に動いたね！もう一回登ってみよう！",
+      "keywords": [
+        "指遊び",
+        "クモ",
+        "手遊び"
+      ]
+    },
+    "language": "ja",
+    "picture": "hands",
+    "pictureLabel": "ちっちゃな くもさん",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "b-I1aAsVLiA",
+    "topic": "english",
+    "title": "London Bridge is Falling Down（ロンドン橋落ちた）",
+    "channel": "おどりっぴぃのおへや",
+    "activity": "両手でアーチを作ってくぐり抜け遊びをしましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=b-I1aAsVLiA",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おやこ橋くぐり",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "おうちの人が両手でトンネル（橋）を作る。",
+        "歌に合わせてお子さんがくぐり抜ける。",
+        "「Falling down!」で優しくキャッチしてぎゅーっとする。"
+      ],
+      "prompt": "つかまっちゃった！もう一回くぐってみる？",
+      "keywords": [
+        "英語の歌",
+        "ロンドン橋",
+        "ふれあい"
+      ]
+    },
+    "language": "en",
+    "picture": "swing",
+    "pictureLabel": "ろんどんばし（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "P0cpO-TM7mc",
+    "topic": "english",
+    "title": "One Little Finger（英語の指さしあそび）",
+    "channel": "おどりっぴぃのおへや",
+    "activity": "人差し指を1本立てて、頭や鼻を英語でタッチしましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=P0cpO-TM7mc",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "One Little Finger タッチ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "人差し指を1本立てて「One little finger!」と上下する。",
+        "「Put it on your head / nose / chin!」でタッチする。",
+        "最後は好きな場所をタッチして笑い合う。"
+      ],
+      "prompt": "「Nose!」はどこかな？すぐ分かったね！",
+      "keywords": [
+        "英語",
+        "体",
+        "手遊び"
+      ]
+    },
+    "language": "en",
+    "picture": "body",
+    "pictureLabel": "ゆびさし えいご",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "hWdLhB2okqA",
+    "topic": "english",
+    "title": "Peppa Pig「Swimming with Peppa and George」",
+    "channel": "Peppa Pig",
+    "activity": "プールでバシャバシャ泳ぐまねをしながら英語に親しみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=hWdLhB2okqA",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "泳ぎまねっこ",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "床や布団の上でバタ足のまねをする。",
+        "「Splash!」「Swim!」と声に出してみる。",
+        "終わったあとにタオルでふくまねをする。"
+      ],
+      "prompt": "ペッパたち、楽しそうに泳いでいたね！",
+      "keywords": [
+        "Peppa Pig",
+        "英語アニメ",
+        "プール"
+      ]
+    },
+    "language": "en",
+    "picture": "bath",
+    "pictureLabel": "ぺっぱの ぷーる",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "Xw_NNKpGobE",
+    "topic": "english",
+    "title": "Peppa Pig「Fun In The Snow」",
+    "channel": "Peppa Pig",
+    "activity": "雪だるまを作るまねをしながら「Snow!」「Cold!」と言ってみましょう。",
+    "age": "2–6歳",
+    "watch": "https://www.youtube.com/watch?v=Xw_NNKpGobE",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ゆきだるまごっこ",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "大きな丸を転がすまねをして「Big!」。",
+        "小さな丸を上に乗せて「Snowman!」。",
+        "「Cold!」と肩をすくめて笑い合う。"
+      ],
+      "prompt": "ペッパの雪だるま、大きかったね！",
+      "keywords": [
+        "Peppa Pig",
+        "冬",
+        "おうち英語"
+      ]
+    },
+    "language": "en",
+    "picture": "puddle",
+    "pictureLabel": "ぺっぱと ゆきあそび",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "maeAvp1-mL0",
+    "topic": "english",
+    "title": "Peppa Pig「Edmond Elephant's Birthday Party」",
+    "channel": "Peppa Pig",
+    "activity": "お誕生日ケーキのろうそくを「フーッ」と消す遊びをしましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=maeAvp1-mL0",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ハッピーバースデーごっこ",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "指をろうそくに見立てて立てる。",
+        "「Happy Birthday!」と歌う。",
+        "「フーッ！」と息を吹いてろうそくを消す。"
+      ],
+      "prompt": "「Happy Birthday!」上手に言えたね！",
+      "keywords": [
+        "Peppa Pig",
+        "誕生日",
+        "英語"
+      ]
+    },
+    "language": "en",
+    "picture": "cake",
+    "pictureLabel": "たんじょうび ぱーてぃー",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "KnI9DMBE9nc",
+    "topic": "english",
+    "title": "Peppa Pig「Lost Dinosaur」",
+    "channel": "Peppa Pig",
+    "activity": "お気に入りのおもちゃを部屋の中から探すゲームをしましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=KnI9DMBE9nc",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おもちゃ宝探し",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "お気に入りのおもちゃ",
+      "steps": [
+        "おもちゃを1つ、見える場所にそっと置く。",
+        "「Where is it?」と一緒に探す。",
+        "見つけたら「Found it!」と喜ぶ。"
+      ],
+      "prompt": "ジョージの恐竜みたいに、すぐ見つけられたね！",
+      "keywords": [
+        "Peppa Pig",
+        "恐竜",
+        "おうち英語"
+      ]
+    },
+    "language": "en",
+    "picture": "giraffe",
+    "pictureLabel": "きょうりゅう さがし",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "gdoshiybDNI",
+    "topic": "english",
+    "title": "Peppa Pig「Peppa's Teacher Mr Bull」",
+    "channel": "Peppa Pig",
+    "activity": "「Hello!」「Thank you!」と学校ごっこをしてみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=gdoshiybDNI",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "英語で学校ごっこ",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "先生役と生徒役に分かれる。",
+        "「Hello!」「Sit down, please!」とあいさつする。",
+        "好きな遊びを1つ紹介し合う。"
+      ],
+      "prompt": "先生みたいに上手に言えたね！",
+      "keywords": [
+        "Peppa Pig",
+        "学校",
+        "英語アニメ"
+      ]
+    },
+    "language": "en",
+    "picture": "schoolbus",
+    "pictureLabel": "ぺっぱの がっこう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "NdiYz20K27Q",
+    "topic": "habits",
+    "title": "CoComelon「Bath Song（お風呂のうた）」",
+    "channel": "CoComelon",
+    "activity": "お風呂に入る前に、手や頭を洗うまねをしてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=NdiYz20K27Q",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "あわあわお風呂まね",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "「Wash your hands / hair」に合わせて洗うまねをする。",
+        "アヒルさんやおもちゃを浮かべるまねをする。",
+        "お風呂タイムへ楽しく向かう。"
+      ],
+      "prompt": "さあ、JJみたいにピカピカに洗おうか！",
+      "keywords": [
+        "CoComelon",
+        "お風呂",
+        "英語"
+      ]
+    },
+    "language": "en",
+    "picture": "bath",
+    "pictureLabel": "おふろの うた（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "aFWYqSKyiK8",
+    "topic": "animals",
+    "title": "CoComelon「Baa Baa Black Sheep」",
+    "channel": "CoComelon",
+    "activity": "「Baa Baa」と羊の鳴き声や「One, Two, Three」を数えてみましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=aFWYqSKyiK8",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ひつじさん数え",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "「Baa Baa!」と羊のまねをする。",
+        "指で「One, Two, Three」と袋を3つ数える。",
+        "ふわふわのタオルを触って羊さんに見立てる。"
+      ],
+      "prompt": "「One, Two, Three」一緒に数えられたね！",
+      "keywords": [
+        "CoComelon",
+        "羊",
+        "童謡"
+      ]
+    },
+    "language": "en",
+    "picture": "lamb",
+    "pictureLabel": "ひつじさんの うた",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "0kUNUHrecLc",
+    "topic": "baby",
+    "title": "CoComelon「Twinkle Twinkle Little Star」",
+    "channel": "CoComelon",
+    "activity": "寝る前のリラックスタイムに、両手をキラキラさせてみましょう。",
+    "age": "0–4歳",
+    "watch": "https://www.youtube.com/watch?v=0kUNUHrecLc",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おやすみキラキラ星",
+      "minutes": 2,
+      "ages": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手を上げて指をキラキラ動かす。",
+        "ゆっくり小さな声で歌う。",
+        "終わったら「おやすみ」とぎゅーっとする。"
+      ],
+      "prompt": "お星さまキラキラ、きれいだったね。",
+      "keywords": [
+        "CoComelon",
+        "きらきら星",
+        "ねんね"
+      ]
+    },
+    "language": "en",
+    "picture": "starbed",
+    "pictureLabel": "きらきらぼし（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "fUvXqs9DhLM",
+    "topic": "movement",
+    "title": "CoComelon「Head Shoulders Knees and Toes」",
+    "channel": "CoComelon",
+    "activity": "頭・肩・ひざ・つま先をリズムに合わせてタッチしましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=fUvXqs9DhLM",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "英語でからだタッチ",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "ゆっくり「Head, Shoulders, Knees, Toes」と触る。",
+        "少しずつスピードを上げてチャレンジする。",
+        "最後は「Eyes, Ears, Mouth, Nose」もタッチする。"
+      ],
+      "prompt": "速くなってもちゃんとタッチできたね！",
+      "keywords": [
+        "CoComelon",
+        "体あそび",
+        "おうち英語"
+      ]
+    },
+    "language": "en",
+    "picture": "body",
+    "pictureLabel": "あたま かた ひざ（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "K14Xy6Ntd7w",
+    "topic": "movement",
+    "title": "CoComelon「If You're Happy and You Know It」",
+    "channel": "CoComelon",
+    "activity": "手をたたいたり足踏みをしたり、音楽に合わせて動きましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=K14Xy6Ntd7w",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "Clap & Stomp あそび",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "「Clap your hands!」で2回手をたたく。",
+        "「Stomp your feet!」で2回足踏みする。",
+        "「Shout Hooray!」でバンザイする。"
+      ],
+      "prompt": "「Hooray!」のバンザイ、元気いっぱいだったね！",
+      "keywords": [
+        "CoComelon",
+        "手遊び",
+        "英語"
+      ]
+    },
+    "language": "en",
+    "picture": "hands",
+    "pictureLabel": "しあわせなら てをたたこう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "XUbS1X5LERQ",
+    "topic": "english",
+    "title": "Dream English「Finger Family Song with Matt」",
+    "channel": "Dream English Kids",
+    "activity": "親指から小指まで1本ずつ立てて家族の指遊びをしましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=XUbS1X5LERQ",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "ゆびかぞく英語",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "親指を出して「Daddy finger, here I am!」。",
+        "人差し指・中指・薬指・小指を順番に出す。",
+        "最後は5本ぜんぶでバイバイする。"
+      ],
+      "prompt": "Baby finger はどの指かな？見つけた！",
+      "keywords": [
+        "Dream English",
+        "指遊び",
+        "英語"
+      ]
+    },
+    "language": "en",
+    "picture": "hands",
+    "pictureLabel": "ゆびの かぞく（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "YdLZpn2DiYo",
+    "topic": "vehicles",
+    "title": "Dream English「Construction Trucks Finger Family」",
+    "channel": "Dream English Kids",
+    "activity": "ショベルカーやダンプカーなど働く車の動きをまねしましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=YdLZpn2DiYo",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "はたらくくるまポーズ",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "腕をスコップにして土をすくうまねをする。",
+        "「Dump truck!」で荷台を下ろすポーズをする。",
+        "おもちゃの車があれば並べてみる。"
+      ],
+      "prompt": "いちばんカッコいい車はどれだった？",
+      "keywords": [
+        "Dream English",
+        "働く車",
+        "乗り物"
+      ]
+    },
+    "language": "en",
+    "picture": "firetruck",
+    "pictureLabel": "はたらくくるま（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "p5qwOxlvyhk",
+    "topic": "animals",
+    "title": "Dream English「What Do You See? Wild Animals」",
+    "channel": "Dream English Kids",
+    "activity": "ライオンやゾウのまねをして英語の動物名を言い合いましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=p5qwOxlvyhk",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "動物あてっこ英語",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "親がゾウの長い鼻やライオンのまねをする。",
+        "お子さんが「Elephant!」「Lion!」と当てる。",
+        "交代してお子さんにも問題を出してもらう。"
+      ],
+      "prompt": "What do you see? つぎはどの動物かな？",
+      "keywords": [
+        "Dream English",
+        "動物",
+        "おうち英語"
+      ]
+    },
+    "language": "en",
+    "picture": "elephant",
+    "pictureLabel": "どうぶつ クイズ（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "SWSbejC47hk",
+    "topic": "vehicles",
+    "title": "Dream English「What Do You See? Vehicles」",
+    "channel": "Dream English Kids",
+    "activity": "車・バス・電車・飛行機の英語をリズムで言ってみましょう。",
+    "age": "2–5歳",
+    "watch": "https://www.youtube.com/watch?v=SWSbejC47hk",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "乗り物ジェスチャー",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手を広げて「Airplane!」、ハンドルを握って「Car!」。",
+        "「What do you see?」と聞きながら動きを当てる。",
+        "外を歩くときに見た乗り物を英語で言ってみる。"
+      ],
+      "prompt": "お外で「Bus!」や「Car!」を見つけられるかな？",
+      "keywords": [
+        "Dream English",
+        "乗り物",
+        "英語"
+      ]
+    },
+    "language": "en",
+    "picture": "car",
+    "pictureLabel": "のりもの クイズ（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "sUoCd0DTJVY",
+    "topic": "english",
+    "title": "Dream English「My First 100 Words Chant」",
+    "channel": "Dream English Kids",
+    "activity": "動画に出てきた単語の中から1つだけおうちで探してみましょう。",
+    "age": "2–6歳",
+    "watch": "https://www.youtube.com/watch?v=sUoCd0DTJVY",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おうち英単語さがし",
+      "minutes": 3,
+      "ages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "身近なもの",
+      "steps": [
+        "「Apple」「Book」「Cup」など身近な言葉を1つ選ぶ。",
+        "部屋の中からその物を探してタッチする。",
+        "見つかったら英語でもう一度言ってみる。"
+      ],
+      "prompt": "英語で言えたの、すごいね！次はどれにする？",
+      "keywords": [
+        "Dream English",
+        "英単語",
+        "おうち英語"
+      ]
+    },
+    "language": "en",
+    "picture": "letter-a",
+    "pictureLabel": "はじめての えいたんご",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "bT7282PUKnY",
+    "topic": "numbers",
+    "title": "Numberblocks「Pattern Palace（数のパターン）」",
+    "channel": "Numberblocks",
+    "activity": "おもちゃや色鉛筆を「赤・青・赤・青」と規則正しく並べてみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=bT7282PUKnY",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "パターン並べあそび",
+      "minutes": 4,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "積み木や色鉛筆",
+      "steps": [
+        "2色のものを「A・B・A・B」と並べる。",
+        "「次は何が来るかな？」と聞いて置いてもらう。",
+        "できたら「1・2・3…」と英語で数える。"
+      ],
+      "prompt": "つぎに並ぶ色、すぐ分かったね！",
+      "keywords": [
+        "Numberblocks",
+        "数",
+        "パターン"
+      ]
+    },
+    "language": "en",
+    "picture": "puzzle",
+    "pictureLabel": "かずの パターン",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "O7bOmAtbMT4",
+    "topic": "numbers",
+    "title": "Numberblocks「Double Trouble（2倍の数）」",
+    "channel": "Numberblocks",
+    "activity": "「1と1で2」「2と2で4」を積み木で試してみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=O7bOmAtbMT4",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おなじ数たし算",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "積み木やボタン",
+      "steps": [
+        "1個と1個を合わせて「Two!」と数える。",
+        "2個と2個を合わせて「Four!」と確かめる。",
+        "指でも同じように両手で作ってみる。"
+      ],
+      "prompt": "2と2をくっつけると、いくつになった？",
+      "keywords": [
+        "Numberblocks",
+        "たし算",
+        "算数"
+      ]
+    },
+    "language": "en",
+    "picture": "one",
+    "pictureLabel": "おなじ かずを たそう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "6uPC1AxLh7Y",
+    "topic": "numbers",
+    "title": "Numberblocks「Your Turn（ちがい・ひき算）」",
+    "channel": "Numberblocks",
+    "activity": "おやつや積み木を1つ減らして「残りいくつ？」と遊んでみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=6uPC1AxLh7Y",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "1つへらしてみよう",
+      "minutes": 3,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "積み木やおやつ",
+      "steps": [
+        "3個並べて「Three」と数える。",
+        "1個かくして「いくつ残った？」と聞く。",
+        "答えが出たらパッと見せて確かめる。"
+      ],
+      "prompt": "1つ減ると、いくつ残るかすぐ分かったね！",
+      "keywords": [
+        "Numberblocks",
+        "ひき算",
+        "数"
+      ]
+    },
+    "language": "en",
+    "picture": "donuts",
+    "pictureLabel": "いくつ ちがうかな？",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "iNNdgnAAePQ",
+    "topic": "numbers",
+    "title": "Numberblocks「Ten's Top Ten!（10のかぞえ方）」",
+    "channel": "Numberblocks",
+    "activity": "両手の指10本を使って1から10まで英語で数えてみましょう。",
+    "age": "3–6歳",
+    "watch": "https://www.youtube.com/watch?v=iNNdgnAAePQ",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "両手でTenカウント",
+      "minutes": 2,
+      "ages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手をパーにして1から10まで指を数える。",
+        "10になったら「Ten! Blast off!」とジャンプする。",
+        "ゆっくり・速くの2パターンで遊ぶ。"
+      ],
+      "prompt": "10まで数えてジャンプ、高かったね！",
+      "keywords": [
+        "Numberblocks",
+        "10",
+        "数え方"
+      ]
+    },
+    "language": "en",
+    "picture": "cups",
+    "pictureLabel": "10まで かぞえよう",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "zmEv7vTOQGE",
+    "topic": "baby",
+    "title": "Ms Rachel「Baby Learning - Songs & First Words」",
+    "channel": "Ms Rachel",
+    "activity": "赤ちゃんと目を合わせて「Mama」「Up」「More」と優しく語りかけましょう。",
+    "age": "0–2歳",
+    "watch": "https://www.youtube.com/watch?v=zmEv7vTOQGE",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おやこ語りかけタイム",
+      "minutes": 3,
+      "ages": [
+        0,
+        1,
+        2
+      ],
+      "materials": "なし",
+      "steps": [
+        "お子さんの目線に合わせてゆっくり「Hi!」「Peek-a-boo!」と言う。",
+        "抱っこで「Up! Up!」と少し持ち上げて笑い合う。",
+        "反応してくれたら笑顔で繰り返す。"
+      ],
+      "prompt": "お目々を見てにっこりできたね！",
+      "keywords": [
+        "Ms Rachel",
+        "赤ちゃん英語",
+        "語りかけ"
+      ]
+    },
+    "language": "en",
+    "picture": "peek",
+    "pictureLabel": "あかちゃん えいご（Ms Rachel）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "dnHWQwh1Iso",
+    "topic": "english",
+    "title": "Ms Rachel「Talking Time - Speech & Gestures」",
+    "channel": "Ms Rachel",
+    "activity": "「Open」「Close」「More」を手ぶりと一緒に楽しくまねしましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=dnHWQwh1Iso",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "身ぶり英語あそび",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "なし",
+      "steps": [
+        "手を広げて「Open!」、閉じて「Close!」。",
+        "指先をトントン合わせて「More」のサインをやってみる。",
+        "おやつや遊びの場面でも使ってみる。"
+      ],
+      "prompt": "「Open! Close!」お手々の動き、上手だね！",
+      "keywords": [
+        "Ms Rachel",
+        "おうち英語",
+        "身ぶり"
+      ]
+    },
+    "language": "en",
+    "picture": "hands",
+    "pictureLabel": "ことばと みぶり（Ms Rachel）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "yBj9Qlpwjcs",
+    "topic": "colors",
+    "title": "Ms Rachel「Learn Words and Colors for Toddlers」",
+    "channel": "Ms Rachel",
+    "activity": "動画に出てきた色の名前を身近なおもちゃで探してみましょう。",
+    "age": "1–3歳",
+    "watch": "https://www.youtube.com/watch?v=yBj9Qlpwjcs",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "カラータッチ英語",
+      "minutes": 3,
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "materials": "色のあるおもちゃ",
+      "steps": [
+        "「Red!」「Blue!」「Yellow!」と言いながらおもちゃを指さす。",
+        "お子さんに1つ選んで渡してもらう。",
+        "渡してくれたら「Thank you! It's blue!」と返す。"
+      ],
+      "prompt": "青いおもちゃ、すぐ見つけてくれたね！",
+      "keywords": [
+        "Ms Rachel",
+        "色",
+        "おうち英語"
+      ]
+    },
+    "language": "en",
+    "picture": "cups",
+    "pictureLabel": "いろと ことば（Ms Rachel）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "j9PpVDuoVAo",
+    "topic": "animals",
+    "title": "Super Simple「I'm a Baby Fish（海のいきもの）」",
+    "channel": "Super Simple Songs",
+    "activity": "両手を合わせてお魚のようにスイスイ泳ぐまねをしましょう。",
+    "age": "1–4歳",
+    "watch": "https://www.youtube.com/watch?v=j9PpVDuoVAo",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "おさかなスイスイ",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "両手を合わせてクネクネ泳ぐポーズを作る。",
+        "「Swim, swim, swim!」と言いながらお部屋を泳ぐ。",
+        "大きなサメや小さな魚を動きで表す。"
+      ],
+      "prompt": "スイスイ泳ぐお魚さん、上手だね！",
+      "keywords": [
+        "Super Simple",
+        "魚",
+        "海"
+      ]
+    },
+    "language": "en",
+    "picture": "ocean",
+    "pictureLabel": "うみの さかな（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "DDjOLRNby20",
+    "topic": "food",
+    "title": "Super Simple「Fruit Is Yummy（くだもののうた）」",
+    "channel": "Super Simple Songs",
+    "activity": "好きな果物を言いながら「Yummy!」とほっぺを押さえてみましょう。",
+    "age": "0–4歳",
+    "watch": "https://www.youtube.com/watch?v=DDjOLRNby20",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "くだもの Yummy あそび",
+      "minutes": 2,
+      "ages": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": "なし",
+      "steps": [
+        "「Apple」「Banana」「Kiwi」など好きな果物を挙げる。",
+        "食べるまねをして「Yummy!」と笑顔になる。",
+        "冷蔵庫や絵本で同じ果物を探す。"
+      ],
+      "prompt": "どの果物がいちばん Yummy かな？",
+      "keywords": [
+        "Super Simple",
+        "果物",
+        "英語"
+      ]
+    },
+    "language": "en",
+    "picture": "produce",
+    "pictureLabel": "くだもの おいしい（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "tjT_nFtKTas",
+    "topic": "food",
+    "title": "Super Simple「I Love Eating Vegetables（やさいのうた）」",
+    "channel": "Super Simple Songs",
+    "activity": "にんじんやブロッコリーを「ポリポリ」食べるまねをしましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=tjT_nFtKTas",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "やさいモグモグ遊び",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "なし",
+      "steps": [
+        "「Carrot」「Broccoli」など野菜の名前を言う。",
+        "「Crunch, crunch!」と美味しそうに食べるまねをする。",
+        "ごはんのときに野菜を見つけたら英語で言ってみる。"
+      ],
+      "prompt": "ブロッコリー、ポリポリ元気が出そうだね！",
+      "keywords": [
+        "Super Simple",
+        "野菜",
+        "食育"
+      ]
+    },
+    "language": "en",
+    "picture": "broccoli",
+    "pictureLabel": "やさいの うた（えいご）",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
+  },
+  {
+    "id": "PIWYVP6hBEM",
+    "topic": "habits",
+    "title": "Super Simple「Scrubbity Rubbity Doo（手洗い・顔洗い）」",
+    "channel": "Super Simple Songs",
+    "activity": "手を洗うときに「Wash, wash, wash!」と歌いながら泡立てましょう。",
+    "age": "1–5歳",
+    "watch": "https://www.youtube.com/watch?v=PIWYVP6hBEM",
+    "embedVerified": true,
+    "madeForKids": true,
+    "play": {
+      "name": "あわあわ英語手洗い",
+      "minutes": 2,
+      "ages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "materials": "石けん、タオル",
+      "steps": [
+        "石けんを泡立てて「Scrub, scrub, scrub!」と洗う。",
+        "指の間と手首までくるくる洗う。",
+        "タオルで拭いて「Clean hands!」と見せ合う。"
+      ],
+      "prompt": "ピカピカの Clean hands になったね！",
+      "keywords": [
+        "Super Simple",
+        "手洗い",
+        "生活習慣"
+      ]
+    },
+    "language": "en",
+    "picture": "wash-hands",
+    "pictureLabel": "てあらい えいごソング",
+    "regionJP": true,
+    "embedCheckedAt": "2026-12-27T17:37:21Z",
+    "embedCheckMethod": "data-api+oembed"
   }
 ]
