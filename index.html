@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+  <meta name="google-site-verification" content="DFAOX40MiPJfX5bfk6xXqbrGJr6BSKtaf5VDkaBYZww" />
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#faf8f1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -11,8 +12,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="おやこチューブ">
-  <link rel="stylesheet" href="style.css?v=41">
-  <script src="app.js?v=41" defer></script>
+  <link rel="stylesheet" href="style.css?v=42">
+  <script src="app.js?v=42" defer></script>
 </head>
 <body class="setup">
   <a class="skip" href="#library-title">カードの一覧へ</a>
@@ -171,8 +172,10 @@
       <p>チャンネルを開いて「表示中の○枚を選ぶ」を押すと、絞り込み後のカードをまとめて選べます。外したいカードは「選択中」を押します。</p>
       <h3>今選んだ分だけを渡す</h3>
       <p>前のカードが並んでいたら、「今回の○枚だけで新しいカード箱を作る」を押します。前の箱も残ります。</p>
+      <h3>カードの中でYouTubeを見る</h3>
+      <p>再生できる動画は、このサイト内のYouTubeプレーヤーで見られます。「次の動画を自動で再生」をオンにすると、選んだカードを順番に見られます。プレーヤーには広告や関連動画、外部リンクが表示されることがあります。</p>
       <h3>「おうちの人と」のカード</h3>
-      <p>お子さんが絵を押したら、保護者が計算に答え、「YouTubeで見る」を押します。別のタブで開き、広告や関連動画が表示されることがあります。</p>
+      <p>保護者が計算に答えてから一緒に見ます。ここで再生できない動画は、保護者がYouTubeで開くか、次のカードに進めます。</p>
       <h3>今日だけもう少し見る</h3>
       <p>上限に達したら「保護者の方へ・今日だけ追加」で回数を増やせます。日本時間の午前0時に元の上限に戻ります。</p>
       <h3>曜日ごとのカード箱</h3>
@@ -235,7 +238,7 @@
   <dialog id="history" aria-labelledby="history-title">
     <button id="history-close" class="close" type="button">閉じる</button>
     <h2 id="history-title">お子さんの視聴履歴</h2>
-    <p class="helper">直近30日間の記録です。ここで再生した動画は再生時間を、YouTubeは開いた回数を表示します。</p>
+    <p class="helper">直近30日間のオリジナル動画の記録です。YouTubeの動画名や再生時間は記録しません。</p>
     <div id="history-list"></div>
     <button id="history-clear" type="button" hidden>履歴を消去</button>
   </dialog>
@@ -291,7 +294,7 @@
         <p id="basket-message" role="status"></p>
       </div>
       <section class="planner-section" id="preset-section"><h3>おすすめの組み合わせ</h3><div id="basket-presets"></div></section>
-      <div id="youtube-settings" hidden><label class="youtube-option"><input type="checkbox" id="include-youtube"> YouTube 動画もお子さんに渡す</label><p class="helper">YouTube のプレーヤーには、カード箱に入れていない関連動画や YouTube へのリンクが表示されることがあります。</p></div>
+      <div id="youtube-settings" hidden><label class="youtube-option"><input type="checkbox" id="include-youtube"> お子さんの画面でYouTubeを再生する</label><p class="helper">このサイト内の公式プレーヤーで再生します。広告や関連動画、YouTubeへのリンクが表示されることがあります。</p></div>
       <section class="planner-section">
         <h3>カード箱の動画</h3>
         <p id="basket-count" aria-live="polite"></p>
@@ -317,12 +320,12 @@
           <div id="ready-choices" class="choice-list"></div>
           <details id="draft-choices">
             <summary>親子で見るYouTube動画 <span id="draft-choice-count"></span></summary>
-            <p class="helper">お子さんの画面で絵を押すと、保護者の確認後にYouTubeで開けます。関連動画や広告が表示されることがあります。</p>
+            <p class="helper">保護者が確認してから一緒に見ます。このサイトで再生できない動画は、YouTubeで開くか、次のカードへ進めます。</p>
             <div id="draft-choice-list" class="choice-list"></div>
           </details>
         </div>
       </section>
-      <label class="youtube-option"><input type="checkbox" id="auto-next"> オリジナル動画が終わったら、5秒後に次の動画を再生する</label>
+      <label class="youtube-option"><input type="checkbox" id="auto-next"> 次の動画を自動で再生（5秒後）</label>
       <div class="save-row">
         <p id="basket-save-error" role="alert" tabindex="-1" hidden>カード箱を保存できませんでした。編集内容はこの画面に残っています。ブラウザーのサイトデータ設定や空き容量を確認してから、もう一度お試しください。</p>
         <button type="button" id="save">保存してホームへ</button><button class="primary" type="button" id="handoff">子どもに渡す</button>
@@ -333,7 +336,12 @@
     <button type="button" id="preview-close" class="close">編集に戻る</button>
     <h2 id="handoff-preview-title">こども画面のプレビュー</h2>
     <p id="handoff-preview-summary" class="helper">絵を押すと試しに再生できます。</p>
-    <p id="family-notice" class="helper" hidden>「おうちの人と」は、保護者が計算に答えて「YouTubeで見る」を押します。別タブで広告や関連動画が表示されることがあります。</p>
+    <p id="family-notice" class="helper" hidden>「おうちの人と」は保護者の確認が必要です。ここで再生できない場合は、保護者がYouTubeで開くか、次のカードに進めます。</p>
+    <div id="preview-youtube" hidden>
+      <label class="youtube-option"><input type="checkbox" id="preview-allow-youtube"> お子さんの画面でYouTubeを再生する</label>
+      <p class="helper">公式プレーヤーに広告や関連動画、外部リンクが表示されることがあります。</p>
+    </div>
+    <label class="youtube-option" id="preview-next-option"><input type="checkbox" id="preview-auto-next"> 次の動画を自動で再生（5秒後）</label>
     <h3 id="preview-basket-name"></h3>
     <p id="preview-selection" class="helper" hidden></p>
     <button id="preview-only" type="button" hidden>今回選んだカードだけで新しい箱を作る</button>

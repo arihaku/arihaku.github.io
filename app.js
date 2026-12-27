@@ -87,10 +87,11 @@ function currentCheck(video) {
   return age >= 0 && age < 30 * 86400000;
 }
 function youtubeReady(video) {
-  return currentCheck(video) && video.embedVerified === true && typeof video.madeForKids === "boolean";
+  return ["https:", "http:"].includes(location.protocol) && currentCheck(video) &&
+    video.embedVerified === true && typeof video.madeForKids === "boolean";
 }
 function canHandOver(video, allowYouTube = preferences.allowYouTube) {
-  return video.source === "original" || Boolean(allowYouTube && youtubeReady(video) && ["https:", "http:"].includes(location.protocol));
+  return video.source === "original" || Boolean(allowYouTube && youtubeReady(video));
 }
 function boxVideos(box, allowYouTube = preferences.allowYouTube) {
   return videos.filter(v => box.cards?.includes(v.id) &&
@@ -308,7 +309,7 @@ function render() {
   $("history-open").hidden = preferences.childMode || !document.body.classList.contains("setup");
   const catalogFailed = !$("catalog-error").hidden;
   $("home-library").hidden = catalogFailed || Boolean(preferences.childMode);
-  const playable = videos.filter(v=>canHandOver(v));
+  const playable = videos.filter(v=>v.source==="original");
   $("home-picks").replaceChildren(...(preferences.childMode ? [] : playable.map(v=>renderVideoCard(v,false,true))));
   $("home-availability").textContent = "絵を押して動画を確認。「選ぶ」でカード箱に追加。";
   $("guide-start").disabled = catalogFailed;
@@ -336,7 +337,7 @@ function render() {
   $("young-only").setAttribute("aria-pressed",String(age === "baby"));
   const matches = videos.filter(v =>
     inChildShelf(v) &&
-    (!playableOnly || canHandOver(v)) &&
+    (!playableOnly || v.source === "original" || youtubeReady(v)) &&
     (!channelFilter || channelFilter===v.channel) &&
     (!$("language").value || $("language").value===v.language) &&
     (!age || (age === "baby" ? v.play.ages.some(n=>n<=2) : v.play.ages.includes(Number(age)))) &&
@@ -391,7 +392,7 @@ function renderVideoCard(v,preview = false,home = false) {
   const childView = preferences.childMode || preview;
   const card = element("article","","card");
   const cover = button("",()=>openCard(v,preview),"cover-button");
-  const direct = canHandOver(v, preview ? $("include-youtube").checked : preferences.allowYouTube);
+  const direct = canHandOver(v, preview ? $("include-youtube").checked : !childView || preferences.allowYouTube);
   if (!direct) cover.classList.add("external-card");
   const drawing = element("span","","picture art-"+v.picture);
   drawing.setAttribute("aria-hidden","true");
@@ -419,16 +420,16 @@ function renderVideoCard(v,preview = false,home = false) {
   favorite.setAttribute("aria-pressed",preferences.favorites.includes(v.id));
   favorite.setAttribute("aria-label",v.title+"をお気に入りにする");
   actions.append(favorite);
-  const source = direct ? "ここで再生" : "YouTube・親子で見る";
+  const source = v.source === "original" ? "ここで再生" : direct ? "YouTube・ここで再生" : "YouTube・保護者と見る";
   const detail = channelFilter ? (v.language === "en" ? "英語" : "日本語") : v.channel;
   const description = playableOnly ? topics[v.topic].label : channelFilter && !direct ? source : source+" ・ "+detail;
   card.append(element("p",description,"meta"),actions);
   return card;
 }
-function openCard(video,preview = false) {
+function openCard(video,preview = false,confirmed = false) {
   if (!permitted(video)) return;
   if (preview && !boxVideos(basketDrafts[draftIndex],$("include-youtube").checked).includes(video)) return;
-  if (preferences.childMode && !canHandOver(video)) {
+  if (preferences.childMode && !canHandOver(video) && !(confirmed && youtubeReady(video))) {
     $("viewer").close();
     showParentGate(video);
     return;
@@ -466,7 +467,9 @@ function openCard(video,preview = false) {
   const returnToCards = preferences.childMode || preview;
   renderPlayback(video,returnToCards);
   if (!$("viewer").open) $("viewer").showModal();
-  if (returnToCards) $("watch").querySelector("button")?.click();
+  if (returnToCards && (preferences.childMode || canHandOver(video,$("include-youtube").checked))) {
+    $("watch").querySelector("button")?.click();
+  }
 }
 let nextTimer;
 function stopNext() {
@@ -477,7 +480,7 @@ function renderHistory() {
   const since = new Date(Date.parse(today())-29*86400000).toISOString().slice(0,10);
   const days = new Map();
   for (const item of preferences.history ?? []) {
-    if (item.day < since) continue;
+    if (item.day < since || item.kind === "embed" || item.kind === "link") continue;
     if (!days.has(item.day)) days.set(item.day,[]);
     days.get(item.day).push(item);
   }
@@ -491,8 +494,6 @@ function renderHistory() {
       const video = videos.find(v=>v.id===item.id);
       const row = element("li",video?.pictureLabel ?? "配信終了の動画");
       const info = [item.box,video?.channel];
-      if (item.kind === "link") info.push("YouTubeを開いた");
-      if (item.kind === "embed") info.push("YouTubeプレーヤーを開いた");
       if (item.seconds > 0) {
         const minutes = Math.floor(item.seconds/60);
         info.push("再生 "+(minutes ? minutes+"分" : "")+item.seconds%60+"秒");
@@ -517,8 +518,11 @@ $("history-clear").onclick = ()=>{
   preferences.history = [];
   renderHistory();
 };
+function childSequence() {
+  return Object.keys(topics).flatMap(key=>videos.filter(v=>v.topic===key && inChildShelf(v)));
+}
 function showPlaybackNavigation(video) {
-  const sequence = Object.keys(topics).flatMap(key=>videos.filter(v=>v.topic===key && inChildShelf(v)));
+  const sequence = childSequence();
   const current = sequence.indexOf(video);
   const previous = sequence[current-1];
   const next = sequence[current+1];
@@ -534,10 +538,14 @@ function countChildPlayback(video,kind) {
   const day = today();
   if (preferences.day !== day) Object.assign(preferences,{day,opened:0});
   preferences.opened++;
-  const history = preferences.history ?? [];
-  const from = new Date(Date.parse(day)-29*86400000).toISOString().slice(0,10);
-  const entry = {day,id:video.id,box:activeBasketName(),kind};
-  preferences.history = [entry,...history.filter(item=>item.day>=from)];
+  let entry;
+  // The daily allowance only needs a total, never a YouTube viewing log.
+  if (kind === "local") {
+    const history = preferences.history ?? [];
+    const from = new Date(Date.parse(day)-29*86400000).toISOString().slice(0,10);
+    entry = {day,id:video.id,box:activeBasketName(),kind};
+    preferences.history = [entry,...history.filter(item=>item.day>=from && item.kind!=="link" && item.kind!=="embed")];
+  }
   save();
   updateWatchCount();
   if (!$("limit-finished").hidden) $("play-nav").hidden = true;
@@ -555,15 +563,141 @@ function trackPlaybackTime(film,entry) {
   film.addEventListener("pause",record);
   film.addEventListener("ended",record,{once:true});
 }
-function renderPlayback(video,returnToCards) {
+function finishPlayback(video,returnToCards,next) {
+  if (!returnToCards) {
+    renderPlayback(video,false);
+    $("activity-title").focus();
+    return;
+  }
+  if (!preferences.childMode || !preferences.autoNext || !next || !canHandOver(next) ||
+      !inChildShelf(next) || !$("limit-finished").hidden || document.hidden) {
+    $("viewer").close();
+    return;
+  }
+  let seconds = 5;
+  const showMessage = ()=>$("next-message").textContent = `あと ${seconds} びょうで「${next.pictureLabel}」`;
+  $("next-countdown").hidden = false;
+  showMessage();
+  nextTimer = setInterval(()=>{
+    if (!$("viewer").open || document.hidden) return stopNext();
+    seconds--;
+    if (seconds > 0) return showMessage();
+    stopNext();
+    updateWatchCount();
+    if (!inChildShelf(next) || !canHandOver(next) || !$("limit-finished").hidden) return $("viewer").close();
+    openCard(next);
+  },1000);
+}
+let iframeApi;
+let embeddedPlayer;
+let playerTimeout;
+function loadIframeApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (iframeApi) return iframeApi;
+  iframeApi = new Promise((resolve,reject)=>{
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.referrerPolicy = "strict-origin-when-cross-origin";
+    const timeout = setTimeout(fail,12000);
+    function fail() {
+      clearTimeout(timeout);
+      script.remove();
+      iframeApi = null;
+      reject(new Error("YouTube player unavailable"));
+    }
+    window.onYouTubeIframeAPIReady = ()=>{
+      clearTimeout(timeout);
+      resolve(window.YT);
+    };
+    script.onerror = fail;
+    document.head.append(script);
+  });
+  return iframeApi;
+}
+function clearPlayback() {
   stopNext();
+  clearTimeout(playerTimeout);
   $("play-nav").hidden = true;
+  const current = embeddedPlayer;
+  embeddedPlayer = null;
+  current?.destroy();
+  $("player").querySelector("video")?.pause();
+  $("player").replaceChildren();
+  $("watch").replaceChildren();
+  $("viewer").classList.remove("watching");
+}
+function playYouTube(video,returnToCards) {
   const player = $("player");
   const watch = $("watch");
   const viewer = $("viewer");
-  player.replaceChildren();
-  watch.replaceChildren();
-  viewer.classList.remove("watching");
+  const frame = document.createElement("iframe");
+  frame.title = video.title+"（YouTube）";
+  frame.allowFullscreen = true;
+  frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  const params = new URLSearchParams({enablejsapi:"1",origin:location.origin,playsinline:"1",rel:"0",hl:"ja"});
+  frame.src = "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(video.id)+"?"+params;
+  const current = ()=>viewer.open && player.firstElementChild === frame;
+  const next = preferences.childMode ? showPlaybackNavigation(video) : null;
+  const message = text=>watch.replaceChildren(element("p",text,"helper"));
+  const fail = code=>{
+    if (!current()) return;
+    clearPlayback();
+    const blocked = [100,101,150].includes(code);
+    message(blocked ? "この動画はここでは再生できません。" : "動画を読み込めませんでした。通信環境をご確認ください。");
+    if (!blocked && $("limit-finished").hidden) {
+      watch.append(button("もう一度試す",()=>openCard(video,returnToCards && !preferences.childMode)));
+    }
+    if (preferences.childMode && $("limit-finished").hidden) showPlaybackNavigation(video);
+    if (!returnToCards) watch.append(youtubeLink(video));
+  };
+  viewer.classList.add("watching");
+  player.replaceChildren(frame);
+  viewer.scrollTop = 0;
+  message("動画を読み込んでいます…");
+  playerTimeout = setTimeout(()=>fail(),18000);
+  let started = false;
+  let ended = false;
+  loadIframeApi().then(api=>{
+    if (!current()) return;
+    embeddedPlayer = new api.Player(frame,{events:{
+      onReady(event) {
+        if (!current()) return;
+        clearTimeout(playerTimeout);
+        if (preferences.childMode && !youtubeReady(video)) return fail(150);
+        message("再生が始まらないときは、動画の ▶ を押してください。");
+        const rect = frame.getBoundingClientRect();
+        const visibleHeight = Math.min(rect.bottom,innerHeight)-Math.max(0,rect.top);
+        if (!document.hidden && visibleHeight > rect.height/2 && rect.width >= 200 && rect.height >= 200) {
+          event.target.playVideo();
+        }
+      },
+      onStateChange(event) {
+        if (!current() || ended) return;
+        if (event.data === api.PlayerState.PLAYING) {
+          watch.replaceChildren();
+          if (!started) {
+            started = true;
+            countChildPlayback(video,"embed");
+          }
+        }
+        if (event.data === api.PlayerState.ENDED && started) {
+          ended = true;
+          finishPlayback(video,returnToCards,next);
+        }
+      },
+      onAutoplayBlocked() {
+        if (current()) message("動画の ▶ を押してください。");
+      },
+      onError(event) { fail(event.data); }
+    }});
+  }).catch(()=>fail());
+}
+function renderPlayback(video,returnToCards) {
+  clearPlayback();
+  const player = $("player");
+  const watch = $("watch");
+  const viewer = $("viewer");
 
   function canStartPlayback() {
     if (preferences.childMode && dailyLimit() && preferences.day === today() && preferences.opened >= dailyLimit()) {
@@ -586,24 +720,7 @@ function renderPlayback(video,returnToCards) {
       }, {once:true});
       film.addEventListener("ended", () => {
         if (!viewer.open || player.firstElementChild !== film) return;
-        if (returnToCards) {
-          if (preferences.childMode && preferences.autoNext && next?.source === "original" && $("limit-finished").hidden) {
-            let seconds = 5;
-            $("next-countdown").hidden = false;
-            $("next-message").textContent = `あと ${seconds} びょうで つぎの どうが`;
-            nextTimer = setInterval(()=>{
-              if (!viewer.open || document.hidden) return stopNext();
-              seconds--;
-              if (seconds === 0) return openCard(next);
-              $("next-message").textContent = `あと ${seconds} びょうで つぎの どうが`;
-            },1000);
-            return;
-          }
-          viewer.close();
-          return;
-        }
-        renderPlayback(video,false);
-        $("activity-title").focus();
+        finishPlayback(video,returnToCards,next);
       }, {once:true});
       film.addEventListener("error", () => {
         watch.replaceChildren(element("p","どうがが うつらないよ。カードに もどって、もういちど おしてね。"));
@@ -619,23 +736,10 @@ function renderPlayback(video,returnToCards) {
   }
   const checked = currentCheck(video);
   const eligible = youtubeReady(video);
-  const hasOrigin = ["https:","http:"].includes(location.protocol);
-  if (eligible && hasOrigin && (!returnToCards || preferences.childMode || $("include-youtube").checked)) {
+  if (eligible && (!returnToCards || preferences.childMode || $("include-youtube").checked)) {
     const start = button("▶ どうがを みる", () => {
       if (!canStartPlayback()) return;
-      const frame = document.createElement("iframe");
-      frame.title = video.title+"（YouTube）";
-      frame.allowFullscreen = true;
-      frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.src = "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(video.id)+"?playsinline=1&autoplay=1&rel=0";
-      player.replaceChildren(frame);
-      if (preferences.childMode) showPlaybackNavigation(video);
-      countChildPlayback(video,"embed");
-      viewer.classList.add("watching");
-      watch.replaceChildren(element("p","どうがが うつらないときは「カードにもどる」を おしてね。","helper"));
-      viewer.scrollTop = 0;
-      frame.focus();
+      playYouTube(video,returnToCards);
     }, "primary");
     watch.append(start);
     return;
@@ -643,12 +747,12 @@ function renderPlayback(video,returnToCards) {
 
   let message = "この どうがは じゅんびちゅうだよ。";
   if (!preferences.childMode) {
-    if (eligible) message = "この動画はYouTubeで開きます。";
+    if (eligible) message = "お子さんの画面で再生するには、プレビューのYouTube設定をオンにしてください。";
     else if (checked) message = "この動画は現在、カード内では再生できません。";
-    else message = "保護者の方と一緒に、YouTubeでご覧ください。";
+    else message = "この動画は、カード内での再生を確認中です。";
   } else if (checked) message = "この どうがは いま ここでは みられないよ。";
   watch.append(element("p", message, "helper"));
-  if (preferences.childMode) return;
+  if (returnToCards) return;
   watch.append(youtubeLink(video));
 }
 function youtubeLink(video) {
@@ -683,6 +787,10 @@ function previewBasket() {
   const draft = basketDrafts[draftIndex];
   const ready = boxVideos(draft,$("include-youtube").checked);
   if (!ready.length) return;
+  $("preview-youtube").hidden = !ready.some(v=>v.source !== "original" && youtubeReady(v));
+  $("preview-allow-youtube").checked = $("include-youtube").checked;
+  $("preview-next-option").hidden = ready.filter(v=>canHandOver(v,$("include-youtube").checked)).length < 2;
+  $("preview-auto-next").checked = $("auto-next").checked;
   $("family-notice").hidden = !ready.some(v=>!canHandOver(v,$("include-youtube").checked));
   $("handoff-preview-summary").hidden = !$("family-notice").hidden;
   const picked = ready.filter(v=>quickPicks.has(v.id)).length;
@@ -795,7 +903,7 @@ function renderChoiceGroups(entries,draft,family = false) {
       input.addEventListener("change",changed);
       boxes.push(input);
       const copy = element("span","","choice-copy");
-      const status = family ? "保護者がYouTubeで開きます" : "ここで再生できます";
+      const status = family ? "保護者の確認が必要です" : "ここで再生できます";
       copy.append(element("strong",video.pictureLabel),element("small",video.channel+" ・ "+status));
       const illustration = element("span","","picture choice-picture art-"+video.picture);
       illustration.setAttribute("aria-hidden","true");
@@ -914,7 +1022,7 @@ function chooseVideoInOrganizer(video) {
   const title = `「${video.pictureLabel}」`;
   $("basket-message").textContent = alreadySelected
     ? `${title}はすでにこのカード箱で選ばれています。`
-    : `${title}を追加しました。${family ? "保護者がYouTubeで開きます。" : "内容を確認して保存してください。"}`;
+    : `${title}を追加しました。${family ? "保護者の確認が必要です。" : "内容を確認して保存してください。"}`;
 }
 let familyVideo = null;
 let allowExtra = false;
@@ -922,7 +1030,7 @@ function showParentGate(video = null, extra = false) {
   familyVideo = video;
   allowExtra = extra;
   $("family-title").hidden = !video;
-  $("family-title").textContent = video ? `「${video.pictureLabel}」をYouTubeで開きます。` : "";
+  $("family-title").textContent = video ? `「${video.pictureLabel}」を一緒に見ます。` : "";
   $("gate-submit").textContent = video || extra ? "確認する" : "保護者ホームに戻る";
   $("family-watch").hidden = true;
   $("extra-panel").hidden = true;
@@ -965,14 +1073,21 @@ $("gate").addEventListener("submit",event=>{
     return;
   }
   const video = familyVideo;
+  updateWatchCount();
+  if (!permitted(video) || !$("limit-finished").hidden) {
+    $("parent").close();
+    return;
+  }
+  if (youtubeReady(video)) {
+    $("parent").close();
+    openCard(video,false,true);
+    return;
+  }
   const link = youtubeLink(video);
   link.addEventListener("click",event=>{
     updateWatchCount();
-    if (!permitted(video) || !$("limit-finished").hidden) {
-      event.preventDefault();
-    } else {
-      countChildPlayback(video,"link");
-    }
+    if (!permitted(video) || !$("limit-finished").hidden) event.preventDefault();
+    else countChildPlayback(video,"link");
     $("parent").close();
     if (!$("limit-finished").hidden) $("limit-finished-title").focus();
   });
@@ -981,10 +1096,17 @@ $("gate").addEventListener("submit",event=>{
   $("family-watch").replaceChildren(
     element("h3",video.pictureLabel),
     element("p",video.channel,"helper"),
-    element("p","保護者の方がYouTubeを開き、一緒にご覧ください。関連動画や広告が表示されることがあります。"),
-    link
+    element("p","この動画はここでは再生できません。YouTubeで開く場合は、保護者の方と一緒にご覧ください。"),
+    button("カード箱に戻る",()=>$("parent").close(),"primary")
   );
-  link.focus();
+  const sequence = childSequence();
+  const next = sequence[sequence.indexOf(video)+1];
+  if (next) $("family-watch").append(button("次のカードへ",()=>{
+    $("parent").close();
+    openCard(next);
+  }));
+  $("family-watch").append(link);
+  $("family-watch").querySelector("button").focus();
 });
 $("extra-request").onclick = ()=>{
   if (preferences.childMode && !$("limit-finished").hidden) showParentGate(null,true);
@@ -1105,6 +1227,13 @@ $("include-youtube").addEventListener("change",()=>{
   renderBasketPresets();
   renderBasketChoices();
 });
+$("preview-allow-youtube").onchange = ()=>{
+  $("include-youtube").checked = $("preview-allow-youtube").checked;
+  renderBasketPresets();
+  renderBasketChoices();
+  previewBasket();
+};
+$("preview-auto-next").onchange = ()=>$("auto-next").checked = $("preview-auto-next").checked;
 function updateLimitButtons() {
   updateDraftLimit();
   for (const button of $("limit-options").children) {
@@ -1187,18 +1316,13 @@ $("discard-confirm").addEventListener("click",()=>{
 $("viewer").querySelector(".close").addEventListener("click",()=>$("viewer").close());
 $("viewer").addEventListener("close",() => {
   if ($("viewer").open) return;
-  stopNext();
-  $("play-nav").hidden = true;
-  $("player").querySelector("video")?.pause();
-  $("player").replaceChildren();
-  $("watch").replaceChildren();
-  $("viewer").classList.remove("watching");
+  clearPlayback();
   if (!$("limit-finished").hidden) $("limit-finished-title").focus();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
-    if (!preferences.childMode) return;
     stopNext();
+    embeddedPlayer?.pauseVideo();
     $("player").querySelector("video")?.pause();
     return;
   }
@@ -1434,7 +1558,7 @@ async function loadCatalog() {
   const previousCatalog = videos;
   retry.disabled = true;
   try {
-    const catalog = await json("videos.json?v=41");
+    const catalog = await json("videos.json?v=42");
     if (!Array.isArray(catalog)) throw new Error("Invalid video catalog");
     videos = catalog;
     error.hidden = true;

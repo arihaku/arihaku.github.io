@@ -114,7 +114,7 @@ dialog::backdrop {background:#16303399}.close {float:right;margin:0 0 .5rem .5re
 #video-title {clear:both}#video-source {margin:.3rem 0 .8rem}.dialog-picture {max-width:124px;border-radius:17px;margin:0 0 .8rem}
 #watch button,#watch a {display:inline-flex;align-items:center;min-height:48px}
 #viewer-add {margin-top:.75rem}
-#player iframe {width:100%;min-height:200px;aspect-ratio:16/9;border:0}
+#player iframe {width:100%;min-width:200px;min-height:200px;aspect-ratio:16/9;border:0}
 .play {padding:1.15rem;margin:1.2rem 0 0;background:#e8f1e8;border-radius:15px}.play p {margin:.55rem 0}.play ol {padding-left:1.4rem}.actions,.save-row,.gate-row {flex-wrap:wrap}
 #gate {margin:1rem 0 0}.gate-row {margin:.6rem 0}.gate-row input {max-width:7em}
 #gate-error,#basket-message {color:#843e22;font-weight:650}
@@ -202,7 +202,11 @@ body.child .cover-name {text-align:center;padding:.75rem .45rem .85rem;font-size
 @media(max-width:370px){.hero{grid-template-columns:1fr}.hero-illustration{display:none}}
 
 #viewer.watching .dialog-picture, #viewer.watching .play {display:none}
-#viewer.watching #player iframe {display:block;background:#161b20;border-radius:12px}
+#viewer.watching #player iframe {display:block;background:#161b20}
+#viewer.watching #watch p {margin-block:.6rem}
+#preview-youtube {padding:.65rem 0}
+#preview-next-option {margin:.5rem 0;font-size:.95rem}
+#family-watch button {margin:.4rem .4rem 0 0}
 #viewer #watch .primary {min-height:48px}
 #viewer .close {min-height:44px}
 
