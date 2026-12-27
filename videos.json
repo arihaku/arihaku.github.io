@@ -8,7 +8,7 @@
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=fN1Cyr0ZK9M",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "まねっこあいさつ",
       "minutes": 3,
@@ -32,8 +32,9 @@
     "language": "en",
     "picture": 0,
     "pictureLabel": "てを ふろう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "wuNoaCuz_Ds",
@@ -44,7 +45,7 @@
     "age": "4–6歳",
     "watch": "https://www.youtube.com/watch?v=wuNoaCuz_Ds",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "名前のひらがな探し",
       "minutes": 5,
@@ -69,8 +70,9 @@
     "language": "ja",
     "picture": 1,
     "pictureLabel": "もじを さがそう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "m7lOyan13uw",
@@ -81,7 +83,7 @@
     "age": "3–5歳",
     "watch": "https://www.youtube.com/watch?v=m7lOyan13uw",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "スプーンを数えよう",
       "minutes": 4,
@@ -106,8 +108,9 @@
     "language": "ja",
     "picture": 2,
     "pictureLabel": "ドーナツを かぞえよう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "Ixc4ajY2HJw",
@@ -118,7 +121,7 @@
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=Ixc4ajY2HJw",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "鏡を見ながら歯みがき",
       "minutes": 3,
@@ -143,8 +146,9 @@
     "language": "ja",
     "picture": 3,
     "pictureLabel": "はみがき しよう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "2iAu2j49Fe4",
@@ -156,7 +160,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=2iAu2j49Fe4",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "手拍子でこんにちは",
       "minutes": 2,
@@ -180,8 +184,9 @@
     },
     "picture": 4,
     "pictureLabel": "てを たたこう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "PkDfrVdCwCs",
@@ -193,7 +198,7 @@
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=PkDfrVdCwCs",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "パン屋さんごっこ",
       "minutes": 5,
@@ -218,8 +223,9 @@
     },
     "picture": 5,
     "pictureLabel": "パンの おはなし",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "eMAAmivsXN4",
@@ -231,7 +237,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=eMAAmivsXN4",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "まねっこ手洗い",
       "minutes": 3,
@@ -256,8 +262,9 @@
     },
     "picture": 6,
     "pictureLabel": "てを あらおう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "eBVqcTEC3zQ",
@@ -269,7 +276,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=eBVqcTEC3zQ",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "英語で体の名前",
       "minutes": 3,
@@ -294,8 +301,9 @@
     },
     "picture": 7,
     "pictureLabel": "ゆびで さしてみよう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "hXxHonmYz6c",
@@ -307,7 +315,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=hXxHonmYz6c",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "手を開いて、閉じて",
       "minutes": 3,
@@ -332,8 +340,9 @@
     },
     "picture": 8,
     "pictureLabel": "てを ひらこう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "hTqtGJwsJVE",
@@ -345,7 +354,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=hTqtGJwsJVE",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ボールをころころ",
       "minutes": 4,
@@ -369,8 +378,9 @@
     },
     "picture": 9,
     "pictureLabel": "ボールで あそぼう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "emy_SBGqLLA",
@@ -382,7 +392,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=emy_SBGqLLA",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "手洗いでひとこと英語",
       "minutes": 3,
@@ -407,8 +417,9 @@
     },
     "picture": 10,
     "pictureLabel": "えいごで てあらい",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "GnVLJowv6eU",
@@ -420,7 +431,7 @@
     "age": "4–6歳",
     "watch": "https://www.youtube.com/watch?v=GnVLJowv6eU",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "積み木で数の階段",
       "minutes": 5,
@@ -444,8 +455,9 @@
     },
     "picture": 11,
     "pictureLabel": "つみきを かぞえよう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "aeQlnlMpizI",
@@ -457,7 +469,7 @@
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=aeQlnlMpizI",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "手を振って Hello!",
       "minutes": 3,
@@ -482,8 +494,9 @@
     },
     "picture": 12,
     "pictureLabel": "ハローって いってみよう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "oyako-donuts",
@@ -713,7 +726,7 @@
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=4vw1cL9LkEQ",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "うさぎの耳ごっこ",
       "minutes": 3,
@@ -738,8 +751,9 @@
     "language": "ja",
     "picture": "bunny",
     "pictureLabel": "うさぎの もり",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "WfnD8otttIQ",
@@ -750,7 +764,7 @@
     "age": "2–3歳",
     "watch": "https://www.youtube.com/watch?v=WfnD8otttIQ",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "タオルのかくれんぼ",
       "minutes": 3,
@@ -774,8 +788,9 @@
     "language": "ja",
     "picture": "towels",
     "pictureLabel": "タオルで あそぼう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "tR_85MOIb5U",
@@ -786,7 +801,7 @@
     "age": "2–3歳",
     "watch": "https://www.youtube.com/watch?v=tR_85MOIb5U",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "おもちゃのおうち",
       "minutes": 3,
@@ -810,8 +825,9 @@
     "language": "ja",
     "picture": "tidy",
     "pictureLabel": "おもちゃを しまおう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "_ujO5Tthhjo",
@@ -822,7 +838,7 @@
     "age": "2–3歳",
     "watch": "https://www.youtube.com/watch?v=_ujO5Tthhjo",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ごはんのあとのお約束",
       "minutes": 3,
@@ -846,8 +862,9 @@
     "language": "ja",
     "picture": "toilet",
     "pictureLabel": "トイレに いこう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "zM0eEq6KqQM",
@@ -858,7 +875,7 @@
     "age": "3–5歳",
     "watch": "https://www.youtube.com/watch?v=zM0eEq6KqQM",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "おうちで横断歩道ごっこ",
       "minutes": 3,
@@ -883,8 +900,9 @@
     "language": "ja",
     "picture": "crossing",
     "pictureLabel": "てを つなごう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "jYAWf8Y91hA",
@@ -895,7 +913,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=jYAWf8Y91hA",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "青いもの探し",
       "minutes": 3,
@@ -921,8 +939,9 @@
     "language": "en",
     "picture": "blue",
     "pictureLabel": "あおを さがそう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "-jBfb33_KHU",
@@ -933,7 +952,7 @@
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=-jBfb33_KHU",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "靴のペア探し",
       "minutes": 3,
@@ -958,8 +977,9 @@
     "language": "en",
     "picture": "shoes",
     "pictureLabel": "くつを はこう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "zXEq-QO3xTg",
@@ -970,7 +990,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=zXEq-QO3xTg",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "牧場の音当てクイズ",
       "minutes": 3,
@@ -996,8 +1016,9 @@
     "language": "en",
     "picture": "farm",
     "pictureLabel": "どうぶつの なきごえ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "cq7WZs973GE",
@@ -1008,7 +1029,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=cq7WZs973GE",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "泡のまねっこ",
       "minutes": 3,
@@ -1034,8 +1055,9 @@
     "language": "en",
     "picture": "bath",
     "pictureLabel": "おふろの あわ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "TZTIkzAMvnY",
@@ -1046,7 +1068,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=TZTIkzAMvnY",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ぬいぐるみにおやすみ",
       "minutes": 3,
@@ -1073,8 +1095,9 @@
     "language": "en",
     "picture": "bed",
     "pictureLabel": "おやすみの じかん",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "jAieOnVLIk8",
@@ -1085,7 +1108,7 @@
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=jAieOnVLIk8",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "動物の汽車",
       "minutes": 3,
@@ -1112,8 +1135,9 @@
     "language": "en",
     "picture": "train",
     "pictureLabel": "どうぶつの きしゃ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "QFrmYWi31nE",
@@ -1124,7 +1148,7 @@
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=QFrmYWi31nE",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "指のブランコ",
       "minutes": 3,
@@ -1150,8 +1174,9 @@
     "language": "en",
     "picture": "swing",
     "pictureLabel": "こうえんで あそぼう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "KQwghyCyMZQ",
@@ -1162,7 +1187,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=KQwghyCyMZQ",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "うさぎの耳",
       "minutes": 3,
@@ -1188,8 +1213,9 @@
     "language": "en",
     "picture": "meadow",
     "pictureLabel": "うさぎと おさんぽ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "52nUno2IesA",
@@ -1200,7 +1226,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=52nUno2IesA",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "猫のかくれんぼ",
       "minutes": 3,
@@ -1230,8 +1256,9 @@
     "language": "en",
     "picture": "barn",
     "pictureLabel": "ぼくじょうの ねこ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "-ASvZYsr3Ws",
@@ -1242,7 +1269,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=-ASvZYsr3Ws",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "おいもがころころ",
       "minutes": 3,
@@ -1268,8 +1295,9 @@
     "language": "ja",
     "picture": "potato",
     "pictureLabel": "おじゃがの たび",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "RGrkmj5Cznk",
@@ -1280,7 +1308,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=RGrkmj5Cznk",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "倒れる音のまね",
       "minutes": 3,
@@ -1305,8 +1333,9 @@
     "language": "ja",
     "picture": "tumble",
     "pictureLabel": "どてっ ぱたっ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "yVEXqKkhb-Y",
@@ -1317,7 +1346,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=yVEXqKkhb-Y",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ふたつのばあ",
       "minutes": 3,
@@ -1344,8 +1373,9 @@
     "language": "ja",
     "picture": "peek",
     "pictureLabel": "せかいの いないいないばあ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "sqw_hY2k_rs",
@@ -1356,7 +1386,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=sqw_hY2k_rs",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ぴたっと止まろう",
       "minutes": 3,
@@ -1381,8 +1411,9 @@
     "language": "ja",
     "picture": "stop",
     "pictureLabel": "ぷぷっと すとっぷ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "K3NSFwaAgf4",
@@ -1393,7 +1424,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=K3NSFwaAgf4",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "形の仲間探し",
       "minutes": 3,
@@ -1419,8 +1450,9 @@
     "language": "ja",
     "picture": "puzzle",
     "pictureLabel": "ぼくたち かたちたち",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "sitoWNldUfY",
@@ -1431,7 +1463,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=sitoWNldUfY",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "音を指で描こう",
       "minutes": 3,
@@ -1457,8 +1489,9 @@
     "language": "ja",
     "picture": "bell",
     "pictureLabel": "おとの かたち",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "fso6oHt4gQg",
@@ -1469,7 +1502,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=fso6oHt4gQg",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": false,
     "play": {
       "name": "同じ果物を探そう",
       "minutes": 3,
@@ -1496,8 +1529,9 @@
     "language": "ja",
     "picture": "apples",
     "pictureLabel": "くだもの あわせ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "kedD2MXri2Q",
@@ -1508,7 +1542,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=kedD2MXri2Q",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "あから始まる絵",
       "minutes": 3,
@@ -1534,8 +1568,9 @@
     "language": "ja",
     "picture": "crayon",
     "pictureLabel": "あいうえお おえかき",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "_iDv_jxhsL0",
@@ -1546,7 +1581,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=_iDv_jxhsL0",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ゆっくり、ばあ",
       "minutes": 3,
@@ -1571,8 +1606,9 @@
     "language": "ja",
     "picture": "paws",
     "pictureLabel": "しまじろうと ばあ！",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "_5t1gU_vj5c",
@@ -1583,7 +1619,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=_5t1gU_vj5c",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ボールをどうぞ",
       "minutes": 3,
@@ -1608,8 +1644,9 @@
     "language": "ja",
     "picture": "ballplay",
     "pictureLabel": "ボールを ころころ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "Sp8c9VfkTJo",
@@ -1620,7 +1657,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=Sp8c9VfkTJo",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "カップのかくれんぼ",
       "minutes": 3,
@@ -1646,8 +1683,9 @@
     "language": "ja",
     "picture": "cups",
     "pictureLabel": "いろいろ カップ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "Bu-Ewwy4mJ0",
@@ -1658,7 +1696,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=Bu-Ewwy4mJ0",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "手のひらの道路",
       "minutes": 3,
@@ -1684,8 +1722,9 @@
     "language": "ja",
     "picture": "car",
     "pictureLabel": "くるまが はしるよ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "ls74POvu-s0",
@@ -1696,7 +1735,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=ls74POvu-s0",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "海の生き物になろう",
       "minutes": 3,
@@ -1724,8 +1763,9 @@
     "language": "ja",
     "picture": "ocean",
     "pictureLabel": "うみの ダンス",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "k9ws2L3rAt0",
@@ -1736,7 +1776,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=k9ws2L3rAt0",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ラッコのまね",
       "minutes": 3,
@@ -1763,8 +1803,9 @@
     "language": "ja",
     "picture": "otter",
     "pictureLabel": "ラッコと うみ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "Y1C3biM_ZLA",
@@ -1775,7 +1816,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=Y1C3biM_ZLA",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "何の乗り物かな？",
       "minutes": 3,
@@ -1803,8 +1844,9 @@
     "language": "ja",
     "picture": "townbus",
     "pictureLabel": "まちの のりもの",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "N8vOpV8iTiw",
@@ -1815,7 +1857,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=N8vOpV8iTiw",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "おやすみの合図",
       "minutes": 3,
@@ -1843,8 +1885,9 @@
     "language": "ja",
     "picture": "starbed",
     "pictureLabel": "ねる じかん",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "m5icAwgl1j8",
@@ -1855,7 +1898,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=m5icAwgl1j8",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "お買い物ごっこ",
       "minutes": 3,
@@ -1883,8 +1926,9 @@
     "language": "ja",
     "picture": "produce",
     "pictureLabel": "くだものと やさい",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "EIEJQRRZFko",
@@ -1895,7 +1939,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=EIEJQRRZFko",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "鳴き声クイズ",
       "minutes": 3,
@@ -1923,8 +1967,9 @@
     "language": "ja",
     "picture": "puppy",
     "pictureLabel": "なんの こえ？",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "MWbqDo34rSs",
@@ -1935,7 +1980,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=MWbqDo34rSs",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ねこちゃん、ばあ",
       "minutes": 3,
@@ -1961,8 +2006,9 @@
     "language": "ja",
     "picture": "kitten",
     "pictureLabel": "ねこちゃん どこ？",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "hRGU1xrAmPI",
@@ -1973,7 +2019,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=hRGU1xrAmPI",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "指がひらくよ",
       "minutes": 3,
@@ -2000,8 +2046,9 @@
     "language": "ja",
     "picture": "hands",
     "pictureLabel": "てあそび はじまるよ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "04PXLLciBzs",
@@ -2012,7 +2059,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=04PXLLciBzs",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "おべんとう屋さん",
       "minutes": 3,
@@ -2040,8 +2087,9 @@
     "language": "ja",
     "picture": "bento",
     "pictureLabel": "おべんとうを つくろう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "qMegstUNaj4",
@@ -2052,7 +2100,7 @@
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=qMegstUNaj4",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "Aを探そう",
       "minutes": 3,
@@ -2080,8 +2128,9 @@
     "language": "en",
     "picture": "letter-a",
     "pictureLabel": "Aの おと",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "IaNo0YV4MTU",
@@ -2092,7 +2141,7 @@
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=IaNo0YV4MTU",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "へびの音",
       "minutes": 3,
@@ -2120,8 +2169,9 @@
     "language": "en",
     "picture": "letter-s",
     "pictureLabel": "Sの おと",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "-FcJYS-TAZE",
@@ -2132,7 +2182,7 @@
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=-FcJYS-TAZE",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "音をつなげよう",
       "minutes": 3,
@@ -2161,8 +2211,9 @@
     "language": "en",
     "picture": "catword",
     "pictureLabel": "catを よんでみよう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "GzrjwOQpAl0",
@@ -2173,7 +2224,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=GzrjwOQpAl0",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "くるくる車輪",
       "minutes": 3,
@@ -2201,8 +2252,9 @@
     "language": "en",
     "picture": "schoolbus",
     "pictureLabel": "バスで おでかけ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "frN3nvhIHUk",
@@ -2213,7 +2265,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=frN3nvhIHUk",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "好きな食べ物は？",
       "minutes": 3,
@@ -2241,8 +2293,9 @@
     "language": "en",
     "picture": "broccoli",
     "pictureLabel": "なにが すき？",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "dMverP_AHZU",
@@ -2253,7 +2306,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=dMverP_AHZU",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "色のバス",
       "minutes": 3,
@@ -2279,8 +2332,9 @@
     "language": "ja",
     "picture": "rainbowbus",
     "pictureLabel": "バスの いろ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "f-F5zgMCLkU",
@@ -2291,7 +2345,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=f-F5zgMCLkU",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "車のまねっこ",
       "minutes": 3,
@@ -2319,8 +2373,9 @@
     "language": "ja",
     "picture": "firetruck",
     "pictureLabel": "はたらく くるま",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "j2SD7IK6ccQ",
@@ -2331,7 +2386,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=j2SD7IK6ccQ",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "電車の道",
       "minutes": 3,
@@ -2358,8 +2413,9 @@
     "language": "ja",
     "picture": "bullet",
     "pictureLabel": "しんかんせん",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "8hWOk15Vy28",
@@ -2370,7 +2426,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=8hWOk15Vy28",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "動物のポーズ",
       "minutes": 3,
@@ -2397,8 +2453,9 @@
     "language": "ja",
     "picture": "giraffe",
     "pictureLabel": "だれの くび？",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "Wgu21E8y8BQ",
@@ -2409,7 +2466,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=Wgu21E8y8BQ",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "どうぞの練習",
       "minutes": 3,
@@ -2436,8 +2493,9 @@
     "language": "ja",
     "picture": "slide",
     "pictureLabel": "じゅんばん だよ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "MHkJdUo_IhA",
@@ -2448,7 +2506,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=MHkJdUo_IhA",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "お食事ごっこ",
       "minutes": 3,
@@ -2475,8 +2533,9 @@
     "language": "ja",
     "picture": "rice",
     "pictureLabel": "いただきます",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "xeXkfAQgoBg",
@@ -2487,7 +2546,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=xeXkfAQgoBg",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "そでからこんにちは",
       "minutes": 3,
@@ -2514,8 +2573,9 @@
     "language": "ja",
     "picture": "shirt",
     "pictureLabel": "おきがえ できるよ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "MQWRXgJdZ8A",
@@ -2526,7 +2586,7 @@
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=MQWRXgJdZ8A",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": false,
     "play": {
       "name": "お耳であてっこ",
       "minutes": 3,
@@ -2552,8 +2612,9 @@
     "language": "ja",
     "picture": "elephant",
     "pictureLabel": "どうぶつの おと",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "16jzg-dQwDs",
@@ -2564,7 +2625,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=16jzg-dQwDs",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "バスの運転手",
       "minutes": 3,
@@ -2591,8 +2652,9 @@
     "language": "en",
     "picture": "maisybus",
     "pictureLabel": "バスに のろう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "SuL7ksZ3YZI",
@@ -2603,7 +2665,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=SuL7ksZ3YZI",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "英語のお店",
       "minutes": 3,
@@ -2630,8 +2692,9 @@
     "language": "en",
     "picture": "shopping",
     "pictureLabel": "おかいもの",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "47MNn4bsmSw",
@@ -2642,7 +2705,7 @@
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=47MNn4bsmSw",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "動物の名前を呼ぼう",
       "minutes": 3,
@@ -2670,8 +2733,9 @@
     "language": "en",
     "picture": "lamb",
     "pictureLabel": "どうぶつの こえ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "f4CBkJxHt5M",
@@ -2682,7 +2746,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=f4CBkJxHt5M",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "指でジャンプ",
       "minutes": 3,
@@ -2709,8 +2773,9 @@
     "language": "en",
     "picture": "puddle",
     "pictureLabel": "みずたまり",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "yCjJyiqpAuU",
@@ -2721,7 +2786,7 @@
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=yCjJyiqpAuU",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "きらきらの手",
       "minutes": 3,
@@ -2749,8 +2814,9 @@
     "language": "en",
     "picture": "owl",
     "pictureLabel": "ほしを みよう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "7APNVVdrx5M",
@@ -2761,7 +2827,7 @@
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=7APNVVdrx5M",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "ひとつ探し",
       "minutes": 3,
@@ -2790,8 +2856,9 @@
     "language": "en",
     "picture": "one",
     "pictureLabel": "ひとつ みつけよう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "I1PIHDDlgM8",
@@ -2802,7 +2869,7 @@
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=I1PIHDDlgM8",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "からだ探し",
       "minutes": 3,
@@ -2829,8 +2896,9 @@
     "language": "ja",
     "picture": "body",
     "pictureLabel": "からだの なまえ",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   },
   {
     "id": "3nDi850nK30",
@@ -2841,7 +2909,7 @@
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=3nDi850nK30",
     "embedVerified": true,
-    "madeForKids": null,
+    "madeForKids": true,
     "play": {
       "name": "おうちパーティー",
       "minutes": 3,
@@ -2868,7 +2936,8 @@
     "language": "ja",
     "picture": "cake",
     "pictureLabel": "パーティーを ひらこう",
-    "embedCheckedAt": "2026-12-27T15:20:55Z",
-    "embedCheckMethod": "oembed"
+    "embedCheckedAt": "2026-12-27T15:39:00Z",
+    "embedCheckMethod": "data-api+oembed",
+    "regionJP": true
   }
 ]

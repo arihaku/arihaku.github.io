@@ -88,7 +88,7 @@ function currentCheck(video) {
 }
 function youtubeReady(video) {
   return ["https:", "http:"].includes(location.protocol) && currentCheck(video) &&
-    video.embedVerified === true && video.madeForKids !== false;
+    video.embedVerified === true && video.madeForKids === true && video.regionJP !== false;
 }
 function canHandOver(video, allowYouTube = preferences.allowYouTube !== false) {
   return video.source === "original" || Boolean(allowYouTube && youtubeReady(video));
@@ -1558,7 +1558,7 @@ async function loadCatalog() {
   const previousCatalog = videos;
   retry.disabled = true;
   try {
-    const catalog = await json("videos.json?v=43");
+    const catalog = await json("videos.json?v=44");
     if (!Array.isArray(catalog)) throw new Error("Invalid video catalog");
     videos = catalog;
     error.hidden = true;
