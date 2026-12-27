@@ -775,6 +775,14 @@ body.child .cover-button .picture::after { width: 40px; height: 40px; font-size:
 #box-favorites { color: var(--teal); min-height: 44px; border-radius: 999px; }
 #box-favorites[aria-pressed="true"] { background: var(--teal); color: #fff; }
 
+.child-play-all-bar { margin: .25rem 0 1rem; }
+#child-play-all {
+  width: 100%;
+  min-height: 52px;
+  font-size: 1.04rem;
+  border-radius: 16px;
+}
+
 /* Limit finished banner */
 #limit-finished {
   max-width: 36rem;
@@ -1014,20 +1022,42 @@ dialog::backdrop {
 #channel-edit { margin-top: .85rem; background: transparent; border: 0; color: var(--teal); padding-left: 0; }
 
 /* Viewer (Player Modal) */
+.viewer-progress {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .65rem;
+  margin: 0 0 .45rem;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--teal);
+  font-size: .86rem;
+  font-weight: 800;
+}
 #video-title { clear: both; font-size: clamp(1.25rem, 3.2vw, 1.65rem); }
 #video-source { margin: .25rem 0 .75rem; font-size: .92rem; }
 .dialog-picture { max-width: 116px; border-radius: 16px; margin: 0 0 .75rem; }
 #watch button, #watch a { display: inline-flex; align-items: center; min-height: 48px; }
 #viewer #watch .primary { min-height: 50px; padding-inline: 1.4rem; }
 #viewer-add { margin-top: .75rem; }
-#player iframe { width: 100%; min-width: 200px; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #161b20; }
+#player iframe { width: 100%; min-width: 200px; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #161b20; display: block; }
 #player video { display: block; width: 100%; max-height: 65vh; border-radius: 12px; background: #172d31; }
 #viewer.watching .dialog-picture, #viewer.watching .play { display: none; }
 #viewer.watching #watch p { margin-block: .6rem; }
 #play-nav { margin-top: .8rem; justify-content: center; gap: .45rem; }
 #play-nav button { padding: .55rem .75rem; min-height: 48px; font-size: .94rem; }
-#next-countdown { display: flex; align-items: center; gap: .75rem; justify-content: center; margin-top: .65rem; }
-#next-message { font-weight: 700; }
+#next-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  margin-top: .85rem;
+  padding: .85rem 1rem;
+  background: var(--cream);
+  border: 1px solid #ead8aa;
+  border-radius: 16px;
+}
+#next-message { font-weight: 800; text-align: center; }
+.preview-autonext-row { margin-top: .55rem; font-size: .92rem; font-weight: 700; }
 #watch .youtube-link, #family-watch .youtube-link {
   display: flex;
   justify-content: center;

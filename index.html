@@ -39,8 +39,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="おやこチューブ">
-  <link rel="stylesheet" href="style.css?v=46">
-  <script src="app.js?v=46" defer></script>
+  <link rel="stylesheet" href="style.css?v=47">
+  <script src="app.js?v=47" defer></script>
 </head>
 <body class="setup">
   <a class="skip" href="#library-title">カードの一覧へ</a>
@@ -165,6 +165,9 @@
         <p>また あした みようね。</p>
         <button id="extra-request" type="button">おとなの方へ：今日だけ回数をふやす</button>
       </section>
+      <div id="child-play-all-bar" class="child-play-all-bar" hidden>
+        <button id="child-play-all" type="button" class="primary">▶ ぜんぶ れんぞくで みる</button>
+      </div>
       <div id="cards" class="cards" aria-live="polite"></div>
     </section>
 
@@ -359,12 +362,19 @@
 
   <dialog id="viewer" closedby="any" aria-labelledby="video-title">
     <button type="button" class="close">カードにもどる</button>
+    <p id="viewer-progress" class="viewer-progress" hidden></p>
     <div id="dialog-picture" aria-hidden="true"></div>
     <h2 id="video-title"></h2>
     <p id="video-source"></p>
     <div id="player"></div>
     <div id="watch"></div>
-    <div id="next-countdown" hidden><span id="next-message" role="status"></span><button id="stop-next" type="button">やめる</button></div>
+    <div id="next-countdown" hidden>
+      <span id="next-message" role="status"></span>
+      <div class="actions">
+        <button id="play-next-now" type="button" class="primary">いま すぐ つぎへ</button>
+        <button id="stop-next" type="button">やめる</button>
+      </div>
+    </div>
     <div id="play-nav" class="actions" hidden>
       <button id="previous-card" type="button">まえの どうが</button>
       <button id="repeat-card" type="button">もういちど</button>
@@ -477,13 +487,13 @@
         <button type="button" data-plimit="5">5回</button>
       </div>
       <p id="preview-watch-count" class="helper"></p>
+      <label class="youtube-option preview-autonext-row" id="preview-next-option"><input type="checkbox" id="preview-auto-next" checked> 終わったら次の動画を自動で再生する</label>
     </div>
 
     <div id="preview-cards" class="cards"></div>
 
     <details id="preview-more-options" class="preview-options">
-      <summary>くわしい設定（自動再生・YouTube・既存箱への追加）</summary>
-      <label class="youtube-option" id="preview-next-option"><input type="checkbox" id="preview-auto-next"> 次の動画を自動で再生（5秒後）</label>
+      <summary>くわしい設定（YouTube設定・既存箱への追加）</summary>
       <div id="preview-youtube" hidden>
         <label class="youtube-option"><input type="checkbox" id="preview-allow-youtube"> YouTube動画もこのまま再生する</label>
         <p class="helper">公式プレーヤーに広告や関連動画、外部リンクが表示されることがあります。</p>
