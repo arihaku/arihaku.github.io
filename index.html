@@ -11,8 +11,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="おやこチューブ">
-  <link rel="stylesheet" href="style.css?v=40">
-  <script src="app.js?v=40" defer></script>
+  <link rel="stylesheet" href="style.css?v=41">
+  <script src="app.js?v=41" defer></script>
 </head>
 <body class="setup">
   <a class="skip" href="#library-title">カードの一覧へ</a>
@@ -43,7 +43,7 @@
           <button id="setup-hero" type="button">カード箱を作る</button>
         </div>
         <div class="home-help">
-          <button id="guide-open" type="button">使い方を見る</button>
+          <button id="guide-open" type="button">カードの選び方</button>
           <button id="install-open" type="button" hidden>ホーム画面に追加</button>
         </div>
         <details id="saved-boxes" hidden>
@@ -81,9 +81,16 @@
           <button id="playable-only" type="button" aria-pressed="false">ここで再生できる動画</button>
         </div>
         <button id="reset-filters" type="button" hidden>絞り込みを解除</button>
+        <button id="box-favorites" type="button" aria-pressed="false" hidden>お気に入り</button>
         <div id="counter" aria-live="polite"></div>
       </div>
-      <p id="channel-help" class="helper" hidden>「選ぶ」でカードを集めます。YouTubeはおうちの人が開きます。</p>
+      <div id="channel-help" hidden>
+        <p id="pick-tip" class="helper"></p>
+        <div class="actions">
+          <button id="pick-channel" type="button" hidden></button>
+          <button id="library-guide" type="button">使い方</button>
+        </div>
+      </div>
       <nav id="category-nav" aria-label="動画のテーマ"></nav>
       <details class="tools">
         <summary>検索・絞り込み</summary>
@@ -97,6 +104,7 @@
       <section id="limit-finished" aria-labelledby="limit-finished-title" hidden>
         <h3 id="limit-finished-title" tabindex="-1">きょうの どうがは おしまい。</h3>
         <p>また あした みようね。</p>
+        <button id="extra-request" type="button">保護者の方へ・今日だけ追加</button>
       </section>
       <div id="cards" class="cards" aria-live="polite"></div>
     </section>
@@ -142,19 +150,40 @@
   <dialog id="guide" aria-labelledby="guide-title" aria-describedby="guide-intro">
     <div class="guide-art"><img src="pocket-hero.jpg" alt="" width="960" height="640"></div>
     <div class="guide-content">
-    <h2 id="guide-title" tabindex="-1" autofocus>おやこチューブへようこそ</h2>
-    <p id="guide-intro">おうちの人が選んだ動画だけが、お子さんの画面に並びます。</p>
+    <h2 id="guide-title" tabindex="-1" autofocus>カード箱の作り方</h2>
+    <p id="guide-intro">お子さんの画面に並ぶ動画を選びましょう。</p>
     <ol class="guide-steps">
-      <li><strong>動画を選ぶ</strong><p>チャンネルを開き、「選ぶ」でカードを集めます。</p></li>
-      <li><strong>お子さんに渡す</strong><p>選んだカードを確認して「子どもに渡す」を押します。YouTubeは保護者が開きます。</p></li>
-      <li><strong>保護者ホームに戻る</strong><p>右上の「保護者ホームへ」を押して、計算に答えます。</p></li>
+      <li><strong>動画を選ぶ</strong><p>チャンネルを開いて、動画の下の「選ぶ」を押します。</p></li>
+      <li><strong>カードを集める</strong><p>「別のチャンネル」でも選べます。画面下の「○枚を確認」を押します。</p></li>
+      <li><strong>お子さんに渡す</strong><p>カードを確認して「○枚を子どもに渡す」を押します。</p></li>
     </ol>
+    <p id="guide-return">戻るときは「保護者ホームへ」を押し、計算に答えます。</p>
     <div class="guide-actions">
-      <button id="guide-sample" type="button" class="primary">数と形の2枚を試す</button>
-      <button id="guide-start" type="button">自分で選ぶ</button>
-      <button id="guide-close" type="button">あとで見る</button>
+      <button id="guide-start" type="button" class="primary">チャンネルから選ぶ</button>
+      <button id="guide-sample" type="button">2枚で試す</button>
+      <button id="guide-close" type="button">閉じる</button>
     </div>
-    <p class="guide-storage">カード箱はこのブラウザーに保存されます。</p>
+    <details id="guide-details">
+      <summary>保存・YouTube・共有について</summary>
+      <h3>次回も同じカードを使う</h3>
+      <p>「子どもに渡す」か「保存してホームへ」で、このブラウザーに保存します。次回はホームで使いたい箱の「渡す」ボタンを押します。名前や枚数は「編集に戻る」で変えられます。</p>
+      <h3>まとめて選ぶ</h3>
+      <p>チャンネルを開いて「表示中の○枚を選ぶ」を押すと、絞り込み後のカードをまとめて選べます。外したいカードは「選択中」を押します。</p>
+      <h3>今選んだ分だけを渡す</h3>
+      <p>前のカードが並んでいたら、「今回の○枚だけで新しいカード箱を作る」を押します。前の箱も残ります。</p>
+      <h3>「おうちの人と」のカード</h3>
+      <p>お子さんが絵を押したら、保護者が計算に答え、「YouTubeで見る」を押します。別のタブで開き、広告や関連動画が表示されることがあります。</p>
+      <h3>今日だけもう少し見る</h3>
+      <p>上限に達したら「保護者の方へ・今日だけ追加」で回数を増やせます。日本時間の午前0時に元の上限に戻ります。</p>
+      <h3>曜日ごとのカード箱</h3>
+      <p>ホームの「曜日ごとに設定」で、曜日ごとに複数の箱を選べます。その日の箱をホームから選んで渡せます。</p>
+      <h3>おきにいり</h3>
+      <p>動画一覧で「お気に入り」を押します。お子さんの画面の「★ おきにいり」には、今の箱に入っているお気に入りだけが並びます。</p>
+      <div id="guide-sharing">
+        <h3>別の端末で同じカードを使う</h3>
+        <p>「カード箱を編集」で「カードを共有」を押し、リンクを家族に送ります。受け取った人がカードを確認し、新しい箱として保存します。</p>
+      </div>
+    </details>
     </div>
   </dialog>
   <dialog id="channel-browser" aria-labelledby="collection-title">
@@ -178,13 +207,35 @@
     <button type="button" class="close" id="print-close">編集に戻る</button>
     <h2 id="print-preview-title">絵カードを印刷</h2>
     <p class="helper">A4用紙1枚に4枚ずつ印刷できます。印刷画面でPDFにも保存できます。</p>
+    <label class="choice-option"><input id="print-words" type="checkbox" checked>声かけの例も印刷する</label>
     <div id="print-pages"></div>
     <button id="print-cards" type="button" class="primary">印刷・PDF保存</button>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <button id="share-close" class="close" type="button">編集に戻る</button>
+    <h2 id="share-title">カードを共有</h2>
+    <p class="helper">リンクを開いた人が、この組み合わせを新しい箱に保存できます。箱の名前・視聴履歴・設定は共有されません。</p>
+    <label for="share-url">カードのリンク</label>
+    <input id="share-url" readonly>
+    <div class="actions">
+      <button id="share-copy" class="primary" type="button">リンクをコピー</button>
+      <button id="share-send" type="button" hidden>送る</button>
+    </div>
+    <p id="share-info" role="status"></p>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <h2 id="import-title">共有されたカード</h2>
+    <p class="helper" id="import-info"></p>
+    <ul id="import-list"></ul>
+    <div class="actions">
+      <button type="button" id="import-cancel">閉じる</button>
+      <button type="button" id="import-review" class="primary">新しい箱で確認する</button>
+    </div>
   </dialog>
   <dialog id="history" aria-labelledby="history-title">
     <button id="history-close" class="close" type="button">閉じる</button>
     <h2 id="history-title">お子さんの視聴履歴</h2>
-    <p class="helper">このブラウザーでの直近30日間の記録です。</p>
+    <p class="helper">直近30日間の記録です。ここで再生した動画は再生時間を、YouTubeは開いた回数を表示します。</p>
     <div id="history-list"></div>
     <button id="history-clear" type="button" hidden>履歴を消去</button>
   </dialog>
@@ -219,6 +270,16 @@
       <p id="gate-error" role="status"></p>
     </form>
     <div id="family-watch" hidden></div>
+    <section id="extra-panel" hidden>
+      <h3>今日だけ何回追加しますか？</h3>
+      <p class="helper">日本時間の午前0時に、いつもの上限に戻ります。</p>
+      <div class="actions">
+        <button type="button" data-extra="1">1回</button>
+        <button type="button" data-extra="2">2回</button>
+        <button type="button" data-extra="3">3回</button>
+      </div>
+      <p id="extra-error" role="alert"></p>
+    </section>
     <section id="controls" hidden>
       <div class="planner-section">
         <div id="basket-switch" hidden><label for="basket-select">編集するカード箱</label><select id="basket-select"></select></div>
@@ -237,6 +298,7 @@
         <div class="actions">
           <button id="show-handoff-preview" type="button" hidden>こども画面を確認</button>
           <button id="open-print" type="button" hidden>絵カードを印刷</button>
+          <button id="share-box" type="button" hidden>カードを共有</button>
         </div>
         <label for="limit">1日の視聴回数</label>
         <div id="limit-options" class="actions" aria-label="視聴回数の目安">
@@ -246,6 +308,7 @@
           <button type="button" data-limit="">制限なし</button>
         </div>
         <input type="number" id="limit" min="1" max="99" placeholder="回数を入力" inputmode="numeric">
+        <p id="extra-note" class="helper" hidden></p>
         <p id="draft-limit-note" class="helper" role="status" hidden></p>
         <label id="basket-search-label" for="basket-query">カードを探す</label>
         <input type="search" id="basket-query" placeholder="動画名・チャンネル名など">
@@ -253,7 +316,7 @@
         <div id="choices">
           <div id="ready-choices" class="choice-list"></div>
           <details id="draft-choices">
-            <summary>YouTubeで親子で見る <span id="draft-choice-count"></span></summary>
+            <summary>親子で見るYouTube動画 <span id="draft-choice-count"></span></summary>
             <p class="helper">お子さんの画面で絵を押すと、保護者の確認後にYouTubeで開けます。関連動画や広告が表示されることがあります。</p>
             <div id="draft-choice-list" class="choice-list"></div>
           </details>
@@ -270,12 +333,24 @@
     <button type="button" id="preview-close" class="close">編集に戻る</button>
     <h2 id="handoff-preview-title">こども画面のプレビュー</h2>
     <p id="handoff-preview-summary" class="helper">絵を押すと試しに再生できます。</p>
-    <p id="family-notice" class="helper" hidden>「おうちの人と」は保護者がYouTubeで開きます。関連動画や広告が表示されることがあります。</p>
+    <p id="family-notice" class="helper" hidden>「おうちの人と」は、保護者が計算に答えて「YouTubeで見る」を押します。別タブで広告や関連動画が表示されることがあります。</p>
     <h3 id="preview-basket-name"></h3>
+    <p id="preview-selection" class="helper" hidden></p>
     <button id="preview-only" type="button" hidden>今回選んだカードだけで新しい箱を作る</button>
     <p id="preview-watch-count" class="helper"></p>
     <div id="preview-cards" class="cards"></div>
-    <div class="save-row"><button id="preview-handoff" type="button" class="primary"></button></div>
+    <div class="save-row">
+      <button id="preview-save" type="button">保存してホームへ</button>
+      <button id="preview-handoff" type="button" class="primary"></button>
+    </div>
+  </dialog>
+  <dialog id="pending-picks" aria-labelledby="pending-title">
+    <h2 id="pending-title">選んだカードが残っています</h2>
+    <p id="pending-info" class="helper"></p>
+    <div class="actions">
+      <button id="pending-review" class="primary" type="button">選んだカードを確認</button>
+      <button id="pending-cancel" type="button">戻る</button>
+    </div>
   </dialog>
   <dialog id="discard-basket" aria-labelledby="discard-title" aria-describedby="discard-description">
     <h2 id="discard-title">保存していない変更があります</h2>

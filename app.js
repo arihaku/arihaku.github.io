@@ -78,6 +78,7 @@ let videos = [];
 let filter = "all";
 let channelFilter = "";
 let playableOnly = false;
+let favoriteView = false;
 let answer = 0;
 let limitRefreshTimer;
 const today = () => new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo"}).format();
@@ -102,10 +103,14 @@ function permitted(video) {
   return !preferences.childMode || Boolean(preferences.allowed?.includes(video.id) &&
     (canHandOver(video) || activeBox().family?.includes(video.id)));
 }
+function inChildShelf(video) {
+  return permitted(video) && (!favoriteView || preferences.favorites.includes(video.id));
+}
 function browseChannel(name) {
   $("channel-browser").close();
   resetLibraryFilters();
   channelFilter = name;
+  if (preferences.lastChannel !== name && save({...preferences,lastChannel:name})) preferences.lastChannel = name;
   showLibrary();
 }
 function renderChannels() {
@@ -129,12 +134,19 @@ function renderChannels() {
   });
   $("channels").replaceChildren(...nodes);
   $("channel-empty").hidden = nodes.length > 0;
-  const featured = featuredSeries.flatMap(([name,label,picture])=>{
+  const recent = preferences.lastChannel;
+  const series = featuredSeries.filter(([name])=>name!==recent);
+  if (counts.has(recent)) {
+    const item = featuredSeries.find(([name])=>name===recent);
+    series.unshift(item ?? [recent,recent,videos.find(v=>v.channel===recent).picture]);
+  }
+  const featured = series.slice(0,8).flatMap(([name,label,picture])=>{
     if (!counts.has(name)) return [];
     const node = button("",()=>browseChannel(name),"series-link");
     const art = element("span","","picture art-"+picture);
     art.setAttribute("aria-hidden","true");
-    node.append(art,element("strong",label),element("span",counts.get(name)+"本","series-count"));
+    const count = counts.get(name)+"本";
+    node.append(art,element("strong",label),element("span",name===recent ? "前回 · "+count : count,"series-count"));
     return [node];
   });
   $("featured-series").replaceChildren(...featured);
@@ -158,24 +170,31 @@ function save(next = preferences) {
     return false;
   }
 }
+function dailyLimit(base = preferences.limit) {
+  if (!base) return null;
+  return base + (preferences.extraDay === today() ? preferences.extraCount ?? 0 : 0);
+}
 function updateWatchCount() {
   const day = today();
   const count = preferences.day === day ? preferences.opened : 0;
   if ($("parent").open && !$("controls").hidden) updateDraftLimit(count);
-  const limit = preferences.childMode && preferences.limit;
-  const finished = Boolean(limit && count >= limit);
-  const remaining = preferences.limit ? Math.max(0, preferences.limit - count) : null;
+  const limit = dailyLimit();
+  const finished = Boolean(preferences.childMode && limit && count >= limit);
+  const remaining = limit ? Math.max(0, limit - count) : null;
   const hasBox = !$("resume-box").hidden || !$("saved-boxes").hidden;
   $("home-remaining").hidden = !hasBox || remaining === null;
   $("home-remaining").textContent = remaining === 0
     ? "今日は上限に達しました。明日また見られます。"
     : `今日はあと${remaining}回見られます。`;
   $("resume-box").disabled = remaining === 0;
-  $("week-start").disabled = remaining === 0;
+  for (const start of document.querySelectorAll("[data-week-box]")) start.disabled = remaining === 0;
   for (const saved of $("saved-box-list").querySelectorAll("button")) {
     saved.disabled = remaining === 0;
   }
-  $("counter").textContent = limit ? `きょう ${count} / ${limit} かい` : "";
+  $("counter").textContent = preferences.childMode && limit ? `きょう ${count} / ${limit} かい` : "";
+  $("box-favorites").hidden = finished || !preferences.childMode || !videos.some(v=>permitted(v) && preferences.favorites.includes(v.id));
+  $("box-favorites").setAttribute("aria-pressed",String(favoriteView));
+  $("box-favorites").textContent = favoriteView ? "ぜんぶ みる" : "★ おきにいり";
   const finishedTitle = $("limit-finished-title");
   const focusWasOnFinished = document.activeElement === finishedTitle;
   $("limit-finished").hidden = !finished;
@@ -185,7 +204,7 @@ function updateWatchCount() {
   if (!finished && focusWasOnFinished) $("library-title").focus();
 
   clearTimeout(limitRefreshTimer);
-  if (finished || hasBox || ($("parent").open && count > 0)) {
+  if (hasBox || (count > 0 && ($("parent").open || (preferences.childMode && limit)))) {
     const nextMidnight = Date.parse(day+"T00:00:00+09:00") + 86400000;
     limitRefreshTimer = setTimeout(()=>{
       renderWeekday();
@@ -225,13 +244,7 @@ function renderSavedBoxes() {
       const count = boxVideos(box).length;
       if (!count) continue;
       const item = element("li", "");
-      item.append(button(`「${box.name}」を渡す（${count}枚）`,()=>{
-        const allowed = boxVideos(box).map(video=>video.id);
-        if (!allowed.length) return;
-        preferences.activeBasket = box.id;
-        preferences.allowed = allowed;
-        enterChildMode();
-      }));
+      item.append(button(`「${box.name}」を渡す（${count}枚）`,()=>startSavedBox(box)));
       items.push(item);
     }
   }
@@ -244,14 +257,20 @@ function refreshQuickPicks() {
   for (const toggle of document.querySelectorAll("[data-pick]")) {
     const saved = preferences.allowed?.includes(toggle.dataset.pick);
     const selected = quickPicks.has(toggle.dataset.pick);
-    toggle.disabled = Boolean(saved);
-    toggle.setAttribute("aria-pressed",String(Boolean(saved || selected)));
-    toggle.textContent = saved ? "✓ 追加済み" : selected ? "✓ 選択中" : "＋ 選ぶ";
-    toggle.setAttribute("aria-label",toggle.dataset.label + (saved ? "はカード箱に追加済み" : selected ? "の選択を解除" : "を選ぶ"));
+    toggle.setAttribute("aria-pressed",String(selected));
+    toggle.textContent = selected ? "✓ 選択中" : saved ? "もう一度選ぶ" : "＋ 選ぶ";
+    toggle.setAttribute("aria-label",toggle.dataset.label + (selected ? "の選択を解除" : "を選ぶ"));
     toggle.closest(".card").classList.toggle("picked",selected);
   }
   $("quick-review").hidden = preferences.childMode || !quickPicks.size;
   $("quick-preview").textContent = `${quickPicks.size}枚を確認`;
+  const shown = $("cards").querySelectorAll("[data-pick]");
+  $("pick-channel").hidden = !channelFilter || !shown.length || preferences.childMode;
+  $("pick-channel").disabled = [...shown].every(pick=>quickPicks.has(pick.dataset.pick));
+  $("pick-channel").textContent = $("pick-channel").disabled ? "すべて選択済み" : `表示中の${shown.length}枚を選ぶ`;
+  $("pick-tip").textContent = quickPicks.size
+    ? "別のチャンネルに移っても、選んだカードはそのままです。"
+    : "動画の下の「選ぶ」を押すと、画面下に選んだ枚数が表示されます。";
 }
 function pickButton(video) {
   const pick = button("",()=>{
@@ -263,6 +282,12 @@ function pickButton(video) {
   pick.dataset.label = video.pictureLabel;
   return pick;
 }
+$("pick-channel").onclick = ()=>{
+  if (preferences.childMode || !channelFilter) return;
+  for (const pick of $("cards").querySelectorAll("[data-pick]")) quickPicks.add(pick.dataset.pick);
+  refreshQuickPicks();
+  $("quick-preview").focus({preventScroll:true});
+};
 $("quick-clear").onclick = ()=>{
   quickPicks.clear();
   refreshQuickPicks();
@@ -310,7 +335,7 @@ function render() {
   reset.textContent = narrowed ? "絞り込みを解除" : "全チャンネルを見る";
   $("young-only").setAttribute("aria-pressed",String(age === "baby"));
   const matches = videos.filter(v =>
-    permitted(v) &&
+    inChildShelf(v) &&
     (!playableOnly || canHandOver(v)) &&
     (!channelFilter || channelFilter===v.channel) &&
     (!$("language").value || $("language").value===v.language) &&
@@ -454,7 +479,7 @@ function renderHistory() {
   for (const item of preferences.history ?? []) {
     if (item.day < since) continue;
     if (!days.has(item.day)) days.set(item.day,[]);
-    days.get(item.day).push(videos.find(v=>v.id===item.id)?.pictureLabel ?? "配信終了の動画");
+    days.get(item.day).push(item);
   }
   const list = $("history-list");
   list.replaceChildren();
@@ -462,7 +487,19 @@ function renderHistory() {
     const group = element("details","");
     group.append(element("summary",day.replaceAll("-","/")+"　"+items.length+"回"));
     const rows = element("ul","");
-    rows.append(...items.map(title=>element("li",title)));
+    for (const item of items) {
+      const video = videos.find(v=>v.id===item.id);
+      const row = element("li",video?.pictureLabel ?? "配信終了の動画");
+      const info = [item.box,video?.channel];
+      if (item.kind === "link") info.push("YouTubeを開いた");
+      if (item.kind === "embed") info.push("YouTubeプレーヤーを開いた");
+      if (item.seconds > 0) {
+        const minutes = Math.floor(item.seconds/60);
+        info.push("再生 "+(minutes ? minutes+"分" : "")+item.seconds%60+"秒");
+      }
+      row.append(element("small",info.filter(Boolean).join(" ・ ")));
+      rows.append(row);
+    }
     group.append(rows);
     list.append(group);
   }
@@ -481,7 +518,7 @@ $("history-clear").onclick = ()=>{
   renderHistory();
 };
 function showPlaybackNavigation(video) {
-  const sequence = Object.keys(topics).flatMap(key=>videos.filter(v=>v.topic===key && permitted(v)));
+  const sequence = Object.keys(topics).flatMap(key=>videos.filter(v=>v.topic===key && inChildShelf(v)));
   const current = sequence.indexOf(video);
   const previous = sequence[current-1];
   const next = sequence[current+1];
@@ -492,17 +529,31 @@ function showPlaybackNavigation(video) {
   }
   return next;
 }
-function countChildPlayback(video) {
+function countChildPlayback(video,kind) {
   if (!preferences.childMode) return;
   const day = today();
   if (preferences.day !== day) Object.assign(preferences,{day,opened:0});
   preferences.opened++;
   const history = preferences.history ?? [];
   const from = new Date(Date.parse(day)-29*86400000).toISOString().slice(0,10);
-  preferences.history = [{day,id:video.id},...history.filter(item=>item.day>=from)];
+  const entry = {day,id:video.id,box:activeBasketName(),kind};
+  preferences.history = [entry,...history.filter(item=>item.day>=from)];
   save();
   updateWatchCount();
   if (!$("limit-finished").hidden) $("play-nav").hidden = true;
+  return entry;
+}
+function trackPlaybackTime(film,entry) {
+  if (!entry) return;
+  const record = ()=>{
+    let seconds = 0;
+    const played = film.played;
+    for (let i=0; i<played.length; i++) seconds += played.end(i)-played.start(i);
+    entry.seconds = Math.round(seconds);
+    save();
+  };
+  film.addEventListener("pause",record);
+  film.addEventListener("ended",record,{once:true});
 }
 function renderPlayback(video,returnToCards) {
   stopNext();
@@ -515,7 +566,7 @@ function renderPlayback(video,returnToCards) {
   viewer.classList.remove("watching");
 
   function canStartPlayback() {
-    if (preferences.childMode && preferences.limit && preferences.day === today() && preferences.opened >= preferences.limit) {
+    if (preferences.childMode && dailyLimit() && preferences.day === today() && preferences.opened >= dailyLimit()) {
       watch.replaceChildren(element("p","きょうの どうがは おしまい。また あした みようね。"));
       return false;
     }
@@ -531,7 +582,7 @@ function renderPlayback(video,returnToCards) {
       film.setAttribute("aria-label",video.title);
       film.src = video.media;
       film.addEventListener("playing", () => {
-        if (viewer.open && player.firstElementChild === film) countChildPlayback(video);
+        if (viewer.open && player.firstElementChild === film) trackPlaybackTime(film,countChildPlayback(video,"local"));
       }, {once:true});
       film.addEventListener("ended", () => {
         if (!viewer.open || player.firstElementChild !== film) return;
@@ -580,7 +631,7 @@ function renderPlayback(video,returnToCards) {
       frame.src = "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(video.id)+"?playsinline=1&autoplay=1&rel=0";
       player.replaceChildren(frame);
       if (preferences.childMode) showPlaybackNavigation(video);
-      countChildPlayback(video);
+      countChildPlayback(video,"embed");
       viewer.classList.add("watching");
       watch.replaceChildren(element("p","どうがが うつらないときは「カードにもどる」を おしてね。","helper"));
       viewer.scrollTop = 0;
@@ -634,7 +685,11 @@ function previewBasket() {
   if (!ready.length) return;
   $("family-notice").hidden = !ready.some(v=>!canHandOver(v,$("include-youtube").checked));
   $("handoff-preview-summary").hidden = !$("family-notice").hidden;
-  $("preview-only").hidden = !ready.some(v=>quickPicks.has(v.id)) || !ready.some(v=>!quickPicks.has(v.id));
+  const picked = ready.filter(v=>quickPicks.has(v.id)).length;
+  $("preview-only").hidden = !picked || picked === ready.length;
+  $("preview-only").textContent = `今回の${picked}枚だけで新しいカード箱を作る`;
+  $("preview-selection").hidden = $("preview-only").hidden;
+  $("preview-selection").textContent = `今回選んだ${picked}枚を含めて、全部で${ready.length}枚です。`;
   const shelves = [];
   for (const [key,{child}] of Object.entries(topics)) {
     const entries = ready.filter(video=>video.topic===key);
@@ -649,7 +704,10 @@ function previewBasket() {
   $("handoff-preview").scrollTop = 0;
 }
 function updateDraftLimit(count = preferences.day === today() ? preferences.opened : 0) {
-  const limit = $("limit").validity.valid && $("limit").valueAsNumber;
+  const base = $("limit").valueAsNumber;
+  const limit = $("limit").validity.valid && dailyLimit(base);
+  $("extra-note").hidden = !limit || limit === base;
+  $("extra-note").textContent = `いつもの${base}回 ＋ 今日だけ${limit-base}回 ＝ 合計${limit}回`;
   const reached = Boolean(limit && count >= limit);
   const message = reached ? "今日は上限に達しました。今すぐ見るには、上限を増やすか「制限なし」を選んでください。" : "";
   $("draft-limit-note").textContent = message;
@@ -666,6 +724,7 @@ function updateBasketCount() {
   $("draft-choice-count").textContent = family ? "（選択中 "+family+"枚）" : "";
   $("show-handoff-preview").hidden = ready === 0;
   $("open-print").hidden = ready === 0;
+  $("share-box").hidden = ready === 0 || location.protocol !== "https:";
   updateDraftLimit();
   $("handoff").textContent = ready ? ready+"枚を子どもに渡す" : "子どもに渡す";
 }
@@ -786,37 +845,49 @@ function showOrganizer() {
   updateLimitButtons();
   $("auto-next").checked = Boolean(preferences.autoNext);
   openedBasketState = basketState();
-  if (quickPicks.size) {
-    const draft = basketDrafts[draftIndex];
-    for (const id of quickPicks) addToBox(draft,videos.find(v=>v.id===id));
-    $("basket-message").textContent = `選んだ${quickPicks.size}枚を追加しました。`;
-  }
+  staged = [];
+  stagePicks(basketDrafts[draftIndex],quickPicks);
   $("draft-choices").open = false;
   renderBasketPresets();
   renderBasket();
   $("parent").scrollTop = 0;
   $("parent-title").focus({preventScroll:true});
 }
-$("basket-select").addEventListener("change",()=>{
-  draftIndex = Number($("basket-select").value);
-  $("basket-message").textContent = "";
+let staged = [];
+function stagePicks(box,ids) {
+  for (const id of ids) {
+    const video = videos.find(v=>v.id===id);
+    if (!video) continue;
+    staged.push({id,hadCard:box.cards.includes(id),hadFamily:box.family.includes(id)});
+    addToBox(box,video);
+  }
+  $("basket-message").textContent = staged.length ? `今回選んだ${staged.length}枚をこの箱に入れます。` : "";
+}
+function movePicks(index) {
+  const source = basketDrafts[draftIndex];
+  for (const {id,hadCard,hadFamily} of staged) {
+    if (!source.cards.includes(id)) quickPicks.delete(id);
+    if (!hadCard) source.cards = source.cards.filter(card=>card!==id);
+    if (!hadFamily) source.family = source.family.filter(card=>card!==id);
+  }
+  draftIndex = index;
+  staged = [];
+  stagePicks(basketDrafts[draftIndex],quickPicks);
   renderBasket();
-});
+}
+$("basket-select").addEventListener("change",()=>movePicks(Number($("basket-select").value)));
 $("basket-name").addEventListener("input",()=>{
   const name = $("basket-name").value.trim() || "わが家のカード箱";
   basketDrafts[draftIndex].name = name;
   $("basket-select").options[draftIndex].textContent = name;
 });
 function createBasket() {
-  draftIndex = basketDrafts.length;
-  const box = {id:crypto.randomUUID(),name:"カード箱 "+(draftIndex+1),cards:[],family:[]};
+  const box = {id:crypto.randomUUID(),name:"カード箱 "+(basketDrafts.length+1),cards:[],family:[]};
   basketDrafts.push(box);
-  $("basket-message").textContent = "";
-  return box;
+  movePicks(basketDrafts.length-1);
 }
 $("basket-new").addEventListener("click",()=>{
   createBasket();
-  renderBasket();
   $("basket-name").select();
 });
 function openParent() {
@@ -834,7 +905,8 @@ function chooseVideoInOrganizer(video) {
   const draft = basketDrafts[draftIndex];
   const alreadySelected = boxVideos(draft,$("include-youtube").checked).includes(video);
   if (!alreadySelected) {
-    addToBox(draft,video);
+    quickPicks.add(video.id);
+    stagePicks(draft,[video.id]);
     renderBasketChoices();
   }
   const family = !canHandOver(video,$("include-youtube").checked);
@@ -845,12 +917,15 @@ function chooseVideoInOrganizer(video) {
     : `${title}を追加しました。${family ? "保護者がYouTubeで開きます。" : "内容を確認して保存してください。"}`;
 }
 let familyVideo = null;
-function showParentGate(video = null) {
+let allowExtra = false;
+function showParentGate(video = null, extra = false) {
   familyVideo = video;
+  allowExtra = extra;
   $("family-title").hidden = !video;
   $("family-title").textContent = video ? `「${video.pictureLabel}」をYouTubeで開きます。` : "";
-  $("gate-submit").textContent = video ? "確認する" : "保護者ホームに戻る";
+  $("gate-submit").textContent = video || extra ? "確認する" : "保護者ホームに戻る";
   $("family-watch").hidden = true;
+  $("extra-panel").hidden = true;
   $("parent-title").textContent = "保護者の確認";
   $("parent-close").textContent = "カード箱に戻る";
   const a = 4 + Math.floor(Math.random()*6), b = 3 + Math.floor(Math.random()*7);
@@ -864,7 +939,10 @@ function showParentGate(video = null) {
   $("answer").focus();
 }
 $("parent").addEventListener("close",()=>{
+  if ($("parent").open) return;
   familyVideo = null;
+  allowExtra = false;
+  $("extra-panel").hidden = true;
   $("family-watch").replaceChildren();
 });
 $("gate").addEventListener("submit",event=>{
@@ -872,6 +950,13 @@ $("gate").addEventListener("submit",event=>{
   if (Number($("answer").value.normalize("NFKC"))!==answer) {
     $("gate-error").textContent = "計算の答えをもう一度ご確認ください。";
     $("answer").select();
+    return;
+  }
+  if (allowExtra) {
+    $("gate").hidden = true;
+    $("extra-panel").hidden = false;
+    $("extra-error").textContent = "";
+    $("extra-panel").querySelector("button").focus();
     return;
   }
   if (!familyVideo) {
@@ -886,7 +971,7 @@ $("gate").addEventListener("submit",event=>{
     if (!permitted(video) || !$("limit-finished").hidden) {
       event.preventDefault();
     } else {
-      countChildPlayback(video);
+      countChildPlayback(video,"link");
     }
     $("parent").close();
     if (!$("limit-finished").hidden) $("limit-finished-title").focus();
@@ -901,8 +986,32 @@ $("gate").addEventListener("submit",event=>{
   );
   link.focus();
 });
+$("extra-request").onclick = ()=>{
+  if (preferences.childMode && !$("limit-finished").hidden) showParentGate(null,true);
+};
+$("extra-panel").addEventListener("click",event=>{
+  const option = event.target.closest("[data-extra]");
+  if (!option || !allowExtra || $("extra-panel").hidden || !preferences.childMode) return;
+  const day = today();
+  const extraCount = (preferences.extraDay === day ? preferences.extraCount : 0) + Number(option.dataset.extra);
+  const next = {...preferences,extraDay:day,extraCount};
+  if (!save(next)) {
+    $("extra-error").textContent = "保存できませんでした。もう一度お試しください。";
+    return;
+  }
+  preferences = next;
+  $("parent").close();
+  updateWatchCount();
+  $("library-title").focus();
+});
+$("box-favorites").onclick = ()=>{
+  if (!preferences.childMode) return;
+  favoriteView = !favoriteView;
+  render();
+};
 function resetLibraryFilters() {
   filter = "all";
+  favoriteView = false;
   playableOnly = false;
   $("query").value = $("age").value = $("language").value = "";
   channelFilter = "";
@@ -934,12 +1043,28 @@ function showChildMode() {
   $("library-title").focus();
   window.scrollTo(0,0);
 }
-function enterChildMode() {
-  quickPicks.clear();
-  preferences.childMode = true;
-  save();
+function startSavedBox(box) {
+  if (preferences.childMode || !box) return;
+  if (quickPicks.size) {
+    $("pending-info").textContent = `まだ保存していないカードが${quickPicks.size}枚あります。先に内容を確認してください。`;
+    $("pending-picks").showModal();
+    return;
+  }
+  const allowed = boxVideos(box).map(video=>video.id);
+  if (!allowed.length) return;
+  const next = {...preferences,activeBasket:box.id,allowed,childMode:true};
+  if (!save(next)) {
+    $("home-status").textContent = "カード箱を開けませんでした。ブラウザーの保存設定を確認してください。";
+    return;
+  }
+  preferences = next;
   showChildMode();
 }
+$("pending-cancel").onclick = ()=>$("pending-picks").close();
+$("pending-review").onclick = ()=>{
+  $("pending-picks").close();
+  $("quick-preview").click();
+};
 function saveBasket(handToChild) {
   const error = $("basket-save-error");
   error.hidden = true;
@@ -952,7 +1077,8 @@ function saveBasket(handToChild) {
   const allowYouTube = $("include-youtube").checked;
   const allowed = boxVideos(draft,allowYouTube).map(video=>video.id);
   if (handToChild && !allowed.length) return;
-  if (handToChild && preferences.day === today() && preferences.opened >= $("limit").valueAsNumber) {
+  const limit = dailyLimit($("limit").valueAsNumber);
+  if (handToChild && limit && preferences.day === today() && preferences.opened >= limit) {
     updateDraftLimit();
     return;
   }
@@ -1029,21 +1155,11 @@ $("handoff").addEventListener("click",()=>saveBasket(true));
 $("show-handoff-preview").addEventListener("click",previewBasket);
 $("preview-close").addEventListener("click",()=>$("handoff-preview").close());
 $("preview-only").addEventListener("click",()=>{
-  const current = basketDrafts[draftIndex];
-  const selected = boxVideos(current,$("include-youtube").checked).filter(v=>quickPicks.has(v.id));
-  const added = new Set(selected.map(v=>v.id));
-  const original = preferences.baskets?.find(box=>box.id===current.id);
-  if (original) {
-    for (const id of original.cards) added.delete(id);
-  }
-  current.cards = current.cards.filter(id=>!added.has(id));
-  current.family = current.family.filter(id=>!added.has(id));
-  const next = createBasket();
-  for (const video of selected) addToBox(next,video);
-  renderBasket();
+  createBasket();
   previewBasket();
   $("preview-handoff").focus({preventScroll:true});
 });
+$("preview-save").onclick = ()=>saveBasket(false);
 $("preview-handoff").addEventListener("click",()=>saveBasket(true));
 function requestParentClose() {
   if (!$("controls").hidden && basketState() !== openedBasketState) {
@@ -1073,6 +1189,7 @@ $("viewer").addEventListener("close",() => {
   if ($("viewer").open) return;
   stopNext();
   $("play-nav").hidden = true;
+  $("player").querySelector("video")?.pause();
   $("player").replaceChildren();
   $("watch").replaceChildren();
   $("viewer").classList.remove("watching");
@@ -1137,6 +1254,7 @@ $("open-print").onclick = ()=>{
     for (const video of ready.slice(offset,offset+4)) {
       const card = element("article","","print-card");
       card.append(element("span","","picture art-"+video.picture),element("strong",video.pictureLabel));
+      card.append(element("p",video.play.prompt,"print-prompt"));
       sheet.append(card);
     }
     pages.append(sheet);
@@ -1144,6 +1262,69 @@ $("open-print").onclick = ()=>{
   $("print-preview").showModal();
 };
 $("print-close").onclick = ()=>$("print-preview").close();
+$("print-words").onchange = ()=>$("print-pages").classList.toggle("hide-prompts",!$("print-words").checked);
+$("share-box").onclick = ()=>{
+  const cards = boxVideos(basketDrafts[draftIndex],$("include-youtube").checked);
+  const url = new URL(location.pathname,location.origin);
+  // Share only catalog IDs. The fragment stays in the browser.
+  url.hash = "cards="+cards.map(video=>video.id).join(",");
+  $("share-url").value = url.href;
+  $("share-info").textContent = "";
+  $("share-send").hidden = !navigator.share;
+  $("share-dialog").showModal();
+};
+$("share-close").onclick = ()=>$("share-dialog").close();
+$("share-copy").onclick = async()=>{
+  const field = $("share-url");
+  try {
+    await navigator.clipboard.writeText(field.value);
+    $("share-info").textContent = "リンクをコピーしました。";
+  } catch {
+    field.select();
+    $("share-info").textContent = "選択したリンクをコピーしてください。";
+  }
+};
+$("share-send").onclick = async()=>{
+  try {
+    await navigator.share({title:"おやこチューブのカード",url:$("share-url").value});
+  } catch (error) {
+    if (error.name !== "AbortError") $("share-info").textContent = "リンクをコピーして送ってください。";
+  }
+};
+function showSharedCards() {
+  if (!location.hash.startsWith("#cards=")) return false;
+  const selection = location.hash.slice(7);
+  history.replaceState(history.state,"",location.pathname+location.search);
+  if (preferences.childMode) return false;
+  if (quickPicks.size || document.querySelector("dialog[open]")) {
+    $("home-status").textContent = "編集中のカードを保存してから、共有リンクをもう一度開いてください。";
+    return true;
+  }
+  const ids = new Set(selection.length <= 4096 ? selection.split(",") : []);
+  const cards = videos.filter(video=>ids.has(video.id));
+  $("import-info").textContent = cards.length
+    ? `${cards.length}枚のカードが届きました。今ある箱はそのまま残ります。`+
+      (cards.length < ids.size ? "利用できないカードは省きました。" : "")
+    : "このリンクから使えるカードを見つけられませんでした。";
+  $("import-list").replaceChildren(...cards.map(video=>element("li",video.pictureLabel+" ・ "+video.channel)));
+  $("import-review").hidden = !cards.length;
+  $("import-review").onclick = ()=>{
+    $("import-dialog").close();
+    openParent();
+    if (preferences.baskets?.length || preferences.allowed?.length) createBasket();
+    const draft = basketDrafts[draftIndex];
+    draft.name = "共有されたカード";
+    for (const video of cards) addToBox(draft,video);
+    renderBasket();
+    previewBasket();
+  };
+  $("import-dialog").showModal();
+  return true;
+}
+window.addEventListener("hashchange",()=>{
+  if (videos.length) showSharedCards();
+});
+$("import-cancel").onclick = ()=>$("import-dialog").close();
 $("print-cards").onclick = ()=>{
   document.body.classList.add("printing-cards");
   window.print();
@@ -1191,6 +1372,8 @@ $("install-open").addEventListener("click",async()=>{
 $("install-close").addEventListener("click",()=>$("install-guide").close());
 function showGuide() {
   if (preferences.childMode || $("guide").open) return;
+  $("guide-details").open = false;
+  $("guide-sharing").hidden = location.protocol !== "https:";
   $("guide-sample").hidden = Boolean(preferences.allowed?.length || preferences.baskets?.length || quickPicks.size);
   $("guide").showModal();
   $("guide").scrollTop = 0;
@@ -1204,6 +1387,7 @@ function showFirstGuide() {
   showGuide();
 }
 $("guide-open").addEventListener("click",showGuide);
+$("library-guide").addEventListener("click",showGuide);
 $("guide-close").addEventListener("click",()=>$("guide").close());
 $("guide").addEventListener("close",()=>{
   try { localStorage.setItem(guideKey,"1"); } catch {}
@@ -1223,8 +1407,7 @@ $("setup-hero").addEventListener("click",openParent);
 $("home-return").addEventListener("click",returnHome);
 $("brand-home").addEventListener("click",returnHome);
 $("resume-box").addEventListener("click",()=>{
-  if (!boxVideos(activeBox()).length) return;
-  enterChildMode();
+  startSavedBox(activeBox());
 });
 $("query").addEventListener("input",render);
 $("young-only").addEventListener("click",()=>{
@@ -1251,7 +1434,7 @@ async function loadCatalog() {
   const previousCatalog = videos;
   retry.disabled = true;
   try {
-    const catalog = await json("videos.json?v=40");
+    const catalog = await json("videos.json?v=41");
     if (!Array.isArray(catalog)) throw new Error("Invalid video catalog");
     videos = catalog;
     error.hidden = true;
@@ -1261,7 +1444,7 @@ async function loadCatalog() {
       const onHome = !preferences.childMode && document.body.classList.contains("setup");
       $(onHome ? "home-title" : "library-title").focus();
     }
-    if (videos.length) showFirstGuide();
+    if (videos.length && !showSharedCards()) showFirstGuide();
   } catch {
     videos = previousCatalog;
     error.hidden = false;
@@ -1278,6 +1461,18 @@ function weekdayIndex() {
 function weekdayBoxes() {
   return (preferences.baskets ?? []).filter(box=>boxVideos(box).length);
 }
+function weekdayIds(index) {
+  const saved = preferences.weekdays?.[index];
+  return Array.isArray(saved) ? saved : saved ? [saved] : [];
+}
+function startWeekday(id) {
+  const box = weekdayBoxes().find(item=>item.id===id);
+  if (!box || !weekdayIds(weekdayIndex()).includes(id)) {
+    renderWeekday();
+    return;
+  }
+  startSavedBox(box);
+}
 function initWeekday() {
   const panel = $("weekday-plan");
   panel.hidden = true;
@@ -1287,7 +1482,8 @@ function initWeekday() {
       <strong id="week-name"></strong>
     </div>
     <div class="week-actions">
-      <button type="button" id="week-start" class="primary" hidden>子どもに渡す</button>
+      <button type="button" id="week-start" class="primary" data-week-box hidden>子どもに渡す</button>
+      <div id="week-more"></div>
       <button type="button" id="week-edit">曜日ごとに設定</button>
     </div>`;
   const editor = document.createElement("dialog");
@@ -1296,7 +1492,7 @@ function initWeekday() {
   editor.innerHTML = `
     <button type="button" class="close" id="week-close">閉じる</button>
     <h2 id="week-title">曜日ごとのカード箱</h2>
-    <p class="helper">曜日ごとに、使いたいカード箱を選びます。お子さんの画面に切り替わるのは、保護者が「子どもに渡す」を押したときです。</p>
+    <p class="helper">曜日ごとに使うカード箱を選びます。複数選んだ日は、ホームでその日に使う箱を選べます。</p>
     <div id="week-fields"></div>
     <p role="alert" id="week-error" hidden>保存できませんでした。ブラウザーの設定を確認して、もう一度お試しください。</p>
     <button type="button" id="week-save" class="primary">保存してホームへ</button>`;
@@ -1306,22 +1502,35 @@ function initWeekday() {
     if (preferences.childMode) return;
     const boxes = weekdayBoxes();
     const rows = weekdayLabels.map((day,index)=>{
-      const row = document.createElement("label");
-      const select = document.createElement("select");
-      select.add(new Option("指定なし",""));
-      for (const box of boxes) select.add(new Option(box.name,box.id));
-      select.value = preferences.weekdays?.[index] ?? "";
-      if (select.selectedIndex < 0) select.value = "";
-      row.append(day+"曜日",select);
+      const row = document.createElement("details");
+      const summary = element("summary","");
+      const ids = weekdayIds(index);
+      const update = ()=>{
+        const names = [...row.querySelectorAll("input:checked")].map(input=>input.parentElement.textContent);
+        summary.textContent = day+"曜日　"+(names.join("・") || "指定なし");
+      };
+      row.append(summary);
+      for (const box of boxes) {
+        const label = element("label","","choice-option");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = box.id;
+        input.checked = ids.includes(box.id);
+        input.onchange = update;
+        label.append(input,element("span",box.name));
+        row.append(label);
+      }
+      update();
       return row;
     });
     $("week-fields").replaceChildren(...rows);
     $("week-error").hidden = true;
     editor.showModal();
-    rows[weekdayIndex()].querySelector("select").focus();
+    rows[weekdayIndex()].open = true;
+    rows[weekdayIndex()].querySelector("summary").focus();
   };
   $("week-save").onclick = ()=>{
-    const weekdays = [...$("week-fields").querySelectorAll("select")].map(select=>select.value);
+    const weekdays = [...$("week-fields").children].map(row=>[...row.querySelectorAll("input:checked")].map(input=>input.value));
     if (!save({...preferences,weekdays})) {
       $("week-error").hidden = false;
       return;
@@ -1332,14 +1541,7 @@ function initWeekday() {
   };
   $("week-start").onclick = ()=>{
     if (preferences.childMode || $("week-start").disabled) return;
-    const box = weekdayBoxes().find(item=>item.id===preferences.weekdays?.[weekdayIndex()]);
-    if (!box || box.id!==$("week-start").dataset.box) {
-      renderWeekday();
-      return;
-    }
-    preferences.activeBasket = box.id;
-    preferences.allowed = boxVideos(box).map(video=>video.id);
-    enterChildMode();
+    startWeekday($("week-start").dataset.weekBox);
   };
   document.addEventListener("visibilitychange",()=>{
     if (!document.hidden) renderWeekday();
@@ -1352,11 +1554,19 @@ function renderWeekday() {
   panel.hidden = Boolean(preferences.childMode || !boxes.length);
   if (panel.hidden) return;
   const index = weekdayIndex();
-  const box = boxes.find(item=>item.id===preferences.weekdays?.[index]);
+  const selected = boxes.filter(box=>weekdayIds(index).includes(box.id));
+  const box = selected[0];
   $("week-day").textContent = "今日は"+weekdayLabels[index]+"曜日";
-  $("week-name").textContent = box ? box.name : "今日のカード箱を選ぶ";
+  $("week-name").textContent = selected.length>1 ? "今日のカード箱を選ぶ" : box?.name ?? "今日のカード箱を選ぶ";
   $("week-start").hidden = !box;
-  $("week-start").dataset.box = box?.id ?? "";
+  $("week-start").dataset.weekBox = box?.id ?? "";
+  $("week-start").textContent = selected.length>1 ? `「${box.name}」を渡す` : "子どもに渡す";
+  $("week-more").replaceChildren(...selected.slice(1).map(item=>{
+    const start = button(`「${item.name}」を渡す`,()=>startWeekday(item.id),"primary");
+    start.dataset.weekBox = item.id;
+    return start;
+  }));
+  for (const start of document.querySelectorAll("[data-week-box]")) start.disabled = $("resume-box").disabled;
 }
 
 initWeekday();
