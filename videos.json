@@ -7,7 +7,7 @@
     "activity": "手を振ったり、手をたたいたりしながら「Hello!」と言ってみましょう。",
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=fN1Cyr0ZK9M",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "まねっこあいさつ",
@@ -31,7 +31,9 @@
     },
     "language": "en",
     "picture": 0,
-    "pictureLabel": "てを ふろう"
+    "pictureLabel": "てを ふろう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "wuNoaCuz_Ds",
@@ -41,7 +43,7 @@
     "activity": "お子さんの名前にあるひらがなを、絵本の中から探してみましょう。",
     "age": "4–6歳",
     "watch": "https://www.youtube.com/watch?v=wuNoaCuz_Ds",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "名前のひらがな探し",
@@ -66,7 +68,9 @@
     },
     "language": "ja",
     "picture": 1,
-    "pictureLabel": "もじを さがそう"
+    "pictureLabel": "もじを さがそう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "m7lOyan13uw",
@@ -76,7 +80,7 @@
     "activity": "お皿にスプーンを並べ、一本ずつ指さしながら数えてみましょう。",
     "age": "3–5歳",
     "watch": "https://www.youtube.com/watch?v=m7lOyan13uw",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "スプーンを数えよう",
@@ -101,7 +105,9 @@
     },
     "language": "ja",
     "picture": 2,
-    "pictureLabel": "ドーナツを かぞえよう"
+    "pictureLabel": "ドーナツを かぞえよう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "Ixc4ajY2HJw",
@@ -111,7 +117,7 @@
     "activity": "鏡を見ながら、上の歯と下の歯を探してみましょう。",
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=Ixc4ajY2HJw",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "鏡を見ながら歯みがき",
@@ -136,7 +142,9 @@
     },
     "language": "ja",
     "picture": 3,
-    "pictureLabel": "はみがき しよう"
+    "pictureLabel": "はみがき しよう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "2iAu2j49Fe4",
@@ -147,7 +155,7 @@
     "activity": "赤ちゃんの声や動きに合わせて、ゆっくり手をたたいてみましょう。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=2iAu2j49Fe4",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "手拍子でこんにちは",
@@ -171,7 +179,9 @@
       ]
     },
     "picture": 4,
-    "pictureLabel": "てを たたこう"
+    "pictureLabel": "てを たたこう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "PkDfrVdCwCs",
@@ -182,7 +192,7 @@
     "activity": "好きなパンを描いて、パン屋さんごっこをしてみましょう。",
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=PkDfrVdCwCs",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "パン屋さんごっこ",
@@ -207,7 +217,9 @@
       ]
     },
     "picture": 5,
-    "pictureLabel": "パンの おはなし"
+    "pictureLabel": "パンの おはなし",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "eMAAmivsXN4",
@@ -218,7 +230,7 @@
     "activity": "手のひらや指の間を、親子で確かめながら洗いましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=eMAAmivsXN4",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "まねっこ手洗い",
@@ -243,7 +255,9 @@
       ]
     },
     "picture": 6,
-    "pictureLabel": "てを あらおう"
+    "pictureLabel": "てを あらおう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "eBVqcTEC3zQ",
@@ -254,7 +268,7 @@
     "activity": "鼻や頭を指さして、英語で名前を言ってみましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=eBVqcTEC3zQ",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "英語で体の名前",
@@ -279,7 +293,9 @@
       ]
     },
     "picture": 7,
-    "pictureLabel": "ゆびで さしてみよう"
+    "pictureLabel": "ゆびで さしてみよう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "hXxHonmYz6c",
@@ -290,7 +306,7 @@
     "activity": "手を開いたり閉じたりしながら「open」「shut」と言ってみましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=hXxHonmYz6c",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "手を開いて、閉じて",
@@ -315,7 +331,9 @@
       ]
     },
     "picture": 8,
-    "pictureLabel": "てを ひらこう"
+    "pictureLabel": "てを ひらこう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "hTqtGJwsJVE",
@@ -326,7 +344,7 @@
     "activity": "ボールを転がしながら「ball」と声をかけてみましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=hTqtGJwsJVE",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ボールをころころ",
@@ -350,7 +368,9 @@
       ]
     },
     "picture": 9,
-    "pictureLabel": "ボールで あそぼう"
+    "pictureLabel": "ボールで あそぼう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "emy_SBGqLLA",
@@ -361,7 +381,7 @@
     "activity": "いつもの手洗いに、短い英語を取り入れてみましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=emy_SBGqLLA",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "手洗いでひとこと英語",
@@ -386,7 +406,9 @@
       ]
     },
     "picture": 10,
-    "pictureLabel": "えいごで てあらい"
+    "pictureLabel": "えいごで てあらい",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "GnVLJowv6eU",
@@ -397,7 +419,7 @@
     "activity": "積み木を一つ、二つ、三つと並べて、英語でも数えてみましょう。",
     "age": "4–6歳",
     "watch": "https://www.youtube.com/watch?v=GnVLJowv6eU",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "積み木で数の階段",
@@ -421,7 +443,9 @@
       ]
     },
     "picture": 11,
-    "pictureLabel": "つみきを かぞえよう"
+    "pictureLabel": "つみきを かぞえよう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "aeQlnlMpizI",
@@ -432,7 +456,7 @@
     "activity": "家族やぬいぐるみに、手を振って「Hello!」とあいさつしましょう。",
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=aeQlnlMpizI",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "手を振って Hello!",
@@ -457,7 +481,9 @@
       ]
     },
     "picture": 12,
-    "pictureLabel": "ハローって いってみよう"
+    "pictureLabel": "ハローって いってみよう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "oyako-donuts",
@@ -686,7 +712,7 @@
     "activity": "小さなうさぎの気持ちを、表情や動きから想像してみましょう。",
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=4vw1cL9LkEQ",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "うさぎの耳ごっこ",
@@ -711,7 +737,9 @@
     },
     "language": "ja",
     "picture": "bunny",
-    "pictureLabel": "うさぎの もり"
+    "pictureLabel": "うさぎの もり",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "WfnD8otttIQ",
@@ -721,7 +749,7 @@
     "activity": "おうちにあるタオルで、見え隠れする遊びを楽しみましょう。",
     "age": "2–3歳",
     "watch": "https://www.youtube.com/watch?v=WfnD8otttIQ",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "タオルのかくれんぼ",
@@ -745,7 +773,9 @@
     },
     "language": "ja",
     "picture": "towels",
-    "pictureLabel": "タオルで あそぼう"
+    "pictureLabel": "タオルで あそぼう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "tR_85MOIb5U",
@@ -755,7 +785,7 @@
     "activity": "お気に入りのおもちゃを一つずつ、いつもの場所に戻してみましょう。",
     "age": "2–3歳",
     "watch": "https://www.youtube.com/watch?v=tR_85MOIb5U",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "おもちゃのおうち",
@@ -779,7 +809,9 @@
     },
     "language": "ja",
     "picture": "tidy",
-    "pictureLabel": "おもちゃを しまおう"
+    "pictureLabel": "おもちゃを しまおう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "_ujO5Tthhjo",
@@ -789,7 +821,7 @@
     "activity": "食事のあとの流れを、ぬいぐるみと一緒に確認してみましょう。",
     "age": "2–3歳",
     "watch": "https://www.youtube.com/watch?v=_ujO5Tthhjo",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ごはんのあとのお約束",
@@ -813,7 +845,9 @@
     },
     "language": "ja",
     "picture": "toilet",
-    "pictureLabel": "トイレに いこう"
+    "pictureLabel": "トイレに いこう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "zM0eEq6KqQM",
@@ -823,7 +857,7 @@
     "activity": "紙に横断歩道を描いて、手をつなぐ練習をしましょう。",
     "age": "3–5歳",
     "watch": "https://www.youtube.com/watch?v=zM0eEq6KqQM",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "おうちで横断歩道ごっこ",
@@ -848,7 +882,9 @@
     },
     "language": "ja",
     "picture": "crossing",
-    "pictureLabel": "てを つなごう"
+    "pictureLabel": "てを つなごう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "jYAWf8Y91hA",
@@ -858,7 +894,7 @@
     "activity": "お部屋にある青いものを探して、英語で色を言ってみましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=jYAWf8Y91hA",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "青いもの探し",
@@ -884,7 +920,9 @@
     },
     "language": "en",
     "picture": "blue",
-    "pictureLabel": "あおを さがそう"
+    "pictureLabel": "あおを さがそう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "-jBfb33_KHU",
@@ -894,7 +932,7 @@
     "activity": "お出かけの支度をしながら、靴の名前を英語で言ってみましょう。",
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=-jBfb33_KHU",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "靴のペア探し",
@@ -919,7 +957,9 @@
     },
     "language": "en",
     "picture": "shoes",
-    "pictureLabel": "くつを はこう"
+    "pictureLabel": "くつを はこう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "zXEq-QO3xTg",
@@ -929,7 +969,7 @@
     "activity": "動物の名前を英語で言って、鳴き声をまねしてみましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=zXEq-QO3xTg",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "牧場の音当てクイズ",
@@ -955,7 +995,9 @@
     },
     "language": "en",
     "picture": "farm",
-    "pictureLabel": "どうぶつの なきごえ"
+    "pictureLabel": "どうぶつの なきごえ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "cq7WZs973GE",
@@ -965,7 +1007,7 @@
     "activity": "おふろの場面で、泡を表す英語「bubbles」を聞いてみましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=cq7WZs973GE",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "泡のまねっこ",
@@ -991,7 +1033,9 @@
     },
     "language": "en",
     "picture": "bath",
-    "pictureLabel": "おふろの あわ"
+    "pictureLabel": "おふろの あわ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "TZTIkzAMvnY",
@@ -1001,7 +1045,7 @@
     "activity": "眠る前のあいさつを、メイシーちゃんと一緒に聞いてみましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=TZTIkzAMvnY",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ぬいぐるみにおやすみ",
@@ -1028,7 +1072,9 @@
     },
     "language": "en",
     "picture": "bed",
-    "pictureLabel": "おやすみの じかん"
+    "pictureLabel": "おやすみの じかん",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "jAieOnVLIk8",
@@ -1038,7 +1084,7 @@
     "activity": "汽車に乗ってくる動物に注目。英語の数え方を聞いてみましょう。",
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=jAieOnVLIk8",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "動物の汽車",
@@ -1065,7 +1111,9 @@
     },
     "language": "en",
     "picture": "train",
-    "pictureLabel": "どうぶつの きしゃ"
+    "pictureLabel": "どうぶつの きしゃ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "QFrmYWi31nE",
@@ -1075,7 +1123,7 @@
     "activity": "ブランコや滑り台で遊ぶ場面から、公園の遊具の名前を聞いてみましょう。",
     "age": "2–4歳",
     "watch": "https://www.youtube.com/watch?v=QFrmYWi31nE",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "指のブランコ",
@@ -1101,7 +1149,9 @@
     },
     "language": "en",
     "picture": "swing",
-    "pictureLabel": "こうえんで あそぼう"
+    "pictureLabel": "こうえんで あそぼう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "KQwghyCyMZQ",
@@ -1111,7 +1161,7 @@
     "activity": "散歩中に出会ううさぎに注目して、動物の名前を英語で呼んでみましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=KQwghyCyMZQ",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "うさぎの耳",
@@ -1137,7 +1187,9 @@
     },
     "language": "en",
     "picture": "meadow",
-    "pictureLabel": "うさぎと おさんぽ"
+    "pictureLabel": "うさぎと おさんぽ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "52nUno2IesA",
@@ -1147,7 +1199,7 @@
     "activity": "牧場でメイシーちゃんを手伝う黒い猫を見つけましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=52nUno2IesA",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "猫のかくれんぼ",
@@ -1177,7 +1229,9 @@
     },
     "language": "en",
     "picture": "barn",
-    "pictureLabel": "ぼくじょうの ねこ"
+    "pictureLabel": "ぼくじょうの ねこ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "-ASvZYsr3Ws",
@@ -1187,7 +1241,7 @@
     "activity": "ころころ転がるじゃがいもが、どんな料理になるか見てみましょう。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=-ASvZYsr3Ws",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "おいもがころころ",
@@ -1213,7 +1267,9 @@
     },
     "language": "ja",
     "picture": "potato",
-    "pictureLabel": "おじゃがの たび"
+    "pictureLabel": "おじゃがの たび",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "RGrkmj5Cznk",
@@ -1223,7 +1279,7 @@
     "activity": "物が倒れる動きと、その瞬間の音を一緒に楽しみましょう。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=RGrkmj5Cznk",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "倒れる音のまね",
@@ -1248,7 +1304,9 @@
     },
     "language": "ja",
     "picture": "tumble",
-    "pictureLabel": "どてっ ぱたっ"
+    "pictureLabel": "どてっ ぱたっ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "yVEXqKkhb-Y",
@@ -1258,7 +1316,7 @@
     "activity": "いろいろな言葉で「いないいないばあ」を楽しめる動画です。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=yVEXqKkhb-Y",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ふたつのばあ",
@@ -1285,7 +1343,9 @@
     },
     "language": "ja",
     "picture": "peek",
-    "pictureLabel": "せかいの いないいないばあ"
+    "pictureLabel": "せかいの いないいないばあ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "sqw_hY2k_rs",
@@ -1295,7 +1355,7 @@
     "activity": "動いて、止まって、また動く。親子で合図に合わせて遊びましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=sqw_hY2k_rs",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ぴたっと止まろう",
@@ -1320,7 +1380,9 @@
     },
     "language": "ja",
     "picture": "stop",
-    "pictureLabel": "ぷぷっと すとっぷ"
+    "pictureLabel": "ぷぷっと すとっぷ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "K3NSFwaAgf4",
@@ -1330,7 +1392,7 @@
     "activity": "丸、三角、四角が仲間を探す様子を見て、同じ形を探しましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=K3NSFwaAgf4",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "形の仲間探し",
@@ -1356,7 +1418,9 @@
     },
     "language": "ja",
     "picture": "puzzle",
-    "pictureLabel": "ぼくたち かたちたち"
+    "pictureLabel": "ぼくたち かたちたち",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "sitoWNldUfY",
@@ -1366,7 +1430,7 @@
     "activity": "おもちゃ箱や台所、公園の音が、どんな形に見えるか想像してみましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=sitoWNldUfY",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "音を指で描こう",
@@ -1392,7 +1456,9 @@
     },
     "language": "ja",
     "picture": "bell",
-    "pictureLabel": "おとの かたち"
+    "pictureLabel": "おとの かたち",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "fso6oHt4gQg",
@@ -1402,7 +1468,7 @@
     "activity": "同じ果物が重なる場面を見ながら、色や形を比べてみましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=fso6oHt4gQg",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "同じ果物を探そう",
@@ -1429,7 +1495,9 @@
     },
     "language": "ja",
     "picture": "apples",
-    "pictureLabel": "くだもの あわせ"
+    "pictureLabel": "くだもの あわせ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "kedD2MXri2Q",
@@ -1439,7 +1507,7 @@
     "activity": "ひらがなと絵の組み合わせを眺めて、好きな音を一つ選びましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=kedD2MXri2Q",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "あから始まる絵",
@@ -1465,7 +1533,9 @@
     },
     "language": "ja",
     "picture": "crayon",
-    "pictureLabel": "あいうえお おえかき"
+    "pictureLabel": "あいうえお おえかき",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "_iDv_jxhsL0",
@@ -1475,7 +1545,7 @@
     "activity": "顔を隠して、また見せる。次に顔が出てくる瞬間を一緒に待ちましょう。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=_iDv_jxhsL0",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ゆっくり、ばあ",
@@ -1500,7 +1570,9 @@
     },
     "language": "ja",
     "picture": "paws",
-    "pictureLabel": "しまじろうと ばあ！"
+    "pictureLabel": "しまじろうと ばあ！",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "_5t1gU_vj5c",
@@ -1510,7 +1582,7 @@
     "activity": "転がるボールの動きに合わせて「ころころ」と声をかけましょう。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=_5t1gU_vj5c",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ボールをどうぞ",
@@ -1535,7 +1607,9 @@
     },
     "language": "ja",
     "picture": "ballplay",
-    "pictureLabel": "ボールを ころころ"
+    "pictureLabel": "ボールを ころころ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "Sp8c9VfkTJo",
@@ -1545,7 +1619,7 @@
     "activity": "重ねたり並べたりするカップの色を、親子で見つけましょう。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=Sp8c9VfkTJo",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "カップのかくれんぼ",
@@ -1571,7 +1645,9 @@
     },
     "language": "ja",
     "picture": "cups",
-    "pictureLabel": "いろいろ カップ"
+    "pictureLabel": "いろいろ カップ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "Bu-Ewwy4mJ0",
@@ -1581,7 +1657,7 @@
     "activity": "車が走る様子を見て、身近な乗り物の音をまねしてみましょう。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=Bu-Ewwy4mJ0",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "手のひらの道路",
@@ -1607,7 +1683,9 @@
     },
     "language": "ja",
     "picture": "car",
-    "pictureLabel": "くるまが はしるよ"
+    "pictureLabel": "くるまが はしるよ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "ls74POvu-s0",
@@ -1617,7 +1695,7 @@
     "activity": "海の動物たちの動きに合わせて、手をゆっくり動かしてみましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=ls74POvu-s0",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "海の生き物になろう",
@@ -1645,7 +1723,9 @@
     },
     "language": "ja",
     "picture": "ocean",
-    "pictureLabel": "うみの ダンス"
+    "pictureLabel": "うみの ダンス",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "k9ws2L3rAt0",
@@ -1655,7 +1735,7 @@
     "activity": "水に浮かぶラッコの姿を見ながら、どんなふうに手を使うか探してみましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=k9ws2L3rAt0",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ラッコのまね",
@@ -1682,7 +1762,9 @@
     },
     "language": "ja",
     "picture": "otter",
-    "pictureLabel": "ラッコと うみ"
+    "pictureLabel": "ラッコと うみ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "Y1C3biM_ZLA",
@@ -1692,7 +1774,7 @@
     "activity": "バスや新幹線などの乗り物を見比べて、知っている名前を探しましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=Y1C3biM_ZLA",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "何の乗り物かな？",
@@ -1720,7 +1802,9 @@
     },
     "language": "ja",
     "picture": "townbus",
-    "pictureLabel": "まちの のりもの"
+    "pictureLabel": "まちの のりもの",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "N8vOpV8iTiw",
@@ -1730,7 +1814,7 @@
     "activity": "寝る前の支度を親子で振り返り、いつものあいさつを決めてみましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=N8vOpV8iTiw",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "おやすみの合図",
@@ -1758,7 +1842,9 @@
     },
     "language": "ja",
     "picture": "starbed",
-    "pictureLabel": "ねる じかん"
+    "pictureLabel": "ねる じかん",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "m5icAwgl1j8",
@@ -1768,7 +1854,7 @@
     "activity": "身近な果物や野菜の名前を聞いて、食卓に出てくるものを探しましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=m5icAwgl1j8",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "お買い物ごっこ",
@@ -1796,7 +1882,9 @@
     },
     "language": "ja",
     "picture": "produce",
-    "pictureLabel": "くだものと やさい"
+    "pictureLabel": "くだものと やさい",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "EIEJQRRZFko",
@@ -1806,7 +1894,7 @@
     "activity": "動物の鳴き声を聞いて、どの動物か考えてみましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=EIEJQRRZFko",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "鳴き声クイズ",
@@ -1834,7 +1922,9 @@
     },
     "language": "ja",
     "picture": "puppy",
-    "pictureLabel": "なんの こえ？"
+    "pictureLabel": "なんの こえ？",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "MWbqDo34rSs",
@@ -1844,7 +1934,7 @@
     "activity": "隠れている猫を探しながら、顔を出すタイミングで一緒に「ばあ」と言ってみましょう。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=MWbqDo34rSs",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ねこちゃん、ばあ",
@@ -1870,7 +1960,9 @@
     },
     "language": "ja",
     "picture": "kitten",
-    "pictureLabel": "ねこちゃん どこ？"
+    "pictureLabel": "ねこちゃん どこ？",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "hRGU1xrAmPI",
@@ -1880,7 +1972,7 @@
     "activity": "手遊びの動きに合わせて、指を少しずつ開いてみましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=hRGU1xrAmPI",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "指がひらくよ",
@@ -1907,7 +1999,9 @@
     },
     "language": "ja",
     "picture": "hands",
-    "pictureLabel": "てあそび はじまるよ"
+    "pictureLabel": "てあそび はじまるよ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "04PXLLciBzs",
@@ -1917,7 +2011,7 @@
     "activity": "お弁当の中に入る食べ物を見つけて、お弁当屋さんになってみましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=04PXLLciBzs",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "おべんとう屋さん",
@@ -1945,7 +2039,9 @@
     },
     "language": "ja",
     "picture": "bento",
-    "pictureLabel": "おべんとうを つくろう"
+    "pictureLabel": "おべんとうを つくろう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "qMegstUNaj4",
@@ -1955,7 +2051,7 @@
     "activity": "アルファベットの名前と、単語の中で聞こえる音を聞き分けてみましょう。",
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=qMegstUNaj4",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "Aを探そう",
@@ -1983,7 +2079,9 @@
     },
     "language": "en",
     "picture": "letter-a",
-    "pictureLabel": "Aの おと"
+    "pictureLabel": "Aの おと",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "IaNo0YV4MTU",
@@ -1993,7 +2091,7 @@
     "activity": "Sの音を聞いて、息がどんなふうに出るか試してみましょう。",
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=IaNo0YV4MTU",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "へびの音",
@@ -2021,7 +2119,9 @@
     },
     "language": "en",
     "picture": "letter-s",
-    "pictureLabel": "Sの おと"
+    "pictureLabel": "Sの おと",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "-FcJYS-TAZE",
@@ -2031,7 +2131,7 @@
     "activity": "三つの文字の音がつながって一つの言葉になる様子を見てみましょう。",
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=-FcJYS-TAZE",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "音をつなげよう",
@@ -2060,7 +2160,9 @@
     },
     "language": "en",
     "picture": "catword",
-    "pictureLabel": "catを よんでみよう"
+    "pictureLabel": "catを よんでみよう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "GzrjwOQpAl0",
@@ -2070,7 +2172,7 @@
     "activity": "バスの車輪が回る動きに合わせて、英語の音を聞いてみましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=GzrjwOQpAl0",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "くるくる車輪",
@@ -2098,7 +2200,9 @@
     },
     "language": "en",
     "picture": "schoolbus",
-    "pictureLabel": "バスで おでかけ"
+    "pictureLabel": "バスで おでかけ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "frN3nvhIHUk",
@@ -2108,7 +2212,7 @@
     "activity": "食べ物の名前を聞いて、英語で好きなものを聞き合いましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=frN3nvhIHUk",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "好きな食べ物は？",
@@ -2136,7 +2240,9 @@
     },
     "language": "en",
     "picture": "broccoli",
-    "pictureLabel": "なにが すき？"
+    "pictureLabel": "なにが すき？",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "dMverP_AHZU",
@@ -2146,7 +2252,7 @@
     "activity": "バスの色が変わるたびに、同じ色のものを部屋で探してみましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=dMverP_AHZU",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "色のバス",
@@ -2172,7 +2278,9 @@
     },
     "language": "ja",
     "picture": "rainbowbus",
-    "pictureLabel": "バスの いろ"
+    "pictureLabel": "バスの いろ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "f-F5zgMCLkU",
@@ -2182,7 +2290,7 @@
     "activity": "消防車やパトカーの形を見比べて、それぞれの仕事を話してみましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=f-F5zgMCLkU",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "車のまねっこ",
@@ -2210,7 +2318,9 @@
     },
     "language": "ja",
     "picture": "firetruck",
-    "pictureLabel": "はたらく くるま"
+    "pictureLabel": "はたらく くるま",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "j2SD7IK6ccQ",
@@ -2220,7 +2330,7 @@
     "activity": "山を登る電車や雪の中を走る新幹線を見て、走り方の違いを探しましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=j2SD7IK6ccQ",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "電車の道",
@@ -2247,7 +2357,9 @@
     },
     "language": "ja",
     "picture": "bullet",
-    "pictureLabel": "しんかんせん"
+    "pictureLabel": "しんかんせん",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "8hWOk15Vy28",
@@ -2257,7 +2369,7 @@
     "activity": "動物の名前を聞きながら、長い首や大きな耳などの特徴を探しましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=8hWOk15Vy28",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "動物のポーズ",
@@ -2284,7 +2396,9 @@
     },
     "language": "ja",
     "picture": "giraffe",
-    "pictureLabel": "だれの くび？"
+    "pictureLabel": "だれの くび？",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "Wgu21E8y8BQ",
@@ -2294,7 +2408,7 @@
     "activity": "滑り台で遊ぶ場面を見て、順番を待つときの声かけを練習しましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=Wgu21E8y8BQ",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "どうぞの練習",
@@ -2321,7 +2435,9 @@
     },
     "language": "ja",
     "picture": "slide",
-    "pictureLabel": "じゅんばん だよ"
+    "pictureLabel": "じゅんばん だよ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "MHkJdUo_IhA",
@@ -2331,7 +2447,7 @@
     "activity": "食事の前後に家族で交わすあいさつを、一緒に思い出してみましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=MHkJdUo_IhA",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "お食事ごっこ",
@@ -2358,7 +2474,9 @@
     },
     "language": "ja",
     "picture": "rice",
-    "pictureLabel": "いただきます"
+    "pictureLabel": "いただきます",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "xeXkfAQgoBg",
@@ -2368,7 +2486,7 @@
     "activity": "服を着るとき、どこから腕を出すか一緒に確かめましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=xeXkfAQgoBg",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "そでからこんにちは",
@@ -2395,7 +2513,9 @@
     },
     "language": "ja",
     "picture": "shirt",
-    "pictureLabel": "おきがえ できるよ"
+    "pictureLabel": "おきがえ できるよ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "MQWRXgJdZ8A",
@@ -2405,7 +2525,7 @@
     "activity": "動物が現れるたびに、鳴き声に耳を傾けてみましょう。",
     "age": "0–2歳",
     "watch": "https://www.youtube.com/watch?v=MQWRXgJdZ8A",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "お耳であてっこ",
@@ -2431,7 +2551,9 @@
     },
     "language": "ja",
     "picture": "elephant",
-    "pictureLabel": "どうぶつの おと"
+    "pictureLabel": "どうぶつの おと",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "16jzg-dQwDs",
@@ -2441,7 +2563,7 @@
     "activity": "メイシーちゃんのバスに乗ってくるお客さんを探しましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=16jzg-dQwDs",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "バスの運転手",
@@ -2468,7 +2590,9 @@
     },
     "language": "en",
     "picture": "maisybus",
-    "pictureLabel": "バスに のろう"
+    "pictureLabel": "バスに のろう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "SuL7ksZ3YZI",
@@ -2478,7 +2602,7 @@
     "activity": "お昼ごはんの買い物をする場面で、食べ物の英語に耳を傾けましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=SuL7ksZ3YZI",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "英語のお店",
@@ -2505,7 +2629,9 @@
     },
     "language": "en",
     "picture": "shopping",
-    "pictureLabel": "おかいもの"
+    "pictureLabel": "おかいもの",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "47MNn4bsmSw",
@@ -2515,7 +2641,7 @@
     "activity": "英語で動物の名前を聞きながら、先生の口の動きをまねしてみましょう。",
     "age": "1–3歳",
     "watch": "https://www.youtube.com/watch?v=47MNn4bsmSw",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "動物の名前を呼ぼう",
@@ -2543,7 +2669,9 @@
     },
     "language": "en",
     "picture": "lamb",
-    "pictureLabel": "どうぶつの こえ"
+    "pictureLabel": "どうぶつの こえ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "f4CBkJxHt5M",
@@ -2553,7 +2681,7 @@
     "activity": "水たまりを飛び越える場面に合わせて、動きの英語を聞いてみましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=f4CBkJxHt5M",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "指でジャンプ",
@@ -2580,7 +2708,9 @@
     },
     "language": "en",
     "picture": "puddle",
-    "pictureLabel": "みずたまり"
+    "pictureLabel": "みずたまり",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "yCjJyiqpAuU",
@@ -2590,7 +2720,7 @@
     "activity": "星やフクロウを探しながら、夜の風景を英語で話してみましょう。",
     "age": "1–4歳",
     "watch": "https://www.youtube.com/watch?v=yCjJyiqpAuU",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "きらきらの手",
@@ -2618,7 +2748,9 @@
     },
     "language": "en",
     "picture": "owl",
-    "pictureLabel": "ほしを みよう"
+    "pictureLabel": "ほしを みよう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "7APNVVdrx5M",
@@ -2628,7 +2760,7 @@
     "activity": "数字の1を見て、身近なものを英語で一つずつ数えてみましょう。",
     "age": "2–5歳",
     "watch": "https://www.youtube.com/watch?v=7APNVVdrx5M",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "ひとつ探し",
@@ -2657,7 +2789,9 @@
     },
     "language": "en",
     "picture": "one",
-    "pictureLabel": "ひとつ みつけよう"
+    "pictureLabel": "ひとつ みつけよう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "I1PIHDDlgM8",
@@ -2667,7 +2801,7 @@
     "activity": "体のいろいろな部分に注目して、自分の体で同じ場所を探しましょう。",
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=I1PIHDDlgM8",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "からだ探し",
@@ -2694,7 +2828,9 @@
     },
     "language": "ja",
     "picture": "body",
-    "pictureLabel": "からだの なまえ"
+    "pictureLabel": "からだの なまえ",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   },
   {
     "id": "3nDi850nK30",
@@ -2704,7 +2840,7 @@
     "activity": "パーティーの準備に注目して、誰を招待したいか話し合いましょう。",
     "age": "3–6歳",
     "watch": "https://www.youtube.com/watch?v=3nDi850nK30",
-    "embedVerified": false,
+    "embedVerified": true,
     "madeForKids": null,
     "play": {
       "name": "おうちパーティー",
@@ -2731,6 +2867,8 @@
     },
     "language": "ja",
     "picture": "cake",
-    "pictureLabel": "パーティーを ひらこう"
+    "pictureLabel": "パーティーを ひらこう",
+    "embedCheckedAt": "2026-12-27T15:20:55Z",
+    "embedCheckMethod": "oembed"
   }
 ]

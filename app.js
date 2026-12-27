@@ -88,12 +88,12 @@ function currentCheck(video) {
 }
 function youtubeReady(video) {
   return ["https:", "http:"].includes(location.protocol) && currentCheck(video) &&
-    video.embedVerified === true && typeof video.madeForKids === "boolean";
+    video.embedVerified === true && video.madeForKids !== false;
 }
-function canHandOver(video, allowYouTube = preferences.allowYouTube) {
+function canHandOver(video, allowYouTube = preferences.allowYouTube !== false) {
   return video.source === "original" || Boolean(allowYouTube && youtubeReady(video));
 }
-function boxVideos(box, allowYouTube = preferences.allowYouTube) {
+function boxVideos(box, allowYouTube = preferences.allowYouTube !== false) {
   return videos.filter(v => box.cards?.includes(v.id) &&
     (canHandOver(v, allowYouTube) || box.family?.includes(v.id)));
 }
@@ -392,7 +392,7 @@ function renderVideoCard(v,preview = false,home = false) {
   const childView = preferences.childMode || preview;
   const card = element("article","","card");
   const cover = button("",()=>openCard(v,preview),"cover-button");
-  const direct = canHandOver(v, preview ? $("include-youtube").checked : !childView || preferences.allowYouTube);
+  const direct = canHandOver(v, preview ? $("include-youtube").checked : !childView || preferences.allowYouTube !== false);
   if (!direct) cover.classList.add("external-card");
   const drawing = element("span","","picture art-"+v.picture);
   drawing.setAttribute("aria-hidden","true");
@@ -947,7 +947,7 @@ function showOrganizer() {
   draftIndex = Math.max(0,basketDrafts.findIndex(box=>box.id===preferences.activeBasket));
   $("basket-message").textContent = "";
   $("basket-query").value = "";
-  $("include-youtube").checked = preferences.allowYouTube === true;
+  $("include-youtube").checked = preferences.allowYouTube !== false;
   $("youtube-settings").hidden = !videos.some(v=>v.source !== "original" && canHandOver(v,true));
   $("limit").value = preferences.limit ?? "";
   updateLimitButtons();
@@ -1558,7 +1558,7 @@ async function loadCatalog() {
   const previousCatalog = videos;
   retry.disabled = true;
   try {
-    const catalog = await json("videos.json?v=42");
+    const catalog = await json("videos.json?v=43");
     if (!Array.isArray(catalog)) throw new Error("Invalid video catalog");
     videos = catalog;
     error.hidden = true;
