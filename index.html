@@ -6,14 +6,41 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fbfaf6">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="保護者が選んだ動画だけを、子どもが大きな絵カードから楽しめる無料サイトです。シナぷしゅ・しまじろう・おうち英語・ひらがな・数・生活習慣をかんたんにまとめられます。">
+  <meta name="description" content="保護者が選んだ動画だけを、子どもが大きな絵カードから楽しめる無料サイトです。関連動画やショートへの寄り道を防ぎ、シナぷしゅ・しまじろう・おうち英語・生活習慣をかんたんにまとめられます。">
   <title>おやこチューブ｜選んだ動画だけ、絵カードで子どもに渡せる無料サイト</title>
+  <link rel="canonical" href="https://oyakotube.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="おやこチューブ">
+  <meta property="og:title" content="おやこチューブ｜親が選んだ動画だけ、絵カードで子どもに渡せる無料サイト">
+  <meta property="og:description" content="会員登録なし・無料。シナぷしゅ・しまじろう・おうち英語などから見せる動画を選ぶだけで、お子さん専用の絵カード画面が作れます。">
+  <meta property="og:url" content="https://oyakotube.com/">
+  <meta property="og:image" content="https://oyakotube.com/pocket-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="おやこチューブ｜親が選んだ動画だけ絵カードにできる無料サイト">
+  <meta name="twitter:description" content="関連動画で知らない動画に飛ぶのを防ぎ、選んだ絵カードだけお子さんの画面に並べられます。無料・アプリ不要。">
+  <meta name="twitter:image" content="https://oyakotube.com/pocket-hero.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "おやこチューブ",
+    "url": "https://oyakotube.com/",
+    "inLanguage": "ja",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+    "description": "保護者が選んだ動画だけを、幼児が絵カードから選んで見られる無料Webアプリ。"
+  }
+  </script>
   <link rel="manifest" href="app.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="おやこチューブ">
-  <link rel="stylesheet" href="style.css?v=45">
-  <script src="app.js?v=45" defer></script>
+  <link rel="stylesheet" href="style.css?v=46">
+  <script src="app.js?v=46" defer></script>
 </head>
 <body class="setup">
   <a class="skip" href="#library-title">カードの一覧へ</a>
@@ -93,12 +120,13 @@
       <div id="home-picks"></div>
     </section>
 
-    <nav class="parent-reading" aria-label="保護者向けのおうち遊び">
-      <h2>動画のあとに、親子で遊ぼう</h2>
+    <nav class="parent-reading" aria-label="保護者向けガイド・おうち遊び">
+      <h2>動画の安全な見せ方・おうち遊び</h2>
+      <a href="no-related.html">関連動画・ショートを見せない方法4選</a>
+      <a href="finish.html">「もう1回！」と言われたら</a>
       <a href="counting.html">身近なもので数あそび</a>
       <a href="shapes.html">おへやで形探し</a>
       <a href="colors.html">英語で色探し</a>
-      <a href="finish.html">「もう1回！」と言われたら</a>
     </nav>
 
     <section class="library" aria-labelledby="library-title">
@@ -154,6 +182,7 @@
 
   <footer class="wrap">
     <div class="footer-links">
+      <a class="line-share-link" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Foyakotube.com%2F&text=%E5%AD%90%E3%81%A9%E3%82%82%E3%81%ABYouTube%E8%A6%8B%E3%81%9B%E3%82%8B%E6%99%82%E3%80%81%E8%A6%AA%E3%81%8C%E9%81%B8%E3%82%93%E3%81%A0%E5%8B%95%E7%94%BB%E3%81%A0%E3%81%91%E7%B5%B5%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AB%E3%81%A7%E3%81%8D%E3%82%8B%E7%84%A1%E6%96%99%E3%82%B5%E3%82%A4%E3%83%88%E4%BE%BF%E5%88%A9%E3%81%A0%E3%81%A3%E3%81%9F%E3%82%88%EF%BC%81" target="_blank" rel="noopener noreferrer">LINEでママ友・パパに教える</a>
       <button id="guide-open" type="button">使い方を見る</button>
       <button id="install-open" type="button" hidden>ホーム画面に追加</button>
       <a href="privacy.html">プライバシーポリシー</a>
@@ -197,6 +226,10 @@
         <strong>ホーム画面に追加（アプリ風に使う）</strong>
         <span>iPhone・Androidのホーム画面にアイコンを置く方法</span>
       </button>
+      <a class="menu-item menu-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Foyakotube.com%2F&text=%E5%AD%90%E3%81%A9%E3%82%82%E3%81%ABYouTube%E8%A6%8B%E3%81%9B%E3%82%8B%E6%99%82%E3%80%81%E8%A6%AA%E3%81%8C%E9%81%B8%E3%82%93%E3%81%A0%E5%8B%95%E7%94%BB%E3%81%A0%E3%81%91%E7%B5%B5%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AB%E3%81%A7%E3%81%8D%E3%82%8B%E7%84%A1%E6%96%99%E3%82%B5%E3%82%A4%E3%83%88%E4%BE%BF%E5%88%A9%E3%81%A0%E3%81%A3%E3%81%9F%E3%82%88%EF%BC%81" target="_blank" rel="noopener noreferrer">
+        <strong>LINEでママ友・パパに教える</strong>
+        <span>おやこチューブのリンクをLINEでかんたんに送る</span>
+      </a>
     </div>
   </dialog>
 
