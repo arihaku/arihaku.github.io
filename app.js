@@ -29,7 +29,7 @@ function matchesSearch(video,terms) {
   return terms.every(term=>comparable.some(field=>field.includes(term)));
 }
 const collections = {
-  "おやこチューブ":["サイト内で見られるオリジナル動画","▸"],
+  "おやこチューブ":["広告なしオリジナル動画","▸"],
   "シナぷしゅch":["赤ちゃんと歌・ふれあい","♫"],
   "メイシーちゃん（Maisy）":["英語で楽しむ身近なできごと","Aa"],
   "ピンキッツ・ベイビーシャーク":["動物・乗り物・食べ物の歌","♫"],
@@ -68,20 +68,31 @@ const featuredSeries = [
   ["ピンキッツ・ベイビーシャーク","ピンキッツ","otter"],
   ["Super Simple Songs","英語のうた","schoolbus"]
 ];
+const starterBaskets = [
+  {id:"preset-morning", name:"朝のしたく", subtitle:"シナぷしゅ・しまじろう・手あらい", picture:"3", ids:["2iAu2j49Fe4","Ixc4ajY2HJw","eMAAmivsXN4"]},
+  {id:"preset-english", name:"英語で手遊び", subtitle:"まねしやすい英語のうた", picture:"0", ids:["fN1Cyr0ZK9M","eBVqcTEC3zQ","hXxHonmYz6c"]},
+  {id:"preset-kana", name:"ひらがなと数", subtitle:"しまじろう・数あそび", picture:"1", ids:["wuNoaCuz_Ds","m7lOyan13uw","GnVLJowv6eU"]},
+  {id:"preset-nums", name:"はじめての数とかたち", subtitle:"広告なしオリジナル", picture:"donuts", ids:["oyako-donuts","oyako-shapes"]},
+  {id:"preset-words", name:"ことばと色", subtitle:"広告なしオリジナル", picture:"balloons", ids:["oyako-kana-ri","oyako-balloons"]},
+  {id:"preset-life", name:"くらしと自然", subtitle:"広告なしオリジナル", picture:"wash-hands", ids:["oyako-wash-hands","oyako-seed-story"]}
+];
+
 const storageKey = "oyako-pocket-v1";
 const guideKey = "oyako-guide-seen-v1";
 let preferences;
 try { preferences = JSON.parse(localStorage.getItem(storageKey)); } catch {}
 preferences ??= {allowed:null, favorites:[], limit:null, day:"", opened:0};
 document.body.classList.toggle("child", Boolean(preferences.childMode));
+
 let videos = [];
 let filter = "all";
 let channelFilter = "";
-let playableOnly = false;
+let originalOnly = false;
 let favoriteView = false;
 let answer = 0;
 let limitRefreshTimer;
 const today = () => new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo"}).format();
+
 function currentCheck(video) {
   const age = Date.now() - Date.parse(video.embedCheckedAt);
   return age >= 0 && age < 30 * 86400000;
@@ -94,8 +105,8 @@ function canHandOver(video, allowYouTube = preferences.allowYouTube !== false) {
   return video.source === "original" || Boolean(allowYouTube && youtubeReady(video));
 }
 function boxVideos(box, allowYouTube = preferences.allowYouTube !== false) {
-  return videos.filter(v => box.cards?.includes(v.id) &&
-    (canHandOver(v, allowYouTube) || box.family?.includes(v.id)));
+  return videos.filter(v => box?.cards?.includes(v.id) &&
+    (canHandOver(v, allowYouTube) || box?.family?.includes(v.id)));
 }
 function activeBox() {
   return preferences.baskets?.find(box=>box.id===preferences.activeBasket) ?? {cards:preferences.allowed};
@@ -107,6 +118,48 @@ function permitted(video) {
 function inChildShelf(video) {
   return permitted(video) && (!favoriteView || preferences.favorites.includes(video.id));
 }
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function button(label, action, className) {
+  const node = element("button",label,className);
+  node.type = "button";
+  node.addEventListener("click",action);
+  return node;
+}
+async function json(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(path);
+  return res.json();
+}
+function save(next = preferences) {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(next));
+    return true;
+  } catch {
+    return false;
+  }
+}
+function dailyLimit(base = preferences.limit) {
+  if (!base) return null;
+  return base + (preferences.extraDay === today() ? preferences.extraCount ?? 0 : 0);
+}
+function activeBasketName() {
+  return preferences.baskets?.find(box => box.id === preferences.activeBasket)?.name || "きょうの カード";
+}
+function shortChannelLabel(name) {
+  return featuredSeries.find(([full])=>full===name)?.[1] ?? name.split("（")[0].split("【")[0];
+}
+function autoBoxName(ids) {
+  const chosen = videos.filter(v=>ids.includes(v.id));
+  const channels = [...new Set(chosen.map(v=>v.channel))];
+  if (channels.length === 1) return shortChannelLabel(channels[0]) + "のカード";
+  return "きょうの カード";
+}
+
 function browseChannel(name) {
   $("channel-browser").close();
   resetLibraryFilters();
@@ -114,6 +167,31 @@ function browseChannel(name) {
   if (preferences.lastChannel !== name && save({...preferences,lastChannel:name})) preferences.lastChannel = name;
   showLibrary();
 }
+
+function renderHomePresets() {
+  const allowYouTube = preferences.allowYouTube !== false;
+  const nodes = starterBaskets.flatMap(preset => {
+    const cards = videos.filter(v => preset.ids.includes(v.id) && canHandOver(v, allowYouTube));
+    if (!cards.length) return [];
+    const node = button("", () => openQuickPreview({
+      mode: "preset",
+      name: preset.name,
+      ids: cards.map(v => v.id),
+      family: []
+    }), "preset-card");
+    const art = element("span", "", "picture art-" + preset.picture);
+    art.setAttribute("aria-hidden", "true");
+    const title = element("strong", `${preset.name}（${cards.length}枚）`);
+    const sub = element("span", preset.subtitle, "preset-sub");
+    const go = element("span", "›", "preset-go");
+    go.setAttribute("aria-hidden", "true");
+    node.append(art, title, go, sub);
+    return [node];
+  });
+  $("quick-presets").replaceChildren(...nodes);
+  $("quick-presets-section").hidden = !nodes.length || Boolean(preferences.childMode);
+}
+
 function renderChannels() {
   const counts = new Map();
   for (const video of videos.filter(permitted)) {
@@ -139,7 +217,7 @@ function renderChannels() {
   const series = featuredSeries.filter(([name])=>name!==recent);
   if (counts.has(recent)) {
     const item = featuredSeries.find(([name])=>name===recent);
-    series.unshift(item ?? [recent,recent,videos.find(v=>v.channel===recent).picture]);
+    series.unshift(item ?? [recent,shortChannelLabel(recent),videos.find(v=>v.channel===recent).picture]);
   }
   const featured = series.slice(0,8).flatMap(([name,label,picture])=>{
     if (!counts.has(name)) return [];
@@ -153,6 +231,7 @@ function renderChannels() {
   $("featured-series").replaceChildren(...featured);
   $("series").hidden = !featured.length || Boolean(preferences.childMode);
 }
+
 function renderToday() {
   const choices = videos.filter(v=>permitted(v) && canHandOver(v));
   const dateIndex = Math.floor(Date.parse(today()) / 86400000);
@@ -163,30 +242,20 @@ function renderToday() {
   $("today-detail").textContent = topics[pick.topic].label + " ・ あそび " + pick.play.minutes + "分";
   $("today-open").onclick = () => openCard(pick);
 }
-function save(next = preferences) {
-  try {
-    localStorage.setItem(storageKey,JSON.stringify(next));
-    return true;
-  } catch {
-    return false;
-  }
-}
-function dailyLimit(base = preferences.limit) {
-  if (!base) return null;
-  return base + (preferences.extraDay === today() ? preferences.extraCount ?? 0 : 0);
-}
+
 function updateWatchCount() {
   const day = today();
   const count = preferences.day === day ? preferences.opened : 0;
   if ($("parent").open && !$("controls").hidden) updateDraftLimit(count);
+  if ($("handoff-preview").open) updatePreviewLimitUI(count);
   const limit = dailyLimit();
   const finished = Boolean(preferences.childMode && limit && count >= limit);
   const remaining = limit ? Math.max(0, limit - count) : null;
-  const hasBox = !$("resume-box").hidden || !$("saved-boxes").hidden;
+  const hasBox = !$("resume-card").hidden;
   $("home-remaining").hidden = !hasBox || remaining === null;
   $("home-remaining").textContent = remaining === 0
-    ? "今日は上限に達しました。明日また見られます。"
-    : `今日はあと${remaining}回見られます。`;
+    ? "今日は上限に達しました（メニューから回数を変更できます）"
+    : `今日はあと ${remaining}回 見られます`;
   $("resume-box").disabled = remaining === 0;
   for (const start of document.querySelectorAll("[data-week-box]")) start.disabled = remaining === 0;
   for (const saved of $("saved-box-list").querySelectorAll("button")) {
@@ -205,7 +274,7 @@ function updateWatchCount() {
   if (!finished && focusWasOnFinished) $("library-title").focus();
 
   clearTimeout(limitRefreshTimer);
-  if (hasBox || (count > 0 && ($("parent").open || (preferences.childMode && limit)))) {
+  if (hasBox || (count > 0 && ($("parent").open || $("handoff-preview").open || (preferences.childMode && limit)))) {
     const nextMidnight = Date.parse(day+"T00:00:00+09:00") + 86400000;
     limitRefreshTimer = setTimeout(()=>{
       renderWeekday();
@@ -213,30 +282,16 @@ function updateWatchCount() {
     }, Math.max(1,nextMidnight-Date.now()));
   }
 }
-function element(tag, value, className) {
-  const node = document.createElement(tag);
-  node.textContent = value;
-  if (className) node.className = className;
-  return node;
-}
-function button(label, action, className) {
-  const node = element("button",label,className);
-  node.type = "button";
-  node.addEventListener("click",action);
-  return node;
-}
-async function json(path) {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(path);
-  return res.json();
-}
+
 function renderSavedBoxes() {
-  const canResume = !preferences.childMode && boxVideos(activeBox()).length > 0;
-  $("resume-box").hidden = !canResume;
-  if (canResume) $("resume-box").textContent = "「"+activeBasketName()+"」を渡す";
-  $("resume-box").classList.toggle("primary",canResume);
-  $("open-channels").classList.toggle("primary",!canResume);
-  $("setup-hero").textContent = canResume ? "カード箱を編集" : "カード箱を作る";
+  const active = activeBox();
+  const activeCards = boxVideos(active);
+  const canResume = !preferences.childMode && activeCards.length > 0;
+  $("resume-card").hidden = !canResume;
+  if (canResume) {
+    $("resume-box").textContent = `「${activeBasketName()}」を子どもに渡す（${activeCards.length}枚）`;
+  }
+  $("open-channels").classList.toggle("primary", !canResume);
 
   const items = [];
   if (!preferences.childMode) {
@@ -252,26 +307,24 @@ function renderSavedBoxes() {
   $("saved-box-list").replaceChildren(...items);
   $("saved-boxes").hidden = !items.length;
   if (!items.length) $("saved-boxes").open = false;
+  $("menu-weekday").hidden = !weekdayBoxes().length;
 }
+
 const quickPicks = new Set();
 function refreshQuickPicks() {
   for (const toggle of document.querySelectorAll("[data-pick]")) {
-    const saved = preferences.allowed?.includes(toggle.dataset.pick);
     const selected = quickPicks.has(toggle.dataset.pick);
     toggle.setAttribute("aria-pressed",String(selected));
-    toggle.textContent = selected ? "✓ 選択中" : saved ? "もう一度選ぶ" : "＋ 選ぶ";
+    toggle.textContent = selected ? "✓ 選んだ" : "＋ 選ぶ";
     toggle.setAttribute("aria-label",toggle.dataset.label + (selected ? "の選択を解除" : "を選ぶ"));
     toggle.closest(".card").classList.toggle("picked",selected);
   }
   $("quick-review").hidden = preferences.childMode || !quickPicks.size;
-  $("quick-preview").textContent = `${quickPicks.size}枚を確認`;
+  $("quick-handoff").textContent = `子どもに渡す（${quickPicks.size}枚）`;
   const shown = $("cards").querySelectorAll("[data-pick]");
   $("pick-channel").hidden = !channelFilter || !shown.length || preferences.childMode;
   $("pick-channel").disabled = [...shown].every(pick=>quickPicks.has(pick.dataset.pick));
-  $("pick-channel").textContent = $("pick-channel").disabled ? "すべて選択済み" : `表示中の${shown.length}枚を選ぶ`;
-  $("pick-tip").textContent = quickPicks.size
-    ? "別のチャンネルに移っても、選んだカードはそのままです。"
-    : "動画の下の「選ぶ」を押すと、画面下に選んだ枚数が表示されます。";
+  $("pick-channel").textContent = $("pick-channel").disabled ? "全部えらび済み" : `全部えらぶ（${shown.length}枚）`;
 }
 function pickButton(video) {
   const pick = button("",()=>{
@@ -280,14 +333,15 @@ function pickButton(video) {
     refreshQuickPicks();
   },"pick-button");
   pick.dataset.pick = video.id;
-  pick.dataset.label = video.pictureLabel;
+  pick.dataset.label = video.title;
   return pick;
 }
+
 $("pick-channel").onclick = ()=>{
   if (preferences.childMode || !channelFilter) return;
   for (const pick of $("cards").querySelectorAll("[data-pick]")) quickPicks.add(pick.dataset.pick);
   refreshQuickPicks();
-  $("quick-preview").focus({preventScroll:true});
+  $("quick-handoff").focus({preventScroll:true});
 };
 $("quick-clear").onclick = ()=>{
   quickPicks.clear();
@@ -297,47 +351,86 @@ $("quick-clear").onclick = ()=>{
 };
 $("quick-preview").onclick = ()=>{
   if (!quickPicks.size || preferences.childMode) return;
-  openParent();
-  previewBasket();
+  const ids = [...quickPicks];
+  const allowYT = preferences.allowYouTube !== false;
+  const family = ids.filter(id => {
+    const v = videos.find(item => item.id === id);
+    return v && !canHandOver(v, allowYT);
+  });
+  openQuickPreview({
+    mode: "picks",
+    name: autoBoxName(ids),
+    ids,
+    family
+  });
 };
+$("quick-handoff").onclick = ()=>{
+  if (!quickPicks.size || preferences.childMode) return;
+  const ids = [...quickPicks];
+  const allowYT = preferences.allowYouTube !== false;
+  const direct = videos.filter(v => ids.includes(v.id) && canHandOver(v, allowYT));
+  const limit = dailyLimit();
+  const count = preferences.day === today() ? preferences.opened : 0;
+  const reached = Boolean(limit && count >= limit);
+  if (!direct.length || reached) {
+    $("quick-preview").click();
+    return;
+  }
+  commitQuickBox({
+    name: autoBoxName(ids),
+    ids,
+    family: ids.filter(id => {
+      const v = videos.find(item => item.id === id);
+      return v && !canHandOver(v, allowYT);
+    }),
+    allowYouTube: allowYT,
+    limit: preferences.limit,
+    autoNext: Boolean(preferences.autoNext),
+    handToChild: true,
+    mergeIntoActive: false
+  });
+};
+
 function render() {
   document.body.classList.toggle("child", Boolean(preferences.childMode));
   renderToday();
+  renderHomePresets();
   renderChannels();
-  $("home-return").hidden = !preferences.childMode && document.body.classList.contains("setup");
-  $("settings").hidden = Boolean(preferences.childMode);
-  $("history-open").hidden = preferences.childMode || !document.body.classList.contains("setup");
+  const onHome = !preferences.childMode && document.body.classList.contains("setup");
+  $("home-return").hidden = onHome;
+  $("home-return").textContent = preferences.childMode ? "おとな用ホーム" : "← ホーム";
+  $("menu-open").hidden = Boolean(preferences.childMode);
   const catalogFailed = !$("catalog-error").hidden;
   $("home-library").hidden = catalogFailed || Boolean(preferences.childMode);
-  const playable = videos.filter(v=>v.source==="original");
-  $("home-picks").replaceChildren(...(preferences.childMode ? [] : playable.map(v=>renderVideoCard(v,false,true))));
-  $("home-availability").textContent = "絵を押して動画を確認。「選ぶ」でカード箱に追加。";
+  const originals = videos.filter(v=>v.source==="original");
+  $("home-picks").replaceChildren(...(preferences.childMode ? [] : originals.map(v=>renderVideoCard(v,false,true))));
+  $("home-availability").textContent = "絵を押すと再生。「＋ 選ぶ」ですぐ子どもに渡せます。";
   $("guide-start").disabled = catalogFailed;
-  renderWeekday();
-  $("setup-hero").disabled = catalogFailed;
   $("open-channels").disabled = catalogFailed;
+  $("browse-all-btn").disabled = catalogFailed;
   $("settings").disabled = catalogFailed;
   $("browse-library").hidden = catalogFailed;
   renderSavedBoxes();
-  $("library-title").textContent = preferences.childMode ? activeBasketName() : channelFilter || "動画カード一覧";
-  $("channel-help").hidden = preferences.childMode || playableOnly;
-  $("playable-only").hidden = Boolean(preferences.childMode);
-  $("playable-only").setAttribute("aria-pressed",String(playableOnly));
+  renderWeekday();
+
+  $("library-title").textContent = preferences.childMode ? activeBasketName() : channelFilter || "すべての動画";
+  $("playable-only").setAttribute("aria-pressed",String(originalOnly));
   $("filters").replaceChildren(...Object.entries(filters).map(([key,{label}])=>{
-    const node = button(label,()=>{filter=key;render();$("filters").querySelector('[aria-pressed=true]').focus();});
+    const node = button(label,()=>{filter=key;render();$("filters").querySelector('[aria-pressed=true]')?.focus();});
     node.setAttribute("aria-pressed",filter===key);
     return node;
   }));
   const terms = searchTerms($("query").value);
   const age = $("age").value;
-  const narrowed = playableOnly || age || $("language").value || terms.length || filter !== "all";
+  const narrowed = originalOnly || age || $("language").value || terms.length || filter !== "all";
   const reset = $("reset-filters");
   reset.hidden = preferences.childMode || !(channelFilter || narrowed);
-  reset.textContent = narrowed ? "絞り込みを解除" : "全チャンネルを見る";
+  reset.textContent = narrowed ? "絞り込みリセット" : "すべての動画を見る";
   $("young-only").setAttribute("aria-pressed",String(age === "baby"));
+
   const matches = videos.filter(v =>
     inChildShelf(v) &&
-    (!playableOnly || v.source === "original" || youtubeReady(v)) &&
+    (!originalOnly || v.source === "original") &&
     (!channelFilter || channelFilter===v.channel) &&
     (!$("language").value || $("language").value===v.language) &&
     (!age || (age === "baby" ? v.play.ages.some(n=>n<=2) : v.play.ages.includes(Number(age)))) &&
@@ -364,17 +457,19 @@ function render() {
   }
   $("cards").replaceChildren(...shelves);
   refreshQuickPicks();
-  $("cards").classList.toggle("compact-shelf", Boolean((preferences.childMode || playableOnly) && matches.length<=6));
-  $("category-nav").replaceChildren(...shortcuts);
-  $("shelf-summary").textContent = preferences.childMode ? "みたい どうがの えを おしてね。" : matches.length+"枚のカード";
+  $("cards").classList.toggle("compact-shelf", Boolean((preferences.childMode || originalOnly) && matches.length<=6));
+  const hideNav = Boolean(channelFilter) || matches.length <= 12 || shortcuts.length < 2;
+  $("category-nav").replaceChildren(...(hideNav ? [] : shortcuts));
+  $("shelf-summary").textContent = preferences.childMode ? "みたい どうがの えを おしてね。" : matches.length+"本の動画";
   if (!matches.length) {
     const message = preferences.childMode
       ? "みられる どうがが ないよ。おうちの ひとを よんでね。"
-      : "条件に合うカードがありません。「絞り込みを解除」で、すべてのカードに戻れます。";
+      : "条件に合う動画がありません。「絞り込みリセット」ですべての動画に戻れます。";
     $("cards").append(element("p",message));
   }
   updateWatchCount();
 }
+
 function buildShelf(entries,key,label,preview = false) {
   const section = element("section","","shelf-group"+(entries.length>2 ? " shelf-wide" : ""));
   const prefix = preview ? "preview-" : "";
@@ -388,62 +483,81 @@ function buildShelf(entries,key,label,preview = false) {
   section.append(heading,grid);
   return {section,heading};
 }
+
 function renderVideoCard(v,preview = false,home = false) {
   const childView = preferences.childMode || preview;
   const card = element("article","","card");
   const cover = button("",()=>openCard(v,preview),"cover-button");
-  const direct = canHandOver(v, preview ? $("include-youtube").checked : !childView || preferences.allowYouTube !== false);
+  const allowYT = preview ? previewAllowYouTube() : preferences.allowYouTube !== false;
+  const direct = canHandOver(v, allowYT);
   if (!direct) cover.classList.add("external-card");
   const drawing = element("span","","picture art-"+v.picture);
   drawing.setAttribute("aria-hidden","true");
-  cover.append(drawing,element("span",v.pictureLabel,"cover-name"));
-  if (childView && !direct) cover.append(element("span","おうちの人と","family-label"));
-  cover.setAttribute("aria-label",v.pictureLabel+(childView ? (direct ? "、どうがを みる" : "、おうちの人と見る") : "のカードを開く"));
+  const cardHeading = childView ? v.pictureLabel : v.title;
+  cover.append(drawing,element("span",cardHeading,"cover-name"));
+  if (childView && !direct) cover.append(element("span","おうちの ひとと","family-label"));
+  cover.setAttribute("aria-label",cardHeading+(childView ? (direct ? "、どうがを みる" : "、おうちの ひとと みる") : "を再生して確認"));
   card.append(cover);
   if (childView) return card;
 
-  const actions = element("div","","actions");
-  actions.append(pickButton(v));
-  if (home) {
-    card.append(element("p",topics[v.topic].label,"meta"),actions);
-    return card;
-  }
-  const favorite = button("お気に入り",()=>{
+  // Favorite heart button separated cleanly in top-right corner
+  const isFav = preferences.favorites.includes(v.id);
+  const favorite = button("",()=>{
     preferences.favorites = preferences.favorites.includes(v.id) ?
       preferences.favorites.filter(id=>id!==v.id) : [...preferences.favorites,v.id];
     save();
     if (filter==="favorites") {
       render();
-      $("filters").querySelector('[aria-pressed=true]').focus();
-    } else favorite.setAttribute("aria-pressed",preferences.favorites.includes(v.id));
-  });
-  favorite.setAttribute("aria-pressed",preferences.favorites.includes(v.id));
+      $("filters").querySelector('[aria-pressed=true]')?.focus();
+    } else {
+      const nowFav = preferences.favorites.includes(v.id);
+      favorite.setAttribute("aria-pressed",String(nowFav));
+      favorite.firstElementChild.textContent = nowFav ? "♥" : "♡";
+    }
+  },"fav-fab");
+  favorite.append(element("span", isFav ? "♥" : "♡"));
+  favorite.setAttribute("aria-pressed",String(isFav));
   favorite.setAttribute("aria-label",v.title+"をお気に入りにする");
-  actions.append(favorite);
-  const source = v.source === "original" ? "ここで再生" : direct ? "YouTube・ここで再生" : "YouTube・保護者と見る";
-  const detail = channelFilter ? (v.language === "en" ? "英語" : "日本語") : v.channel;
-  const description = playableOnly ? topics[v.topic].label : channelFilter && !direct ? source : source+" ・ "+detail;
-  card.append(element("p",description,"meta"),actions);
+  card.append(favorite);
+
+  const actions = element("div","","actions");
+  actions.append(pickButton(v));
+  if (home) {
+    card.append(element("p",topics[v.topic].label + "・" + v.age,"meta"),actions);
+    return card;
+  }
+  const parts = [];
+  if (!channelFilter) parts.push(shortChannelLabel(v.channel));
+  parts.push(v.age);
+  if (v.source === "original") parts.push("広告なし");
+  else if (!direct) parts.push(preferences.allowYouTube === false ? "YouTubeオフ中" : "保護者と見る");
+  else if (v.language === "en") parts.push("英語");
+  card.append(element("p",parts.join(" · "),"meta"),actions);
   return card;
 }
+
 function openCard(video,preview = false,confirmed = false) {
   if (!permitted(video)) return;
-  if (preview && !boxVideos(basketDrafts[draftIndex],$("include-youtube").checked).includes(video)) return;
+  if (preview && !currentPreviewVideos().includes(video)) return;
   if (preferences.childMode && !canHandOver(video) && !(confirmed && youtubeReady(video))) {
     $("viewer").close();
     showParentGate(video);
     return;
   }
   $("viewer").querySelector(".close").textContent = preferences.childMode ? "カードにもどる"
-    : preview ? "プレビューに戻る" : document.body.classList.contains("setup") ? "ホームに戻る" : "一覧に戻る";
+    : preview ? "もどる" : document.body.classList.contains("setup") ? "ホームに戻る" : "一覧に戻る";
   const add = $("viewer-add");
   add.hidden = preferences.childMode || preview;
-  add.textContent = "今のカード箱に追加";
-  add.onclick = add.hidden ? null : () => chooseVideoInOrganizer(video);
+  add.textContent = quickPicks.has(video.id) ? "✓ 選択中（解除する）" : "＋ この動画を選ぶ";
+  add.onclick = add.hidden ? null : () => {
+    if (quickPicks.has(video.id)) quickPicks.delete(video.id);
+    else quickPicks.add(video.id);
+    refreshQuickPicks();
+    add.textContent = quickPicks.has(video.id) ? "✓ 選択中（解除する）" : "＋ この動画を選ぶ";
+  };
   $("dialog-picture").className = "picture dialog-picture art-"+video.picture;
-  $("video-title").textContent = video.pictureLabel;
-  $("video-source").textContent = video.title.includes(video.channel.split("（")[0])
-    ? video.title : video.title+" · "+video.channel;
+  $("video-title").textContent = preferences.childMode ? video.pictureLabel : video.title;
+  $("video-source").textContent = video.channel + " · " + video.age;
   $("activity-title").textContent = video.play.name;
   $("activity").textContent = video.activity;
   $("materials").textContent = "用意するもの：" + video.play.materials + " ／ あそびの目安：" + video.play.minutes + "分";
@@ -467,15 +581,17 @@ function openCard(video,preview = false,confirmed = false) {
   const returnToCards = preferences.childMode || preview;
   renderPlayback(video,returnToCards);
   if (!$("viewer").open) $("viewer").showModal();
-  if (returnToCards && (preferences.childMode || canHandOver(video,$("include-youtube").checked))) {
+  if (returnToCards && (preferences.childMode || canHandOver(video, previewAllowYouTube()))) {
     $("watch").querySelector("button")?.click();
   }
 }
+
 let nextTimer;
 function stopNext() {
   clearInterval(nextTimer);
   $("next-countdown").hidden = true;
 }
+
 function renderHistory() {
   const since = new Date(Date.parse(today())-29*86400000).toISOString().slice(0,10);
   const days = new Map();
@@ -492,7 +608,7 @@ function renderHistory() {
     const rows = element("ul","");
     for (const item of items) {
       const video = videos.find(v=>v.id===item.id);
-      const row = element("li",video?.pictureLabel ?? "配信終了の動画");
+      const row = element("li",video?.title ?? video?.pictureLabel ?? "配信終了の動画");
       const info = [item.box,video?.channel];
       if (item.seconds > 0) {
         const minutes = Math.floor(item.seconds/60);
@@ -508,6 +624,7 @@ function renderHistory() {
   $("history-clear").hidden = !days.size;
 }
 $("history-open").onclick = ()=>{
+  $("more-menu").close();
   renderHistory();
   $("history").showModal();
 };
@@ -518,6 +635,7 @@ $("history-clear").onclick = ()=>{
   preferences.history = [];
   renderHistory();
 };
+
 function childSequence() {
   return Object.keys(topics).flatMap(key=>videos.filter(v=>v.topic===key && inChildShelf(v)));
 }
@@ -588,6 +706,7 @@ function finishPlayback(video,returnToCards,next) {
     openCard(next);
   },1000);
 }
+
 let iframeApi;
 let embeddedPlayer;
 let playerTimeout;
@@ -640,13 +759,16 @@ function playYouTube(video,returnToCards) {
   const current = ()=>viewer.open && player.firstElementChild === frame;
   const next = preferences.childMode ? showPlaybackNavigation(video) : null;
   const message = text=>watch.replaceChildren(element("p",text,"helper"));
+  const kid = Boolean(preferences.childMode);
   const fail = code=>{
     if (!current()) return;
     clearPlayback();
     const blocked = [100,101,150].includes(code);
-    message(blocked ? "この動画はここでは再生できません。" : "動画を読み込めませんでした。通信環境をご確認ください。");
+    message(blocked
+      ? (kid ? "いま ここでは みられないよ。" : "この動画はここでは再生できません。")
+      : (kid ? "つながらないよ。おうちの ひとを よんでね。" : "動画を読み込めませんでした。通信環境をご確認ください。"));
     if (!blocked && $("limit-finished").hidden) {
-      watch.append(button("もう一度試す",()=>openCard(video,returnToCards && !preferences.childMode)));
+      watch.append(button(kid ? "もういちど" : "もう一度試す",()=>openCard(video,returnToCards && !preferences.childMode)));
     }
     if (preferences.childMode && $("limit-finished").hidden) showPlaybackNavigation(video);
     if (!returnToCards) watch.append(youtubeLink(video));
@@ -654,7 +776,7 @@ function playYouTube(video,returnToCards) {
   viewer.classList.add("watching");
   player.replaceChildren(frame);
   viewer.scrollTop = 0;
-  message("動画を読み込んでいます…");
+  message(kid ? "どうがを よみこんでいるよ…" : "動画を読み込んでいます…");
   playerTimeout = setTimeout(()=>fail(),18000);
   let started = false;
   let ended = false;
@@ -665,7 +787,7 @@ function playYouTube(video,returnToCards) {
         if (!current()) return;
         clearTimeout(playerTimeout);
         if (preferences.childMode && !youtubeReady(video)) return fail(150);
-        message("再生が始まらないときは、動画の ▶ を押してください。");
+        message(kid ? "うごかない ときは、▶ を おしてね。" : "再生が始まらないときは、動画の ▶ を押してください。");
         const rect = frame.getBoundingClientRect();
         const visibleHeight = Math.min(rect.bottom,innerHeight)-Math.max(0,rect.top);
         if (!document.hidden && visibleHeight > rect.height/2 && rect.width >= 200 && rect.height >= 200) {
@@ -687,7 +809,7 @@ function playYouTube(video,returnToCards) {
         }
       },
       onAutoplayBlocked() {
-        if (current()) message("動画の ▶ を押してください。");
+        if (current()) message(kid ? "▶ を おしてね。" : "動画の ▶ を押してください。");
       },
       onError(event) { fail(event.data); }
     }});
@@ -736,7 +858,7 @@ function renderPlayback(video,returnToCards) {
   }
   const checked = currentCheck(video);
   const eligible = youtubeReady(video);
-  if (eligible && (!returnToCards || preferences.childMode || $("include-youtube").checked)) {
+  if (eligible && (!returnToCards || preferences.childMode || previewAllowYouTube())) {
     const start = button("▶ どうがを みる", () => {
       if (!canStartPlayback()) return;
       playYouTube(video,returnToCards);
@@ -747,7 +869,7 @@ function renderPlayback(video,returnToCards) {
 
   let message = "この どうがは じゅんびちゅうだよ。";
   if (!preferences.childMode) {
-    if (eligible) message = "お子さんの画面で再生するには、プレビューのYouTube設定をオンにしてください。";
+    if (eligible) message = "YouTube再生をオンにすると、この画面で再生できます。";
     else if (checked) message = "この動画は現在、カード内では再生できません。";
     else message = "この動画は、カード内での再生を確認中です。";
   } else if (checked) message = "この どうがは いま ここでは みられないよ。";
@@ -764,14 +886,241 @@ function youtubeLink(video) {
   return link;
 }
 
-const starterBaskets = [
-  {name:"はじめての数とかたち", ids:["oyako-donuts","oyako-shapes"]},
-  {name:"ことばと色", ids:["oyako-kana-ri","oyako-balloons"]},
-  {name:"くらしと自然", ids:["oyako-wash-hands","oyako-seed-story"]},
-  {name:"朝のしたく", ids:["2iAu2j49Fe4","Ixc4ajY2HJw","eMAAmivsXN4"]},
-  {name:"英語で手遊び", ids:["fN1Cyr0ZK9M","eBVqcTEC3zQ","hXxHonmYz6c"]},
-  {name:"ひらがなと数", ids:["wuNoaCuz_Ds","m7lOyan13uw","GnVLJowv6eU"]}
-];
+/* Lightweight Handoff Preview Sheet (no parent double-modal!) */
+let previewContext = null;
+function previewAllowYouTube() {
+  if ($("handoff-preview").open) return $("preview-allow-youtube").checked;
+  if ($("parent").open && !$("controls").hidden) return $("include-youtube").checked;
+  return preferences.allowYouTube !== false;
+}
+function currentPreviewVideos() {
+  if (!previewContext) return [];
+  const allowYT = $("preview-allow-youtube").checked;
+  if (previewContext.mode === "editor") {
+    return boxVideos(basketDrafts[draftIndex], allowYT);
+  }
+  return boxVideos({cards: previewContext.ids, family: previewContext.family}, allowYT);
+}
+function updatePreviewLimitUI(count = preferences.day === today() ? preferences.opened : 0) {
+  if (!previewContext) return;
+  const base = previewContext.limit;
+  const limit = base ? dailyLimit(base) : null;
+  const reached = Boolean(limit && count >= limit);
+  const ready = currentPreviewVideos();
+  for (const btn of $("preview-limit-options").children) {
+    const val = btn.dataset.plimit ? Number(btn.dataset.plimit) : null;
+    btn.setAttribute("aria-pressed", String(val === (base || null)));
+  }
+  const msg = reached ? "今日は上限に達しました。「制限なし」にするか回数を増やしてください。" : "";
+  $("preview-watch-count").textContent = limit ? `今日の視聴：${count}回 / 上限${limit}回${msg ? "　" + msg : ""}` : "";
+  $("preview-handoff").disabled = reached || !ready.length;
+  $("preview-save").disabled = !ready.length;
+}
+function renderQuickPreview() {
+  if (!previewContext) return;
+  const allowYT = $("preview-allow-youtube").checked;
+  const ready = currentPreviewVideos();
+  const hasYT = (previewContext.mode === "editor" ? basketDrafts[draftIndex].cards : previewContext.ids)
+    .some(id => {
+      const v = videos.find(item => item.id === id);
+      return v && v.source !== "original" && youtubeReady(v);
+    });
+  $("preview-youtube").hidden = !hasYT;
+  $("preview-next-option").hidden = ready.filter(v => canHandOver(v, allowYT)).length < 2;
+  $("family-notice").hidden = !ready.some(v => !canHandOver(v, allowYT));
+  $("preview-empty-note").hidden = ready.length > 0;
+  $("handoff-preview-summary").hidden = !ready.length || !$("family-notice").hidden;
+
+  const existing = preferences.baskets?.find(box => box.id === preferences.activeBasket);
+  const canMerge = previewContext.mode === "picks" && existing && boxVideos(existing, allowYT).length > 0;
+  $("preview-merge-existing").hidden = !canMerge;
+  if (canMerge) {
+    $("preview-merge-existing").textContent = `「${existing.name}」に追加して渡す`;
+  }
+  $("preview-open-editor").hidden = previewContext.mode === "editor";
+  $("preview-close").textContent = previewContext.mode === "editor" ? "編集に戻る" : "戻る";
+  $("preview-basket-name").textContent = previewContext.name;
+
+  const shelves = [];
+  for (const [key, {child}] of Object.entries(topics)) {
+    const entries = ready.filter(video => video.topic === key);
+    if (entries.length) shelves.push(buildShelf(entries, key, child, true).section);
+  }
+  $("preview-cards").replaceChildren(...shelves);
+  $("preview-cards").classList.toggle("compact-shelf", ready.length <= 6);
+  $("preview-handoff").textContent = ready.length ? `${ready.length}枚を子どもに渡す` : "子どもに渡す";
+  updatePreviewLimitUI();
+}
+function openQuickPreview(ctx) {
+  previewContext = {
+    mode: ctx.mode,
+    name: ctx.name,
+    ids: [...ctx.ids],
+    family: [...(ctx.family ?? [])],
+    limit: ctx.limit !== undefined ? ctx.limit : (preferences.limit || null),
+    autoNext: ctx.autoNext !== undefined ? ctx.autoNext : Boolean(preferences.autoNext)
+  };
+  $("preview-allow-youtube").checked = ctx.allowYouTube !== undefined ? ctx.allowYouTube : (preferences.allowYouTube !== false);
+  $("preview-auto-next").checked = previewContext.autoNext;
+  $("preview-more-options").open = false;
+  renderQuickPreview();
+  if (!$("handoff-preview").open) $("handoff-preview").showModal();
+  $("handoff-preview").scrollTop = 0;
+}
+
+function commitQuickBox({name, ids, family, allowYouTube, limit, autoNext, handToChild, mergeIntoActive}) {
+  const validIds = new Set(videos.map(v => v.id));
+  const cleanIds = [...new Set(ids.filter(id => validIds.has(id)))];
+  const cleanFamily = [...new Set((family ?? []).filter(id => cleanIds.includes(id)))];
+  const existingBoxes = preferences.baskets?.length
+    ? structuredClone(preferences.baskets)
+    : (preferences.allowed?.length ? [{id:"first", name:"きょうの カード", cards:[...preferences.allowed], family:[]}] : []);
+
+  let targetBox;
+  if (mergeIntoActive && existingBoxes.length) {
+    targetBox = existingBoxes.find(b => b.id === preferences.activeBasket) ?? existingBoxes[0];
+    targetBox.cards = [...new Set([...targetBox.cards, ...cleanIds])];
+    targetBox.family = [...new Set([...(targetBox.family ?? []), ...cleanFamily])];
+  } else {
+    const sameOrderKey = [...cleanIds].sort().join(",");
+    const identical = existingBoxes.find(b => [...(b.cards ?? [])].sort().join(",") === sameOrderKey);
+    if (identical) {
+      targetBox = identical;
+    } else if (previewContext?.mode === "preset") {
+      const sameName = existingBoxes.find(b => b.name === name);
+      if (sameName) {
+        sameName.cards = cleanIds;
+        sameName.family = cleanFamily;
+        targetBox = sameName;
+      } else {
+        targetBox = {id: crypto.randomUUID(), name, cards: cleanIds, family: cleanFamily};
+        existingBoxes.push(targetBox);
+      }
+    } else {
+      const quickSlot = existingBoxes.find(b => b.id === "quick-today");
+      if (quickSlot) {
+        quickSlot.name = name;
+        quickSlot.cards = cleanIds;
+        quickSlot.family = cleanFamily;
+        targetBox = quickSlot;
+      } else {
+        targetBox = {id: existingBoxes.length ? "quick-today" : "first", name, cards: cleanIds, family: cleanFamily};
+        existingBoxes.push(targetBox);
+      }
+    }
+  }
+
+  const allowed = boxVideos(targetBox, allowYouTube).map(v => v.id);
+  if (handToChild && !allowed.length) return false;
+  const effectiveLimit = dailyLimit(limit);
+  if (handToChild && effectiveLimit && preferences.day === today() && preferences.opened >= effectiveLimit) {
+    updatePreviewLimitUI();
+    return false;
+  }
+
+  const next = {
+    ...preferences,
+    allowYouTube,
+    allowed,
+    baskets: existingBoxes,
+    activeBasket: targetBox.id,
+    limit: limit || null,
+    autoNext: Boolean(autoNext),
+    childMode: Boolean(handToChild)
+  };
+  if (!save(next)) {
+    $("home-status").textContent = "カード箱を保存できませんでした。ブラウザーの設定をご確認ください。";
+    return false;
+  }
+  preferences = next;
+  quickPicks.clear();
+  $("handoff-preview").close();
+  if (handToChild) showChildMode();
+  else showHome(`「${targetBox.name}」を保存しました。`);
+  return true;
+}
+
+$("preview-limit-options").addEventListener("click", event => {
+  const btn = event.target.closest("button[data-plimit]");
+  if (!btn || !previewContext) return;
+  previewContext.limit = btn.dataset.plimit ? Number(btn.dataset.plimit) : null;
+  if (previewContext.mode === "editor") {
+    $("limit").value = btn.dataset.plimit;
+    updateLimitButtons();
+  }
+  updatePreviewLimitUI();
+});
+$("preview-allow-youtube").onchange = () => {
+  if (previewContext?.mode === "editor") {
+    $("include-youtube").checked = $("preview-allow-youtube").checked;
+    renderBasketPresets();
+    renderBasketChoices();
+  }
+  renderQuickPreview();
+};
+$("preview-auto-next").onchange = () => {
+  if (!previewContext) return;
+  previewContext.autoNext = $("preview-auto-next").checked;
+  if (previewContext.mode === "editor") $("auto-next").checked = previewContext.autoNext;
+};
+$("preview-close").onclick = () => $("handoff-preview").close();
+$("preview-save").onclick = () => {
+  if (!previewContext) return;
+  if (previewContext.mode === "editor") return saveBasket(false);
+  commitQuickBox({
+    name: previewContext.name,
+    ids: previewContext.ids,
+    family: previewContext.family,
+    allowYouTube: $("preview-allow-youtube").checked,
+    limit: previewContext.limit,
+    autoNext: $("preview-auto-next").checked,
+    handToChild: false,
+    mergeIntoActive: false
+  });
+};
+$("preview-handoff").onclick = () => {
+  if (!previewContext) return;
+  if (previewContext.mode === "editor") return saveBasket(true);
+  commitQuickBox({
+    name: previewContext.name,
+    ids: previewContext.ids,
+    family: previewContext.family,
+    allowYouTube: $("preview-allow-youtube").checked,
+    limit: previewContext.limit,
+    autoNext: $("preview-auto-next").checked,
+    handToChild: true,
+    mergeIntoActive: false
+  });
+};
+$("preview-merge-existing").onclick = () => {
+  if (!previewContext) return;
+  commitQuickBox({
+    name: previewContext.name,
+    ids: previewContext.ids,
+    family: previewContext.family,
+    allowYouTube: $("preview-allow-youtube").checked,
+    limit: previewContext.limit,
+    autoNext: $("preview-auto-next").checked,
+    handToChild: true,
+    mergeIntoActive: true
+  });
+};
+$("preview-open-editor").onclick = () => {
+  if (!previewContext) return;
+  const ctx = previewContext;
+  $("handoff-preview").close();
+  openParent();
+  if (ctx.mode === "preset" || ctx.mode === "import") {
+    if (preferences.baskets?.length || preferences.allowed?.length) createBasket();
+    const draft = basketDrafts[draftIndex];
+    draft.name = ctx.name;
+    draft.cards = [...ctx.ids];
+    draft.family = [...ctx.family];
+    renderBasket();
+  }
+};
+
+/* Full Parent Editor (secondary, accessed via メニュー -> カード箱の編集) */
 let basketDrafts = [];
 let draftIndex = 0;
 let openedBasketState = "";
@@ -780,36 +1129,19 @@ function basketState() {
   const limit = $("limit").validity.badInput ? "invalid" : $("limit").value;
   return JSON.stringify([boxes,$("include-youtube").checked,limit,$("auto-next").checked]);
 }
-function activeBasketName() {
-  return preferences.baskets?.find(box => box.id === preferences.activeBasket)?.name || "わが家のカード箱";
-}
-function previewBasket() {
+function previewBasketFromEditor() {
   const draft = basketDrafts[draftIndex];
-  const ready = boxVideos(draft,$("include-youtube").checked);
+  const ready = boxVideos(draft, $("include-youtube").checked);
   if (!ready.length) return;
-  $("preview-youtube").hidden = !ready.some(v=>v.source !== "original" && youtubeReady(v));
-  $("preview-allow-youtube").checked = $("include-youtube").checked;
-  $("preview-next-option").hidden = ready.filter(v=>canHandOver(v,$("include-youtube").checked)).length < 2;
-  $("preview-auto-next").checked = $("auto-next").checked;
-  $("family-notice").hidden = !ready.some(v=>!canHandOver(v,$("include-youtube").checked));
-  $("handoff-preview-summary").hidden = !$("family-notice").hidden;
-  const picked = ready.filter(v=>quickPicks.has(v.id)).length;
-  $("preview-only").hidden = !picked || picked === ready.length;
-  $("preview-only").textContent = `今回の${picked}枚だけで新しいカード箱を作る`;
-  $("preview-selection").hidden = $("preview-only").hidden;
-  $("preview-selection").textContent = `今回選んだ${picked}枚を含めて、全部で${ready.length}枚です。`;
-  const shelves = [];
-  for (const [key,{child}] of Object.entries(topics)) {
-    const entries = ready.filter(video=>video.topic===key);
-    if (entries.length) shelves.push(buildShelf(entries,key,child,true).section);
-  }
-  $("preview-basket-name").textContent = draft.name;
-  $("preview-cards").replaceChildren(...shelves);
-  $("preview-cards").classList.toggle("compact-shelf",ready.length<=6);
-  $("preview-handoff").textContent = `${ready.length}枚を子どもに渡す`;
-  if (!$("handoff-preview").open) $("handoff-preview").showModal();
-  updateWatchCount();
-  $("handoff-preview").scrollTop = 0;
+  openQuickPreview({
+    mode: "editor",
+    name: draft.name,
+    ids: draft.cards,
+    family: draft.family,
+    allowYouTube: $("include-youtube").checked,
+    limit: $("limit").validity.valid ? ($("limit").valueAsNumber || null) : null,
+    autoNext: $("auto-next").checked
+  });
 }
 function updateDraftLimit(count = preferences.day === today() ? preferences.opened : 0) {
   const base = $("limit").valueAsNumber;
@@ -820,21 +1152,21 @@ function updateDraftLimit(count = preferences.day === today() ? preferences.open
   const message = reached ? "今日は上限に達しました。今すぐ見るには、上限を増やすか「制限なし」を選んでください。" : "";
   $("draft-limit-note").textContent = message;
   $("draft-limit-note").hidden = !reached;
-  $("preview-watch-count").textContent = limit ? `今日の視聴：${count}回 / 上限${limit}回　${message}` : "";
-  $("preview-handoff").disabled = reached;
   $("handoff").disabled = reached || $("show-handoff-preview").hidden;
 }
 function updateBasketCount() {
   const selected = boxVideos(basketDrafts[draftIndex],$("include-youtube").checked);
   const ready = selected.length;
   const family = selected.filter(v=>!canHandOver(v,$("include-youtube").checked)).length;
-  $("basket-count").textContent = ready ? `選択中 ${ready}枚（ここで再生 ${ready-family}枚・親子で見る ${family}枚）` : "見せたい動画を選んでください。";
+  $("basket-count").textContent = ready
+    ? `選択中 ${ready}枚${family ? `（うち保護者確認 ${family}枚）` : ""}`
+    : "見せたい動画を選んでください。";
   $("draft-choice-count").textContent = family ? "（選択中 "+family+"枚）" : "";
   $("show-handoff-preview").hidden = ready === 0;
   $("open-print").hidden = ready === 0;
   $("share-box").hidden = ready === 0 || location.protocol !== "https:";
   updateDraftLimit();
-  $("handoff").textContent = ready ? ready+"枚を子どもに渡す" : "子どもに渡す";
+  $("handoff").textContent = ready ? `保存して子どもに渡す（${ready}枚）` : "保存して子どもに渡す";
 }
 function renderBasket() {
   const draft = basketDrafts[draftIndex];
@@ -903,8 +1235,8 @@ function renderChoiceGroups(entries,draft,family = false) {
       input.addEventListener("change",changed);
       boxes.push(input);
       const copy = element("span","","choice-copy");
-      const status = family ? "保護者の確認が必要です" : "ここで再生できます";
-      copy.append(element("strong",video.pictureLabel),element("small",video.channel+" ・ "+status));
+      const status = family ? "保護者の確認が必要" : (video.source === "original" ? "広告なし" : "そのまま再生");
+      copy.append(element("strong",video.title),element("small",shortChannelLabel(video.channel)+" · "+status));
       const illustration = element("span","","picture choice-picture art-"+video.picture);
       illustration.setAttribute("aria-hidden","true");
       label.append(input,illustration,copy);
@@ -925,41 +1257,11 @@ function renderBasketPresets() {
       const added = ids.filter(id=>!draft.cards.includes(id));
       draft.cards.push(...added);
       renderBasketChoices();
-      $("basket-message").textContent = added.length ? added.length+"枚を追加しました。" : "この組み合わせの動画はすでに選ばれています。";
+      $("basket-message").textContent = added.length ? added.length+"枚を追加しました。" : "このセットの動画はすでに選ばれています。";
     },"preset")];
   });
   $("basket-presets").replaceChildren(...presets);
   $("preset-section").hidden = !presets.length;
-}
-function showOrganizer() {
-  $("parent-title").textContent = "カード箱の設定";
-  $("parent-close").textContent = document.body.classList.contains("setup") ? "ホームへ" : "一覧に戻る";
-  $("gate").hidden = true;
-  $("controls").hidden = false;
-  $("basket-save-error").hidden = true;
-  const validIds = new Set(videos.map(video=>video.id));
-  // Earlier versions stored a single allowlist directly in preferences.
-  const boxes = preferences.baskets?.length ? preferences.baskets : [
-    {id:"first",name:"わが家のカード箱",cards:preferences.allowed ?? []}
-  ];
-  basketDrafts = boxes.map(box=>({...box,cards:box.cards.filter(id=>validIds.has(id)),
-    family:(box.family ?? []).filter(id=>validIds.has(id) && box.cards.includes(id))}));
-  draftIndex = Math.max(0,basketDrafts.findIndex(box=>box.id===preferences.activeBasket));
-  $("basket-message").textContent = "";
-  $("basket-query").value = "";
-  $("include-youtube").checked = preferences.allowYouTube !== false;
-  $("youtube-settings").hidden = !videos.some(v=>v.source !== "original" && canHandOver(v,true));
-  $("limit").value = preferences.limit ?? "";
-  updateLimitButtons();
-  $("auto-next").checked = Boolean(preferences.autoNext);
-  openedBasketState = basketState();
-  staged = [];
-  stagePicks(basketDrafts[draftIndex],quickPicks);
-  $("draft-choices").open = false;
-  renderBasketPresets();
-  renderBasket();
-  $("parent").scrollTop = 0;
-  $("parent-title").focus({preventScroll:true});
 }
 let staged = [];
 function stagePicks(box,ids) {
@@ -969,7 +1271,7 @@ function stagePicks(box,ids) {
     staged.push({id,hadCard:box.cards.includes(id),hadFamily:box.family.includes(id)});
     addToBox(box,video);
   }
-  $("basket-message").textContent = staged.length ? `今回選んだ${staged.length}枚をこの箱に入れます。` : "";
+  $("basket-message").textContent = staged.length ? `選択中の${staged.length}枚をこの箱に入れます。` : "";
 }
 function movePicks(index) {
   const source = basketDrafts[draftIndex];
@@ -983,9 +1285,38 @@ function movePicks(index) {
   stagePicks(basketDrafts[draftIndex],quickPicks);
   renderBasket();
 }
+function showOrganizer() {
+  $("parent-title").textContent = "カード箱の編集";
+  $("parent-close").textContent = "閉じる";
+  $("gate").hidden = true;
+  $("controls").hidden = false;
+  $("basket-save-error").hidden = true;
+  const validIds = new Set(videos.map(video=>video.id));
+  const boxes = preferences.baskets?.length ? preferences.baskets : [
+    {id:"first",name:"きょうの カード",cards:preferences.allowed ?? []}
+  ];
+  basketDrafts = boxes.map(box=>({...box,cards:box.cards.filter(id=>validIds.has(id)),
+    family:(box.family ?? []).filter(id=>validIds.has(id) && box.cards.includes(id))}));
+  draftIndex = Math.max(0,basketDrafts.findIndex(box=>box.id===preferences.activeBasket));
+  $("basket-message").textContent = "";
+  $("basket-query").value = "";
+  $("include-youtube").checked = preferences.allowYouTube !== false;
+  $("youtube-settings").hidden = !videos.some(v=>v.source !== "original" && canHandOver(v,true));
+  $("limit").value = preferences.limit ?? "";
+  updateLimitButtons();
+  $("auto-next").checked = Boolean(preferences.autoNext);
+  staged = [];
+  stagePicks(basketDrafts[draftIndex],quickPicks);
+  openedBasketState = basketState();
+  $("draft-choices").open = false;
+  renderBasketPresets();
+  renderBasket();
+  $("parent").scrollTop = 0;
+  $("parent-title").focus({preventScroll:true});
+}
 $("basket-select").addEventListener("change",()=>movePicks(Number($("basket-select").value)));
 $("basket-name").addEventListener("input",()=>{
-  const name = $("basket-name").value.trim() || "わが家のカード箱";
+  const name = $("basket-name").value.trim() || "きょうの カード";
   basketDrafts[draftIndex].name = name;
   $("basket-select").options[draftIndex].textContent = name;
 });
@@ -1000,6 +1331,7 @@ $("basket-new").addEventListener("click",()=>{
 });
 function openParent() {
   if (preferences.childMode || !videos.length) return;
+  $("more-menu").close();
   $("parent").showModal();
   showOrganizer();
 }
@@ -1007,35 +1339,20 @@ function addToBox(draft,video) {
   if (!draft.cards.includes(video.id)) draft.cards.push(video.id);
   if (!canHandOver(video,$("include-youtube").checked) && !draft.family.includes(video.id)) draft.family.push(video.id);
 }
-function chooseVideoInOrganizer(video) {
-  $("viewer").close();
-  openParent();
-  const draft = basketDrafts[draftIndex];
-  const alreadySelected = boxVideos(draft,$("include-youtube").checked).includes(video);
-  if (!alreadySelected) {
-    quickPicks.add(video.id);
-    stagePicks(draft,[video.id]);
-    renderBasketChoices();
-  }
-  const family = !canHandOver(video,$("include-youtube").checked);
-  $("draft-choices").open = family;
-  const title = `「${video.pictureLabel}」`;
-  $("basket-message").textContent = alreadySelected
-    ? `${title}はすでにこのカード箱で選ばれています。`
-    : `${title}を追加しました。${family ? "保護者の確認が必要です。" : "内容を確認して保存してください。"}`;
-}
+
+/* Parent Math Gate & Extra Allowance */
 let familyVideo = null;
 let allowExtra = false;
 function showParentGate(video = null, extra = false) {
   familyVideo = video;
   allowExtra = extra;
   $("family-title").hidden = !video;
-  $("family-title").textContent = video ? `「${video.pictureLabel}」を一緒に見ます。` : "";
-  $("gate-submit").textContent = video || extra ? "確認する" : "保護者ホームに戻る";
+  $("family-title").textContent = video ? `「${video.title}」を一緒に見ます。` : "";
+  $("gate-submit").textContent = video || extra ? "確認する" : "おとな用ホームに戻る";
   $("family-watch").hidden = true;
   $("extra-panel").hidden = true;
   $("parent-title").textContent = "保護者の確認";
-  $("parent-close").textContent = "カード箱に戻る";
+  $("parent-close").textContent = "戻る";
   const a = 4 + Math.floor(Math.random()*6), b = 3 + Math.floor(Math.random()*7);
   answer = a+b;
   $("challenge").textContent = `${a} ＋ ${b}`;
@@ -1094,7 +1411,7 @@ $("gate").addEventListener("submit",event=>{
   $("gate").hidden = true;
   $("family-watch").hidden = false;
   $("family-watch").replaceChildren(
-    element("h3",video.pictureLabel),
+    element("h3",video.title),
     element("p",video.channel,"helper"),
     element("p","この動画はここでは再生できません。YouTubeで開く場合は、保護者の方と一緒にご覧ください。"),
     button("カード箱に戻る",()=>$("parent").close(),"primary")
@@ -1131,10 +1448,11 @@ $("box-favorites").onclick = ()=>{
   favoriteView = !favoriteView;
   render();
 };
+
 function resetLibraryFilters() {
   filter = "all";
   favoriteView = false;
-  playableOnly = false;
+  originalOnly = false;
   $("query").value = $("age").value = $("language").value = "";
   channelFilter = "";
 }
@@ -1168,7 +1486,7 @@ function showChildMode() {
 function startSavedBox(box) {
   if (preferences.childMode || !box) return;
   if (quickPicks.size) {
-    $("pending-info").textContent = `まだ保存していないカードが${quickPicks.size}枚あります。先に内容を確認してください。`;
+    $("pending-info").textContent = `まだ渡していないカードが${quickPicks.size}枚あります。先に確認してください。`;
     $("pending-picks").showModal();
     return;
   }
@@ -1187,6 +1505,7 @@ $("pending-review").onclick = ()=>{
   $("pending-picks").close();
   $("quick-preview").click();
 };
+
 function saveBasket(handToChild) {
   const error = $("basket-save-error");
   error.hidden = true;
@@ -1223,21 +1542,15 @@ function saveBasket(handToChild) {
   if (handToChild) showChildMode();
   else showHome("「"+draft.name+"」を保存しました。");
 }
+
 $("include-youtube").addEventListener("change",()=>{
   renderBasketPresets();
   renderBasketChoices();
 });
-$("preview-allow-youtube").onchange = ()=>{
-  $("include-youtube").checked = $("preview-allow-youtube").checked;
-  renderBasketPresets();
-  renderBasketChoices();
-  previewBasket();
-};
-$("preview-auto-next").onchange = ()=>$("auto-next").checked = $("preview-auto-next").checked;
 function updateLimitButtons() {
   updateDraftLimit();
-  for (const button of $("limit-options").children) {
-    button.setAttribute("aria-pressed",String(button.dataset.limit === $("limit").value && $("limit").validity.valid));
+  for (const btn of $("limit-options").children) {
+    btn.setAttribute("aria-pressed",String(btn.dataset.limit === $("limit").value && $("limit").validity.valid));
   }
 }
 $("limit").addEventListener("input",updateLimitButtons);
@@ -1251,6 +1564,7 @@ $("basket-query").addEventListener("input",()=>{
   renderBasketChoices();
   if (searchTerms($("basket-query").value).length && !$("draft-choices").hidden) $("draft-choices").open = true;
 });
+
 function showLibrary() {
   if (preferences.childMode) return;
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -1262,14 +1576,21 @@ function showLibrary() {
 }
 $("browse-library").addEventListener("click",event=>{
   event.preventDefault();
+  resetLibraryFilters();
   showLibrary();
 });
+$("browse-all-btn").addEventListener("click",()=>{
+  resetLibraryFilters();
+  showLibrary();
+});
+
+// Fixed iOS Safari popstate: check topmost open dialog directly instead of activeElement
 window.addEventListener("popstate",event=>{
   if (preferences.childMode) return;
   if (event.state?.oyakoLibrary) {
     showLibrary();
   } else if (!document.body.classList.contains("setup")) {
-    const dialog = document.activeElement.closest("dialog[open]");
+    const dialog = [...document.querySelectorAll("dialog[open]")].at(-1);
     if (dialog) {
       history.pushState({oyakoLibrary:true},"");
       if (dialog === $("parent")) requestParentClose();
@@ -1279,17 +1600,10 @@ window.addEventListener("popstate",event=>{
     showHome();
   }
 });
+
 $("save").addEventListener("click",()=>saveBasket(false));
 $("handoff").addEventListener("click",()=>saveBasket(true));
-$("show-handoff-preview").addEventListener("click",previewBasket);
-$("preview-close").addEventListener("click",()=>$("handoff-preview").close());
-$("preview-only").addEventListener("click",()=>{
-  createBasket();
-  previewBasket();
-  $("preview-handoff").focus({preventScroll:true});
-});
-$("preview-save").onclick = ()=>saveBasket(false);
-$("preview-handoff").addEventListener("click",()=>saveBasket(true));
+$("show-handoff-preview").addEventListener("click",previewBasketFromEditor);
 function requestParentClose() {
   if (!$("controls").hidden && basketState() !== openedBasketState) {
     $("discard-basket").showModal();
@@ -1308,8 +1622,6 @@ $("discard-save").addEventListener("click",()=>{
   saveBasket(false);
 });
 $("discard-confirm").addEventListener("click",()=>{
-  quickPicks.clear();
-  refreshQuickPicks();
   $("discard-basket").close();
   $("parent").close();
 });
@@ -1328,7 +1640,24 @@ document.addEventListener("visibilitychange", () => {
   }
   updateWatchCount();
 });
+
+/* More Menu Dialog */
+$("menu-open").addEventListener("click",()=>{
+  if (preferences.childMode) return;
+  $("menu-weekday").hidden = !weekdayBoxes().length;
+  $("more-menu").showModal();
+});
+$("menu-close").addEventListener("click",()=>$("more-menu").close());
 $("settings").addEventListener("click",openParent);
+$("menu-channels").addEventListener("click",()=>{
+  $("more-menu").close();
+  editChannels();
+});
+$("menu-guide").addEventListener("click",()=>{
+  $("more-menu").close();
+  showGuide();
+});
+
 function openChannels() {
   if (preferences.childMode || !videos.length) return;
   $("channel-search").value = "";
@@ -1336,9 +1665,10 @@ function openChannels() {
   $("channel-browser").showModal();
   $("channel-browser").scrollTop = 0;
 }
-for (const id of ["open-channels","change-channel","all-channels","pick-more"]) $(id).onclick = openChannels;
+for (const id of ["open-channels","change-channel","all-channels"]) $(id).onclick = openChannels;
 $("channel-search").addEventListener("input",renderChannels);
 $("channel-browser-close").onclick = ()=>$("channel-browser").close();
+
 function editChannels() {
   const list = $("channel-choices");
   const names = Object.keys(collections).filter(name=>videos.some(video=>video.channel===name));
@@ -1369,6 +1699,7 @@ $("channel-save").onclick = ()=>{
   $("channel-settings").close();
   renderChannels();
 };
+
 $("open-print").onclick = ()=>{
   const ready = boxVideos(basketDrafts[draftIndex],$("include-youtube").checked);
   const pages = $("print-pages");
@@ -1387,10 +1718,10 @@ $("open-print").onclick = ()=>{
 };
 $("print-close").onclick = ()=>$("print-preview").close();
 $("print-words").onchange = ()=>$("print-pages").classList.toggle("hide-prompts",!$("print-words").checked);
+
 $("share-box").onclick = ()=>{
   const cards = boxVideos(basketDrafts[draftIndex],$("include-youtube").checked);
   const url = new URL(location.pathname,location.origin);
-  // Share only catalog IDs. The fragment stays in the browser.
   url.hash = "cards="+cards.map(video=>video.id).join(",");
   $("share-url").value = url.href;
   $("share-info").textContent = "";
@@ -1415,13 +1746,14 @@ $("share-send").onclick = async()=>{
     if (error.name !== "AbortError") $("share-info").textContent = "リンクをコピーして送ってください。";
   }
 };
+
 function showSharedCards() {
   if (!location.hash.startsWith("#cards=")) return false;
   const selection = location.hash.slice(7);
   history.replaceState(history.state,"",location.pathname+location.search);
   if (preferences.childMode) return false;
   if (quickPicks.size || document.querySelector("dialog[open]")) {
-    $("home-status").textContent = "編集中のカードを保存してから、共有リンクをもう一度開いてください。";
+    $("home-status").textContent = "選択中のカードを確認してから、共有リンクをもう一度開いてください。";
     return true;
   }
   const ids = new Set(selection.length <= 4096 ? selection.split(",") : []);
@@ -1430,17 +1762,17 @@ function showSharedCards() {
     ? `${cards.length}枚のカードが届きました。今ある箱はそのまま残ります。`+
       (cards.length < ids.size ? "利用できないカードは省きました。" : "")
     : "このリンクから使えるカードを見つけられませんでした。";
-  $("import-list").replaceChildren(...cards.map(video=>element("li",video.pictureLabel+" ・ "+video.channel)));
+  $("import-list").replaceChildren(...cards.map(video=>element("li",video.title+" · "+shortChannelLabel(video.channel))));
   $("import-review").hidden = !cards.length;
   $("import-review").onclick = ()=>{
     $("import-dialog").close();
-    openParent();
-    if (preferences.baskets?.length || preferences.allowed?.length) createBasket();
-    const draft = basketDrafts[draftIndex];
-    draft.name = "共有されたカード";
-    for (const video of cards) addToBox(draft,video);
-    renderBasket();
-    previewBasket();
+    const allowYT = preferences.allowYouTube !== false;
+    openQuickPreview({
+      mode: "import",
+      name: "共有されたカード",
+      ids: cards.map(v => v.id),
+      family: cards.filter(v => !canHandOver(v, allowYT)).map(v => v.id)
+    });
   };
   $("import-dialog").showModal();
   return true;
@@ -1454,10 +1786,14 @@ $("print-cards").onclick = ()=>{
   window.print();
 };
 window.addEventListener("afterprint",()=>document.body.classList.remove("printing-cards"));
+
+/* Install to Home Screen */
 const standalone = matchMedia("(display-mode: standalone)");
 let installPrompt;
 function updateInstallButton() {
-  $("install-open").hidden = standalone.matches || navigator.standalone === true || !isSecureContext || location.protocol === "file:";
+  const hide = standalone.matches || navigator.standalone === true || !isSecureContext || location.protocol === "file:";
+  $("install-open").hidden = hide;
+  $("menu-install").hidden = hide;
 }
 updateInstallButton();
 standalone.addEventListener?.("change",updateInstallButton);
@@ -1467,33 +1803,36 @@ window.addEventListener("beforeinstallprompt",event=>{
 });
 window.addEventListener("appinstalled",()=>{
   installPrompt = null;
-  $("install-open").hidden = true;
+  updateInstallButton();
 });
 function showInstallGuide() {
   const android = /Android/i.test(navigator.userAgent);
   $("android-steps").hidden = !android;
   $("apple-steps").hidden = android;
   $("install-note").textContent = preferences.baskets?.length || preferences.allowed?.length
-    ? "Safariのカード箱は引き継がれません。アイコンから開いて作り直してください。"
-    : "追加したアイコンからカード箱を作りましょう。";
+    ? "Safariで作ったカード箱はアイコン版には自動引き継ぎされません。ホーム画面に追加してから作ると便利です。"
+    : "ホーム画面のアイコンから開くと、アプリのようにすぐ使えます。";
   $("install-guide").showModal();
   $("install-guide").scrollTop = 0;
 }
-$("install-open").addEventListener("click",async()=>{
-  if (preferences.childMode || $("install-open").hidden) return;
+async function triggerInstall() {
+  if (preferences.childMode) return;
+  $("more-menu").close();
   const prompt = installPrompt;
   installPrompt = null;
   if (prompt) {
     try {
       await prompt.prompt();
       return;
-    } catch {
-      // Installation may have become unavailable since the page was opened.
-    }
+    } catch {}
   }
   showInstallGuide();
-});
+}
+$("install-open").addEventListener("click",triggerInstall);
+$("menu-install").addEventListener("click",triggerInstall);
 $("install-close").addEventListener("click",()=>$("install-guide").close());
+
+/* On-demand Guide (never blocks first load!) */
 function showGuide() {
   if (preferences.childMode || $("guide").open) return;
   $("guide-details").open = false;
@@ -1502,16 +1841,7 @@ function showGuide() {
   $("guide").showModal();
   $("guide").scrollTop = 0;
 }
-function showFirstGuide() {
-  if (preferences.childMode || preferences.baskets?.length || preferences.allowed?.length ||
-      !document.body.classList.contains("setup") || document.querySelector("dialog[open]")) return;
-  try {
-    if (localStorage.getItem(guideKey)) return;
-  } catch {}
-  showGuide();
-}
 $("guide-open").addEventListener("click",showGuide);
-$("library-guide").addEventListener("click",showGuide);
 $("guide-close").addEventListener("click",()=>$("guide").close());
 $("guide").addEventListener("close",()=>{
   try { localStorage.setItem(guideKey,"1"); } catch {}
@@ -1519,15 +1849,11 @@ $("guide").addEventListener("close",()=>{
 $("guide-start").addEventListener("click",()=>{ $("guide").close(); openChannels(); });
 $("guide-sample").addEventListener("click",()=>{
   $("guide").close();
-  openParent();
-  const sample = $("basket-presets").querySelector("button");
-  if (sample) {
-    sample.click();
-    previewBasket();
-  }
+  const sample = starterBaskets.find(p => p.id === "preset-nums");
+  if (sample) openQuickPreview({mode:"preset", name:sample.name, ids:sample.ids, family:[]});
 });
- $("stop-next").addEventListener("click",()=>{stopNext(); $("viewer").close();});
-$("setup-hero").addEventListener("click",openParent);
+
+$("stop-next").addEventListener("click",()=>{stopNext(); $("viewer").close();});
 $("home-return").addEventListener("click",returnHome);
 $("brand-home").addEventListener("click",returnHome);
 $("resume-box").addEventListener("click",()=>{
@@ -1539,7 +1865,7 @@ $("young-only").addEventListener("click",()=>{
   render();
 });
 $("playable-only").addEventListener("click",()=>{
-  playableOnly = !playableOnly;
+  originalOnly = !originalOnly;
   render();
 });
 $("age").addEventListener("change",render);
@@ -1551,6 +1877,20 @@ $("reset-filters").addEventListener("click",()=>{
   $("library-title").focus({preventScroll:true});
   $("library-title").scrollIntoView({block:"start"});
 });
+
+/* Safari light-dismiss fallback for closedby="any" dialogs (Modern Web Guidance) */
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  const outside = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e, dialog); });
+    dialog.addEventListener("pointerup", e => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+  }
+}
+
 async function loadCatalog() {
   const error = $("catalog-error");
   const retry = $("catalog-retry");
@@ -1558,7 +1898,7 @@ async function loadCatalog() {
   const previousCatalog = videos;
   retry.disabled = true;
   try {
-    const catalog = await json("videos.json?v=44");
+    const catalog = await json("videos.json?v=45");
     if (!Array.isArray(catalog)) throw new Error("Invalid video catalog");
     videos = catalog;
     error.hidden = true;
@@ -1568,7 +1908,7 @@ async function loadCatalog() {
       const onHome = !preferences.childMode && document.body.classList.contains("setup");
       $(onHome ? "home-title" : "library-title").focus();
     }
-    if (videos.length && !showSharedCards()) showFirstGuide();
+    if (videos.length) showSharedCards();
   } catch {
     videos = previousCatalog;
     error.hidden = false;
@@ -1578,6 +1918,8 @@ async function loadCatalog() {
   }
 }
 $("catalog-retry").addEventListener("click",loadCatalog);
+
+/* Weekday Plan (hidden on Home until actually configured; accessible from Menu) */
 const weekdayLabels = ["月", "火", "水", "木", "金", "土", "日"];
 function weekdayIndex() {
   return (new Date(today()+"T00:00:00Z").getUTCDay()+6)%7;
@@ -1589,6 +1931,11 @@ function weekdayIds(index) {
   const saved = preferences.weekdays?.[index];
   return Array.isArray(saved) ? saved : saved ? [saved] : [];
 }
+function hasWeekdayAssignments() {
+  const boxes = new Set(weekdayBoxes().map(b => b.id));
+  if (!boxes.size) return false;
+  return weekdayLabels.some((_, i) => weekdayIds(i).some(id => boxes.has(id)));
+}
 function startWeekday(id) {
   const box = weekdayBoxes().find(item=>item.id===id);
   if (!box || !weekdayIds(weekdayIndex()).includes(id)) {
@@ -1596,6 +1943,39 @@ function startWeekday(id) {
     return;
   }
   startSavedBox(box);
+}
+function openWeekdayEditor() {
+  if (preferences.childMode) return;
+  $("more-menu").close();
+  const boxes = weekdayBoxes();
+  if (!boxes.length) return;
+  const rows = weekdayLabels.map((day,index)=>{
+    const row = document.createElement("details");
+    const summary = element("summary","");
+    const ids = weekdayIds(index);
+    const update = ()=>{
+      const names = [...row.querySelectorAll("input:checked")].map(input=>input.parentElement.textContent);
+      summary.textContent = day+"曜日　"+(names.join("・") || "指定なし");
+    };
+    row.append(summary);
+    for (const box of boxes) {
+      const label = element("label","","choice-option");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = box.id;
+      input.checked = ids.includes(box.id);
+      input.onchange = update;
+      label.append(input,element("span",box.name));
+      row.append(label);
+    }
+    update();
+    return row;
+  });
+  $("week-fields").replaceChildren(...rows);
+  $("week-error").hidden = true;
+  $("week-editor").showModal();
+  rows[weekdayIndex()].open = true;
+  rows[weekdayIndex()].querySelector("summary").focus();
 }
 function initWeekday() {
   const panel = $("weekday-plan");
@@ -1608,51 +1988,25 @@ function initWeekday() {
     <div class="week-actions">
       <button type="button" id="week-start" class="primary" data-week-box hidden>子どもに渡す</button>
       <div id="week-more"></div>
-      <button type="button" id="week-edit">曜日ごとに設定</button>
+      <button type="button" id="week-edit">曜日設定</button>
     </div>`;
   const editor = document.createElement("dialog");
   editor.id = "week-editor";
+  editor.setAttribute("closedby","any");
   editor.setAttribute("aria-labelledby","week-title");
   editor.innerHTML = `
-    <button type="button" class="close" id="week-close">閉じる</button>
-    <h2 id="week-title">曜日ごとのカード箱</h2>
-    <p class="helper">曜日ごとに使うカード箱を選びます。複数選んだ日は、ホームでその日に使う箱を選べます。</p>
+    <div class="dialog-head">
+      <h2 id="week-title">曜日ごとのカード箱</h2>
+      <button type="button" class="close" id="week-close">閉じる</button>
+    </div>
+    <p class="helper">曜日ごとに使うカード箱を選びます。設定すると、その曜日の箱がホームに表示されます。</p>
     <div id="week-fields"></div>
     <p role="alert" id="week-error" hidden>保存できませんでした。ブラウザーの設定を確認して、もう一度お試しください。</p>
-    <button type="button" id="week-save" class="primary">保存してホームへ</button>`;
+    <button type="button" id="week-save" class="primary">保存して閉じる</button>`;
   document.body.append(editor);
   $("week-close").onclick = ()=>editor.close();
-  $("week-edit").onclick = ()=>{
-    if (preferences.childMode) return;
-    const boxes = weekdayBoxes();
-    const rows = weekdayLabels.map((day,index)=>{
-      const row = document.createElement("details");
-      const summary = element("summary","");
-      const ids = weekdayIds(index);
-      const update = ()=>{
-        const names = [...row.querySelectorAll("input:checked")].map(input=>input.parentElement.textContent);
-        summary.textContent = day+"曜日　"+(names.join("・") || "指定なし");
-      };
-      row.append(summary);
-      for (const box of boxes) {
-        const label = element("label","","choice-option");
-        const input = document.createElement("input");
-        input.type = "checkbox";
-        input.value = box.id;
-        input.checked = ids.includes(box.id);
-        input.onchange = update;
-        label.append(input,element("span",box.name));
-        row.append(label);
-      }
-      update();
-      return row;
-    });
-    $("week-fields").replaceChildren(...rows);
-    $("week-error").hidden = true;
-    editor.showModal();
-    rows[weekdayIndex()].open = true;
-    rows[weekdayIndex()].querySelector("summary").focus();
-  };
+  $("week-edit").onclick = openWeekdayEditor;
+  $("menu-weekday").onclick = openWeekdayEditor;
   $("week-save").onclick = ()=>{
     const weekdays = [...$("week-fields").children].map(row=>[...row.querySelectorAll("input:checked")].map(input=>input.value));
     if (!save({...preferences,weekdays})) {
@@ -1675,13 +2029,14 @@ function renderWeekday() {
   const panel = $("weekday-plan");
   if (!panel || !$("week-start")) return;
   const boxes = weekdayBoxes();
-  panel.hidden = Boolean(preferences.childMode || !boxes.length);
+  const configured = hasWeekdayAssignments();
+  panel.hidden = Boolean(preferences.childMode || !configured);
   if (panel.hidden) return;
   const index = weekdayIndex();
   const selected = boxes.filter(box=>weekdayIds(index).includes(box.id));
   const box = selected[0];
   $("week-day").textContent = "今日は"+weekdayLabels[index]+"曜日";
-  $("week-name").textContent = selected.length>1 ? "今日のカード箱を選ぶ" : box?.name ?? "今日のカード箱を選ぶ";
+  $("week-name").textContent = selected.length>1 ? "今日のカード箱を選ぶ" : box?.name ?? "今日の曜日設定はありません";
   $("week-start").hidden = !box;
   $("week-start").dataset.weekBox = box?.id ?? "";
   $("week-start").textContent = selected.length>1 ? `「${box.name}」を渡す` : "子どもに渡す";
