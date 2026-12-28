@@ -1,5 +1,5 @@
-const name = "oyako-v49";
-const files = ["./","./index.html","./style.css?v=49","./app.js?v=49","./videos.json?v=49","./app.webmanifest","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
+const name = "oyako-v50";
+const files = ["./","./index.html","./style.css?v=50","./app.js?v=50","./videos.json?v=50","./app.webmanifest","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
 files.push("./no-related.html","./counting.html","./shapes.html","./colors.html","./finish.html","./privacy.html","./reading.css","./reading.css?v=46");
 files.push("./apple-touch-icon.png","./icon-192.png","./icon-512.png");
 files.push("./plays-1.jpg","./plays-2.jpg","./plays-3.jpg");
