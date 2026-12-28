@@ -241,6 +241,7 @@ function buildFolderShareUrl(name, ids) {
     ? location.origin + location.pathname
     : "https://oyakotube.com/";
   const url = new URL(base);
+  url.searchParams.set("openExternalBrowser", "1");
   const safeName = (name || "マイフォルダ").trim().slice(0, 30);
   url.hash = "cards=" + ids.join(",") + (safeName ? "&name=" + encodeURIComponent(safeName) : "");
   return url.href;
@@ -2287,16 +2288,39 @@ $("share-send").onclick = async()=>{
   }
 };
 
+function cleanShareUrlParams() {
+  const url = new URL(location.href);
+  let changed = false;
+  if (url.searchParams.has("openExternalBrowser")) {
+    url.searchParams.delete("openExternalBrowser");
+    changed = true;
+  }
+  if (url.hash && url.hash.includes("cards=")) {
+    url.hash = "";
+    changed = true;
+  }
+  if (changed) history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+}
+
 function showSharedCards() {
-  if (!location.hash || !location.hash.includes("cards=")) return false;
+  if (!location.hash || !location.hash.includes("cards=")) {
+    cleanShareUrlParams();
+    return false;
+  }
   const rawHash = location.hash.slice(1);
-  if (rawHash.length > 4096) return false;
+  if (rawHash.length > 4096) {
+    cleanShareUrlParams();
+    return false;
+  }
   const params = new URLSearchParams(rawHash);
   const cardsParam = params.get("cards");
-  if (!cardsParam) return false;
+  if (!cardsParam) {
+    cleanShareUrlParams();
+    return false;
+  }
   const rawName = (params.get("name") || "").trim().slice(0, 30);
   const sharedName = rawName || "共有されたフォルダ";
-  history.replaceState(history.state,"",location.pathname+location.search);
+  cleanShareUrlParams();
   if (preferences.childMode) return false;
   if (quickPicks.size || document.querySelector("dialog[open]")) {
     $("home-status").textContent = "選択中の動画を確認してから、共有リンクをもう一度開いてください。";
@@ -2489,7 +2513,7 @@ async function loadCatalog() {
   const previousCatalog = videos;
   retry.disabled = true;
   try {
-    const catalog = await json("videos.json?v=53");
+    const catalog = await json("videos.json?v=54");
     if (!Array.isArray(catalog)) throw new Error("Invalid video catalog");
     videos = catalog;
     error.hidden = true;
