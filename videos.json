@@ -1494,46 +1494,6 @@
     "regionJP": true
   },
   {
-    "id": "fso6oHt4gQg",
-    "topic": "food",
-    "title": "くだものあわせ まとめ",
-    "channel": "シナぷしゅch",
-    "activity": "同じ果物が重なる場面を見ながら、色や形を比べてみましょう。",
-    "age": "1–3歳",
-    "watch": "https://www.youtube.com/watch?v=fso6oHt4gQg",
-    "embedVerified": true,
-    "madeForKids": false,
-    "play": {
-      "name": "同じ果物を探そう",
-      "minutes": 3,
-      "ages": [
-        1,
-        2,
-        3
-      ],
-      "materials": "同じ果物が2つ、別の果物が1つ",
-      "steps": [
-        "果物を三つ並べる。",
-        "大人が一つを指さし、同じものを探す。",
-        "見つけた二つを隣に置いて名前を言う。"
-      ],
-      "prompt": "このりんごと同じなのは、どっちかな？",
-      "keywords": [
-        "りんご",
-        "果物",
-        "色",
-        "形",
-        "マッチング"
-      ]
-    },
-    "language": "ja",
-    "picture": "apples",
-    "pictureLabel": "くだもの あわせ",
-    "embedCheckedAt": "2026-12-27T17:37:21Z",
-    "embedCheckMethod": "data-api+oembed",
-    "regionJP": true
-  },
-  {
     "id": "kedD2MXri2Q",
     "topic": "kana",
     "title": "あいうえおえかき まとめ",
@@ -2573,45 +2533,6 @@
     "language": "ja",
     "picture": "shirt",
     "pictureLabel": "おきがえ できるよ",
-    "embedCheckedAt": "2026-12-27T17:37:21Z",
-    "embedCheckMethod": "data-api+oembed",
-    "regionJP": true
-  },
-  {
-    "id": "MQWRXgJdZ8A",
-    "topic": "sounds",
-    "title": "どうぶつ落っちんぐ まとめ1",
-    "channel": "シナぷしゅch",
-    "activity": "動物が現れるたびに、鳴き声に耳を傾けてみましょう。",
-    "age": "0–2歳",
-    "watch": "https://www.youtube.com/watch?v=MQWRXgJdZ8A",
-    "embedVerified": true,
-    "madeForKids": false,
-    "play": {
-      "name": "お耳であてっこ",
-      "minutes": 3,
-      "ages": [
-        0,
-        1,
-        2
-      ],
-      "materials": "なし",
-      "steps": [
-        "大人が動物の声を一つまねする。",
-        "顔や手でその動物を表す。",
-        "子どもが声を出したら、同じ音を返す。"
-      ],
-      "prompt": "どんな声が聞こえたかな？",
-      "keywords": [
-        "鳴き声",
-        "赤ちゃん",
-        "どうぶつ",
-        "音あそび"
-      ]
-    },
-    "language": "ja",
-    "picture": "elephant",
-    "pictureLabel": "どうぶつの おと",
     "embedCheckedAt": "2026-12-27T17:37:21Z",
     "embedCheckMethod": "data-api+oembed",
     "regionJP": true
