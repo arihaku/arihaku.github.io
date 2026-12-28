@@ -417,15 +417,30 @@ body.child #home-return {
 }
 .folder-actions {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .4rem;
   margin-top: auto;
 }
-.folder-actions button {
+.folder-actions.is-empty {
+  grid-template-columns: 1fr;
+}
+.folder-actions .primary {
+  grid-column: 1 / -1;
+  min-height: 46px;
+}
+.folder-actions button,
+.folder-actions .folder-line-btn {
   min-height: 44px;
-  font-size: .88rem;
-  padding: .4rem .65rem;
+  font-size: .84rem;
+  font-weight: 700;
+  padding: .38rem .45rem;
   border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
 }
 .folder-actions .folder-add-btn {
   background: var(--sage);
@@ -435,6 +450,15 @@ body.child #home-return {
 .folder-actions .folder-edit-btn {
   background: var(--paper);
   color: var(--ink);
+}
+.folder-actions .folder-line-btn {
+  background: #e8f8ee;
+  border: 1px solid #b5e3c7;
+  color: #048337;
+}
+.folder-actions .folder-line-btn:hover {
+  background: #d7f2e1;
+  border-color: #06c755;
 }
 .folder-empty {
   padding: 1.3rem 1.25rem;
@@ -1395,9 +1419,62 @@ label.youtube-option { display: flex; align-items: center; gap: .6rem; min-heigh
 #share-dialog label { display: block; margin-top: .85rem; font-weight: 700; }
 #share-url { margin: .35rem 0 .75rem; }
 #share-info:not(:empty) { margin-top: .75rem; color: var(--teal); }
-#import-list { padding-left: 1.3rem; max-height: 34vh; overflow: auto; overflow-wrap: anywhere; }
-#import-list li { margin: .45rem 0; }
-#import-dialog .actions button { flex: 1 0 auto; }
+.share-primary-actions { margin: .85rem 0 .35rem; }
+.line-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: .6rem 1.1rem;
+  border-radius: 14px;
+  background: #06c755;
+  color: #fff;
+  font-weight: 800;
+  font-size: .96rem;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #049a41;
+}
+.line-share-btn:hover { background: #05b34c; }
+#preview-line-share { margin-bottom: .25rem; }
+.import-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  max-height: 38vh;
+  overflow-y: auto;
+  margin: .85rem 0 1rem;
+  padding: .2rem;
+}
+.import-item {
+  border: 1px solid #dce5df;
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.import-item .picture {
+  width: 100%;
+  border-radius: 0;
+}
+.import-item strong {
+  display: block;
+  padding: .42rem .5rem .15rem;
+  font-size: .84rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.import-item small {
+  display: block;
+  padding: 0 .5rem .45rem;
+  font-size: .74rem;
+  color: var(--muted);
+}
+.import-actions {
+  display: grid;
+  gap: .55rem;
+  margin-top: .5rem;
+}
+.import-actions button { min-height: 50px; width: 100%; }
 #discard-basket { width: min(430px, calc(100% - 20px)); }
 #discard-description { margin: .65rem 0 1rem; }
 .print-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
@@ -1486,8 +1563,10 @@ label.youtube-option { display: flex; align-items: center; gap: .6rem; min-heigh
   #quick-review button { font-size: .76rem; padding: .4rem .45rem; }
   .series-link { grid-template-columns: 2.8rem minmax(0, 1fr); }
   .series-link .picture { width: 2.8rem; height: 1.65rem; }
-  .folder-actions { grid-template-columns: 1fr auto; }
-  .folder-actions .primary { grid-column: 1 / -1; }
+  .folder-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .folder-actions .primary,
+  .folder-actions .folder-line-btn { grid-column: 1 / -1; }
+  .import-preview { grid-template-columns: 1fr; }
 }
 
 @media screen and (orientation: landscape) and (max-height: 520px) {

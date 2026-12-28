@@ -39,8 +39,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="おやこチューブ">
-  <link rel="stylesheet" href="style.css?v=52">
-  <script src="app.js?v=52" defer></script>
+  <link rel="stylesheet" href="style.css?v=53">
+  <script src="app.js?v=53" defer></script>
 </head>
 <body class="setup">
   <a class="skip" href="#library-title">カードの一覧へ</a>
@@ -91,7 +91,7 @@
       <div class="bar">
         <div>
           <h2 id="my-folders-title">マイフォルダ</h2>
-          <p class="helper">用途ごとに動画をまとめて保管し、いつでも1タップで子どもに渡せます。</p>
+          <p class="helper">用途ごとに動画をまとめて保管。1タップで子どもに渡したり、LINEでパパ・ママ友に送れます。</p>
         </div>
         <button id="create-folder-btn" type="button" class="folder-create-btn">＋ 新しいフォルダを作る</button>
       </div>
@@ -406,23 +406,29 @@
       <h2 id="share-title" tabindex="-1" autofocus>フォルダを共有</h2>
       <button id="share-close" class="close" type="button">戻る</button>
     </div>
-    <p class="helper">リンクを開いた人が、この動画の組み合わせを新しいフォルダに保存できます。フォルダ名・視聴履歴・設定は共有されません。</p>
+    <p class="helper">LINEやリンクを受け取った人が、1タップでこのフォルダをそのまま保存できます（視聴履歴や設定は共有されません）。</p>
+    <div class="share-primary-actions">
+      <a id="share-line" class="line-share-btn" href="#" target="_blank" rel="noopener noreferrer">LINEで家族・ママ友に送る</a>
+    </div>
     <label for="share-url">フォルダのリンク</label>
     <input id="share-url" readonly>
     <div class="actions">
       <button id="share-copy" class="primary" type="button">リンクをコピー</button>
-      <button id="share-send" type="button" hidden>送る</button>
+      <button id="share-send" type="button" hidden>ほかのアプリで送る</button>
     </div>
     <p id="share-info" role="status"></p>
   </dialog>
 
   <dialog id="import-dialog" closedby="any" aria-labelledby="import-title">
-    <h2 id="import-title" tabindex="-1" autofocus>共有されたフォルダ</h2>
+    <div class="dialog-head">
+      <h2 id="import-title" tabindex="-1" autofocus>フォルダが届きました</h2>
+      <button type="button" id="import-cancel" class="close">閉じる</button>
+    </div>
     <p class="helper" id="import-info"></p>
-    <ul id="import-list"></ul>
-    <div class="actions">
-      <button type="button" id="import-cancel">閉じる</button>
-      <button type="button" id="import-review" class="primary">確認して受け取る</button>
+    <div id="import-preview" class="import-preview"></div>
+    <div class="import-actions">
+      <button type="button" id="import-handoff" class="primary">マイフォルダに保存して子どもに渡す</button>
+      <button type="button" id="import-save-only">マイフォルダに保存だけする</button>
     </div>
   </dialog>
 
@@ -564,9 +570,10 @@
     <div id="preview-cards" class="cards"></div>
 
     <details id="preview-more-options" class="preview-options">
-      <summary>くわしい設定（名前変更・フォルダへの追加）</summary>
+      <summary>くわしい設定（LINE共有・名前変更・既存フォルダへ追加）</summary>
       <p id="preview-selection" class="helper" hidden></p>
       <div class="actions">
+        <a id="preview-line-share" class="line-share-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>LINEで家族・ママ友に送る</a>
         <button id="preview-merge-existing" type="button" hidden></button>
         <button id="preview-open-editor" type="button">名前・中身をくわしく編集</button>
       </div>
