@@ -93,9 +93,15 @@ if (!preferences.v50AutoNextMigrated) {
   preferences.v50AutoNextMigrated = true;
   migrated = true;
 }
+if (!preferences.v51ParentLockDefault) {
+  preferences.parentLock = true;
+  preferences.v51ParentLockDefault = true;
+  migrated = true;
+}
 if (migrated) {
   try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch {}
 }
+const isParentLockEnabled = () => preferences.parentLock !== false;
 document.body.classList.toggle("child", Boolean(preferences.childMode));
 
 let videos = [];
@@ -668,7 +674,9 @@ function render() {
   renderChannels();
   const onHome = !preferences.childMode && document.body.classList.contains("setup");
   $("home-return").hidden = onHome;
-  $("home-return").textContent = preferences.childMode ? "おとな用ホーム" : "← ホーム";
+  $("home-return").textContent = preferences.childMode
+    ? (isParentLockEnabled() ? "🔒 おとな用ホーム" : "おとな用ホーム")
+    : "← ホーム";
   $("menu-open").hidden = Boolean(preferences.childMode);
   const catalogFailed = !$("catalog-error").hidden;
   $("home-library").hidden = catalogFailed || Boolean(preferences.childMode);
@@ -1795,7 +1803,7 @@ function showOrganizer(targetFolderId = null) {
   $("limit").value = preferences.limit ?? "";
   updateLimitButtons();
   $("auto-next").checked = preferences.autoNext !== false;
-  $("parent-lock").checked = Boolean(preferences.parentLock);
+  $("parent-lock").checked = isParentLockEnabled();
   staged = [];
   stagePicks(basketDrafts[draftIndex],quickPicks);
   openedBasketState = basketState();
@@ -1862,7 +1870,7 @@ function addToBox(draft,video) {
   if (!draft.cards.includes(video.id)) draft.cards.push(video.id);
 }
 
-/* Optional Parent Math Gate (only when parentLock is enabled) & Extra Allowance */
+/* Parent Math Gate (ON by default when exiting Child Mode to Adult Home; NEVER shown on video playback) */
 let allowExtra = false;
 function showExtraPanelDirect() {
   allowExtra = true;
@@ -1883,11 +1891,11 @@ function showParentGate(extra = false) {
   $("gate-submit").textContent = extra ? "確認する" : "おとな用ホームに戻る";
   $("family-watch").hidden = true;
   $("extra-panel").hidden = true;
-  $("parent-title").textContent = "保護者の確認";
+  $("parent-title").textContent = extra ? "保護者の確認" : "おとな用ホームへ戻る";
   $("parent-close").textContent = "戻る";
   const a = 4 + Math.floor(Math.random()*6), b = 3 + Math.floor(Math.random()*7);
   answer = a+b;
-  $("challenge").textContent = `${a} ＋ ${b}`;
+  $("challenge").textContent = `${a} ＋ ${b} ＝ ？`;
   $("gate").reset();
   $("gate-error").textContent = "";
   $("gate").hidden = false;
@@ -1920,7 +1928,7 @@ $("gate").addEventListener("submit",event=>{
 });
 $("extra-request").onclick = ()=>{
   if (!preferences.childMode || $("limit-finished").hidden) return;
-  if (preferences.parentLock) showParentGate(true);
+  if (isParentLockEnabled()) showParentGate(true);
   else showExtraPanelDirect();
 };
 $("extra-panel").addEventListener("click",event=>{
@@ -1969,7 +1977,7 @@ function enterHome() {
 function returnHome(event) {
   event.preventDefault();
   if (preferences.childMode) {
-    if (preferences.parentLock) showParentGate(false);
+    if (isParentLockEnabled()) showParentGate(false);
     else enterHome();
   } else if (history.state?.oyakoLibrary) {
     activeAddingFolderId = null;
@@ -2394,7 +2402,7 @@ async function loadCatalog() {
   const previousCatalog = videos;
   retry.disabled = true;
   try {
-    const catalog = await json("videos.json?v=50");
+    const catalog = await json("videos.json?v=51");
     if (!Array.isArray(catalog)) throw new Error("Invalid video catalog");
     videos = catalog;
     error.hidden = true;

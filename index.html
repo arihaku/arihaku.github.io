@@ -39,8 +39,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="おやこチューブ">
-  <link rel="stylesheet" href="style.css?v=50">
-  <script src="app.js?v=50" defer></script>
+  <link rel="stylesheet" href="style.css?v=51">
+  <script src="app.js?v=51" defer></script>
 </head>
 <body class="setup">
   <a class="skip" href="#library-title">カードの一覧へ</a>
@@ -285,7 +285,7 @@
       <ol class="guide-steps">
         <li><strong>動画を選ぶ</strong><p>好きなチャンネルや「マイフォルダ」から動画を選びます。サムネイルを押せば中身をすぐ確認できます。</p></li>
         <li><strong>フォルダにまとめて保管</strong><p>「朝のしたく」「ごはん前」「お出かけ用」など、用途ごとに好きな名前のフォルダを作れます。</p></li>
-        <li><strong>子どもに渡すだけ</strong><p>選んだ動画だけが並び、見終わると自動で次へ進みます。右上の「おとな用ホーム」からいつでも戻れます（計算ロックも設定でオンにできます）。</p></li>
+        <li><strong>子どもに渡すだけ</strong><p>選んだ動画だけが並び、見終わると自動で連続再生されます。右上の「🔒 おとな用ホーム」はかんたんな計算ロック付きなので、お子さんが勝手に別フォルダを開く心配がありません。</p></li>
       </ol>
       <div class="guide-actions">
         <button id="guide-start" type="button" class="primary">チャンネルから選ぶ</button>
@@ -470,7 +470,7 @@
     </div>
     <form id="gate">
       <p id="family-title" hidden></p>
-      <label for="answer">保護者の方は、計算の答えを入力してください。<strong id="challenge"></strong></label>
+      <label for="answer">お子さんが間違えて開かないよう、保護者の方はかんたんな計算に答えてください。<strong id="challenge"></strong></label>
       <div class="gate-row"><input id="answer" inputmode="numeric" required autocomplete="off" aria-label="答え"><button id="gate-submit" class="primary" type="submit">おとな用ホームに戻る</button></div>
       <p id="gate-error" role="status"></p>
     </form>
@@ -512,8 +512,8 @@
         <p id="extra-note" class="helper" hidden></p>
         <p id="draft-limit-note" class="helper" role="status" hidden></p>
         <label class="youtube-option"><input type="checkbox" id="auto-next"> 終わったら次の動画を自動で連続再生する</label>
-        <label class="youtube-option"><input type="checkbox" id="parent-lock"> 子ども画面から戻るとき計算ロックを使う</label>
-        <p class="helper">オフにすると「おとな用ホーム」から1タップですぐ戻れます（動画再生では計算は出ません）。</p>
+        <label class="youtube-option"><input type="checkbox" id="parent-lock" checked> 子ども画面から「おとな用ホーム」へ戻るとき計算ロックを使う</label>
+        <p class="helper">お子さんが自分で他のフォルダや設定を開かないよう守ります（初期オン・動画の再生では計算は出ません）。</p>
       </section>
       <section class="planner-section">
         <h3>フォルダの動画</h3>
