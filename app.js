@@ -69,6 +69,8 @@ const featuredSeries = [
   ["Super Simple Songs","英語のうた","schoolbus"]
 ];
 const starterBaskets = [
+  {id:"preset-outing", name:"お出かけ・新幹線・外食", subtitle:"ぐずり対策＋圏外OKオリジナル入り", picture:"train", ids:["3qJ0A1VED78","CaqHOvgAnO0","2iAu2j49Fe4","oyako-donuts"]},
+  {id:"preset-baby", name:"0〜1歳・赤ちゃん低刺激", subtitle:"シナぷしゅ・メイシー・Ms Rachel", picture:"4", ids:["2iAu2j49Fe4","RGrkmj5Cznk","cq7WZs973GE","zmEv7vTOQGE"]},
   {id:"preset-anpanman", name:"アンパンマン体操・うた", subtitle:"定番ソング＆たいそう", picture:"5", ids:["CaqHOvgAnO0","y6lqPw8T9G4","5mLape5F0Fw","GUTHk7IjI6A"]},
   {id:"preset-morning", name:"朝のしたく", subtitle:"シナぷしゅ・しまじろう・手あらい", picture:"3", ids:["2iAu2j49Fe4","Ixc4ajY2HJw","eMAAmivsXN4"]},
   {id:"preset-vehicles", name:"のりもの・電車だいすき", subtitle:"列車・きしゃ・しょうぼうしゃ", picture:"train", ids:["3qJ0A1VED78","UEF-E_MJBJk","Bz_DOwSBkpU","SWSbejC47hk"]},
