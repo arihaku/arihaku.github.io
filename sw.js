@@ -1,4 +1,4 @@
-const name = "oyako-v57";
+const name = "oyako-v58";
 const files = ["./","./index.html","./style.css?v=54","./app.js?v=54","./videos.json?v=54","./app.webmanifest","./favicon.ico","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
 files.push("./ouchieigo.html","./outing.html","./no-related.html","./counting.html","./shapes.html","./colors.html","./finish.html","./privacy.html","./reading.css","./reading.css?v=46");
 files.push("./apple-touch-icon.png","./icon-192.png","./icon-512.png");
