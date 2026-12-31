@@ -1399,7 +1399,7 @@ label.youtube-option { display: flex; align-items: center; gap: .6rem; min-heigh
 #preview-limit-options button { flex: 1 1 auto; min-height: 42px; font-size: .88rem; padding: .35rem .55rem; }
 #preview-watch-count:empty { display: none; }
 #preview-cards { margin-top: .75rem; }
-#preview-cards .shelf-grid { grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: .65rem; }
+#preview-cards:not(.compact-shelf) .shelf-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: .65rem; }
 #preview-cards .card { max-width: 240px; }
 #preview-cards .cover-name { text-align: center; padding: .55rem .4rem .65rem; font-size: .94rem; }
 .preview-options {
@@ -1675,3 +1675,36 @@ label.youtube-option { display: flex; align-items: center; gap: .6rem; min-heigh
 .art-one { background-position: 33.333333% 100%; }
 .art-body { background-position: 66.666667% 100%; }
 .art-cake { background-position: 100% 100%; }
+
+/* Keep ordering controls in the adult preview only. */
+#guide .guide-skip {
+  position:absolute; top:10px; right:10px; width:44px; height:44px;
+  padding:0; border-radius:50%; background:white; font-size:1.45rem;
+}
+#order-status { font-size:.86rem; color:var(--teal); overflow-wrap:anywhere; }
+#preview-cards .order-controls {
+  display:flex; align-items:center; justify-content:space-between; margin-top:auto;
+  border-top:1px solid var(--rule); background:#f3faf6;
+  font-weight:800; color:var(--teal); font-variant-numeric:tabular-nums;
+}
+#preview-cards .order-controls button {
+  border:0; box-shadow:none; background:transparent; padding:0; min-width:44px; min-height:44px;
+  font-size:1.3rem; color:var(--teal); flex:1;
+}
+#preview-cards .order-controls button:disabled { opacity:.25; }
+#preview-cards .order-controls button:focus-visible { outline-offset:-4px; }
+#handoff-preview { scroll-padding-bottom: 90px; }
+#order-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+@media(max-width:600px) {
+  #handoff-preview { scroll-padding-bottom: 145px; }
+}
+@media(max-width:420px) {
+  #guide .guide-art { height:76px; }
+  #guide .guide-content { padding:.95rem; }
+  #guide .guide-steps p { font-size:.87rem; line-height:1.55; }
+}
+@media(max-height:720px) {
+  #guide .guide-art { display:none; }
+  #guide-title { padding-right:42px; }
+  #guide-intro { font-size:.9rem; line-height:1.5; }
+}

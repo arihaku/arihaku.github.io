@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fbfaf6">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="保護者が選んだ動画だけを、子どもが大きな絵カードから楽しめる無料サイトです。関連動画やショートへの寄り道を防ぎ、シナぷしゅ・しまじろう・おうち英語・生活習慣をかんたんにまとめられます。">
+  <meta name="description" content="保護者が選んだ動画だけを、子どもが大きな絵カードから楽しめる無料サイトです。シナぷしゅ・しまじろう・おうち英語・生活習慣をかんたんにまとめられます。">
   <title>おやこチューブ｜選んだ動画だけ、絵カードで子どもに渡せる無料サイト</title>
   <link rel="canonical" href="https://oyakotube.com/">
   <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://oyakotube.com/pocket-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="おやこチューブ｜親が選んだ動画だけ絵カードにできる無料サイト">
-  <meta name="twitter:description" content="関連動画で知らない動画に飛ぶのを防ぎ、選んだ絵カードだけお子さんの画面に並べられます。無料・アプリ不要。">
+  <meta name="twitter:description" content="選んだ絵カードだけお子さんの画面に並べられます。無料・アプリ不要。">
   <meta name="twitter:image" content="https://oyakotube.com/pocket-hero.jpg">
   <script type="application/ld+json">
   {
@@ -39,8 +39,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="おやこチューブ">
-  <link rel="stylesheet" href="style.css?v=54">
-  <script src="app.js?v=59" defer></script>
+  <link rel="stylesheet" href="style.css?v=60">
+  <script src="app.js?v=60" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJVVT2W0CX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -288,18 +288,20 @@
       <p id="install-note" class="helper"></p>
     </div>
     <p id="android-steps" hidden>Chromeでこのページを開き、右上の「⋮」から「ホーム画面に追加」を選びます。画面の案内に沿って追加してください。</p>
+    <p id="desktop-steps" hidden>パソコンでは、ブラウザーのメニューにインストールの項目があれば選んでください。見つからない場合は、このページをブックマークすると次回すぐに開けます。</p>
     <button type="button" class="primary" id="install-close">閉じる</button>
   </dialog>
 
   <dialog id="guide" closedby="any" aria-labelledby="guide-title" aria-describedby="guide-intro">
+    <button type="button" class="guide-skip" aria-label="ガイドを閉じる">×</button>
     <div class="guide-art"><img src="pocket-hero.jpg" alt="" width="960" height="640"></div>
     <div class="guide-content">
       <h2 id="guide-title" tabindex="-1" autofocus>かんたん3ステップ</h2>
-      <p id="guide-intro">見せる動画を選んでフォルダにまとめるだけで、お子さん専用の動画画面が作れます。</p>
+      <p id="guide-intro">お子さんに見せたい動画だけを、ひとつの画面に。</p>
       <ol class="guide-steps">
-        <li><strong>動画を選ぶ</strong><p>好きなチャンネルや「マイフォルダ」から動画を選びます。サムネイルを押せば中身をすぐ確認できます。</p></li>
-        <li><strong>フォルダにまとめて保管</strong><p>「朝のしたく」「ごはん前」「お出かけ用」など、用途ごとに好きな名前のフォルダを作れます。</p></li>
-        <li><strong>子どもに渡すだけ</strong><p>選んだ動画だけが並び、見終わると自動で連続再生されます。右上の「🔒 おとな用ホーム」はかんたんな計算ロック付きなので、お子さんが勝手に別フォルダを開く心配がありません。</p></li>
+        <li><strong>チャンネルをまたいで選ぶ</strong><p>「＋ 選ぶ」を押してから「チャンネル変更」で別のチャンネルに移っても、選んだ動画は残ります。</p></li>
+        <li><strong>見る順番と回数を決める</strong><p>「確認して渡す」で子ども画面を確認。矢印で順番を変えたり、連続再生をオフにしたりできます。</p></li>
+        <li><strong>お子さんに渡す</strong><p>「子どもに渡す」を押すと、選んだカードが並びます。「おとな用ホーム」から戻れます。初期設定では計算の答えが必要です。</p></li>
       </ol>
       <div class="guide-actions">
         <button id="guide-start" type="button" class="primary">チャンネルから選ぶ</button>
@@ -309,7 +311,7 @@
       <details id="guide-details">
         <summary>保存・視聴制限・共有などの詳しい説明</summary>
         <h3>次回は1タップで渡せます</h3>
-        <p>作ったフォルダはこのブラウザーに自動保存されます。ホーム画面の「マイフォルダ」からいつでも1タップで子どもに渡せます。</p>
+        <p>「フォルダに保存」で名前を付けておくと、次からはホームの「マイフォルダ」から渡せます。保存先はこのブラウザーです。</p>
         <h3>1日の視聴回数や計算ロック</h3>
         <p>右上の「メニュー」→「フォルダの編集・視聴制限・ロック設定」から、1日1回・3回・5回などの上限、自動再生、子ども画面から戻るときの計算ロックを設定できます。</p>
         <h3>カードの中でYouTubeを見る</h3>
@@ -318,7 +320,7 @@
         <p>上限に達したら「おとなの方へ：今日だけ回数をふやす」で1〜3回追加できます。日本時間の午前0時に元の上限に戻ります。</p>
         <div id="guide-sharing">
           <h3>家族のスマホに同じフォルダを送る</h3>
-          <p>「メニュー」→「フォルダの編集」の「フォルダを共有」からリンクを送れます。受け取った人がそのまま新しいフォルダに保存できます。</p>
+          <p>「マイフォルダ」→「編集」→「フォルダを共有」からリンクを送れます。受け取った人がそのまま新しいフォルダに保存できます。</p>
         </div>
       </details>
     </div>
@@ -580,6 +582,8 @@
       <label class="youtube-option preview-autonext-row" id="preview-next-option"><input type="checkbox" id="preview-auto-next" checked> 終わったら次の動画を自動で再生する</label>
     </div>
 
+    <p id="order-hint" class="helper" hidden>選んだ順に並んでいます。矢印で見る順番を変えられます。</p>
+    <div id="order-status" role="status"></div>
     <div id="preview-cards" class="cards"></div>
 
     <details id="preview-more-options" class="preview-options">
