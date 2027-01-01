@@ -101,6 +101,11 @@ if (!preferences.v51ParentLockDefault) {
   preferences.v51ParentLockDefault = true;
   migrated = true;
 }
+if (!preferences.v63ParentLockEnforce) {
+  preferences.parentLock = true;
+  preferences.v63ParentLockEnforce = true;
+  migrated = true;
+}
 if (migrated) {
   try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch {}
 }
@@ -1138,11 +1143,6 @@ function syncYouTubeSessionUI(session) {
   prevBtn.hidden = !prevOverall;
   prevBtn.onclick = prevOverall ? () => {
     clearTimeout(ytWatchdog);
-    if (session.currentIndex > 0 && embeddedPlayer && embeddedPlayerReady && session.run.length > 1) {
-      session.currentIndex -= 1;
-      syncYouTubeSessionUI(session);
-      try { embeddedPlayer.playVideoAt(session.currentIndex); return; } catch {}
-    }
     openCard(prevOverall, session.preview);
   } : null;
 
@@ -1164,11 +1164,6 @@ function syncYouTubeSessionUI(session) {
   nextBtn.hidden = !nextOverall;
   nextBtn.onclick = nextOverall ? () => {
     clearTimeout(ytWatchdog);
-    if (session.currentIndex < session.run.length - 1 && embeddedPlayer && embeddedPlayerReady && session.run.length > 1) {
-      session.currentIndex += 1;
-      syncYouTubeSessionUI(session);
-      try { embeddedPlayer.playVideoAt(session.currentIndex); return; } catch {}
-    }
     openCard(nextOverall, session.preview);
   } : null;
 }
@@ -1294,9 +1289,7 @@ function playYouTube(video, returnToCards, preview = false) {
                   try {
                     const st = event.target.getPlayerState?.();
                     if (st === api.PlayerState.ENDED || st === api.PlayerState.CUED || st === api.PlayerState.UNSTARTED) {
-                      ytSession.currentIndex = idx + 1;
-                      syncYouTubeSessionUI(ytSession);
-                      event.target.playVideoAt(idx + 1);
+                      openCard(ytSession.run[idx + 1], ytSession.preview);
                     }
                   } catch {}
                 }
@@ -1317,12 +1310,8 @@ function playYouTube(video, returnToCards, preview = false) {
           if (!active || active.token !== token) return;
           if (active.returnToCards && active.currentIndex < active.run.length - 1) {
             const nextIdx = active.currentIndex + 1;
-            active.currentIndex = nextIdx;
-            syncYouTubeSessionUI(active);
-            try {
-              embeddedPlayer?.playVideoAt?.(nextIdx);
-              return;
-            } catch {}
+            openCard(active.run[nextIdx], active.preview);
+            return;
           }
           handleYouTubeFail(active, event.data);
         }
@@ -1669,22 +1658,23 @@ $("preview-open-editor").onclick = () => {
   if (!previewContext) return;
   const ctx = previewContext;
   $("handoff-preview").close();
-  openParent(ctx.folderId || null);
-  $("auto-next").checked = ctx.autoNext;
-  $("limit").value = ctx.limit ?? "";
-  updateLimitButtons();
-  if (ctx.mode === "folder" && basketDrafts[draftIndex].id === ctx.folderId) {
-    basketDrafts[draftIndex].cards = [...ctx.ids];
-    renderBasket();
-  }
-  if (ctx.mode === "preset" || ctx.mode === "import" || ctx.mode === "picks") {
-    if (preferences.baskets?.length || preferences.allowed?.length) createBasket();
-    const draft = basketDrafts[draftIndex];
-    draft.name = ctx.name;
-    draft.cards = [...ctx.ids];
-    draft.family = [];
-    renderBasket();
-  }
+  openParent(ctx.folderId || null, () => {
+    $("auto-next").checked = ctx.autoNext;
+    $("limit").value = ctx.limit ?? "";
+    updateLimitButtons();
+    if (ctx.mode === "folder" && basketDrafts[draftIndex].id === ctx.folderId) {
+      basketDrafts[draftIndex].cards = [...ctx.ids];
+      renderBasket();
+    }
+    if (ctx.mode === "preset" || ctx.mode === "import" || ctx.mode === "picks") {
+      if (preferences.baskets?.length || preferences.allowed?.length) createBasket();
+      const draft = basketDrafts[draftIndex];
+      draft.name = ctx.name;
+      draft.cards = [...ctx.ids];
+      draft.family = [];
+      renderBasket();
+    }
+  });
 };
 
 /* Full Parent Editor (accessed via マイフォルダ -> 編集 or メニュー -> フォルダの編集) */
@@ -1913,20 +1903,31 @@ $("basket-delete").addEventListener("click",()=>{
   renderBasket();
   $("basket-message").textContent = `「${current.name}」を削除しました。`;
 });
-function openParent(targetFolderId = null) {
+function openParent(targetFolderId = null, afterOpen = null) {
   if (preferences.childMode || !videos.length) return;
+  const folderId = typeof targetFolderId === "string" ? targetFolderId : null;
+  const runOpen = () => {
+    showOrganizer(folderId);
+    if (typeof afterOpen === "function") afterOpen();
+  };
   $("more-menu").close();
-  $("parent").showModal();
-  showOrganizer(typeof targetFolderId === "string" ? targetFolderId : null);
+  if (isParentLockEnabled()) {
+    showParentGate("settings", runOpen);
+    return;
+  }
+  if (!$("parent").open) $("parent").showModal();
+  runOpen();
 }
 function addToBox(draft,video) {
   if (!draft.cards.includes(video.id)) draft.cards.push(video.id);
 }
 
-/* Parent Math Gate (ON by default when exiting Child Mode to Adult Home; NEVER shown on video playback) */
+/* Parent Math Gate (ON by default when exiting Child Mode OR opening Adult Settings; NEVER shown on video playback) */
 let allowExtra = false;
+let pendingGateAction = null;
 function showExtraPanelDirect() {
   allowExtra = true;
+  pendingGateAction = null;
   $("family-title").hidden = true;
   $("family-watch").hidden = true;
   $("gate").hidden = true;
@@ -1935,30 +1936,34 @@ function showExtraPanelDirect() {
   $("extra-error").textContent = "";
   $("parent-title").textContent = "視聴回数をふやす";
   $("parent-close").textContent = "戻る";
-  $("parent").showModal();
+  if (!$("parent").open) $("parent").showModal();
   $("extra-panel").querySelector("button").focus();
 }
-function showParentGate(extra = false) {
-  allowExtra = extra;
+function showParentGate(mode = "home", onUnlock = null) {
+  const isExtra = mode === true || mode === "extra";
+  const isSettings = mode === "settings";
+  allowExtra = isExtra;
+  pendingGateAction = typeof onUnlock === "function" ? onUnlock : null;
   $("family-title").hidden = true;
-  $("gate-submit").textContent = extra ? "確認する" : "おとな用ホームに戻る";
+  $("gate-submit").textContent = isExtra ? "確認する" : (isSettings ? "設定を開く" : "おとな用ホームに戻る");
   $("family-watch").hidden = true;
   $("extra-panel").hidden = true;
-  $("parent-title").textContent = extra ? "保護者の確認" : "おとな用ホームへ戻る";
+  $("parent-title").textContent = isExtra ? "保護者の確認" : (isSettings ? "保護者の確認（設定）" : "おとな用ホームへ戻る");
   $("parent-close").textContent = "戻る";
-  const a = 4 + Math.floor(Math.random()*6), b = 3 + Math.floor(Math.random()*7);
+  const a = 6 + Math.floor(Math.random()*7), b = 5 + Math.floor(Math.random()*7);
   answer = a+b;
   $("challenge").textContent = `${a} ＋ ${b} ＝ ？`;
   $("gate").reset();
   $("gate-error").textContent = "";
   $("gate").hidden = false;
   $("controls").hidden = true;
-  $("parent").showModal();
+  if (!$("parent").open) $("parent").showModal();
   $("answer").focus();
 }
 $("parent").addEventListener("close",()=>{
   if ($("parent").open) return;
   allowExtra = false;
+  pendingGateAction = null;
   $("extra-panel").hidden = true;
   $("family-watch").replaceChildren();
 });
@@ -1967,6 +1972,13 @@ $("gate").addEventListener("submit",event=>{
   if (Number($("answer").value.normalize("NFKC"))!==answer) {
     $("gate-error").textContent = "計算の答えをもう一度ご確認ください。";
     $("answer").select();
+    return;
+  }
+  if (pendingGateAction) {
+    const action = pendingGateAction;
+    pendingGateAction = null;
+    $("gate").hidden = true;
+    action();
     return;
   }
   if (allowExtra) {
@@ -2210,7 +2222,14 @@ $("menu-close").addEventListener("click",()=>$("more-menu").close());
 $("settings").addEventListener("click",openParent);
 $("menu-channels").addEventListener("click",()=>{
   $("more-menu").close();
-  editChannels();
+  if (isParentLockEnabled()) {
+    showParentGate("settings", () => {
+      $("parent").close();
+      editChannels();
+    });
+  } else {
+    editChannels();
+  }
 });
 $("menu-guide").addEventListener("click",()=>{
   $("more-menu").close();
