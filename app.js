@@ -1968,6 +1968,7 @@ $("basket-delete").addEventListener("click",()=>{
     return;
   }
   preferences = next;
+  render();
   if (!basketDrafts.length) {
     $("parent").close();
     showHome(`「${current.name}」を削除しました。`);
