@@ -1229,9 +1229,6 @@ function playYouTube(video, returnToCards, preview = false) {
     enablejsapi: 1,
     origin: location.origin
   };
-  if (run.length > 1) {
-    playerVars.playlist = run.slice(1).map(v => v.id).join(",");
-  }
 
   function mountPlayer(api) {
     if (!ytSession || ytSession.token !== token || !viewer.open || !mount.isConnected) return;
@@ -1289,16 +1286,27 @@ function playYouTube(video, returnToCards, preview = false) {
               syncYouTubeSessionUI(active);
             }
             if (active.returnToCards && idx < active.run.length - 1) {
-              if (preferences.childMode && !$("limit-finished").hidden) {
+              if (preferences.childMode && !active.preview && (!$("limit-finished").hidden || remainingAllowance() <= 0)) {
                 active.ended = true;
                 $("viewer").close();
                 return;
               }
-              // Native YouTube playlist auto-advances immediately; safety watchdog nudges if stuck
+              const nextIdx = idx + 1;
+              const nextVid = active.run[nextIdx];
+              active.currentIndex = nextIdx;
+              syncYouTubeSessionUI(active);
+              try {
+                const iframe = event.target.getIframe?.();
+                if (iframe) iframe.title = nextVid.title + "（YouTube）";
+                event.target.loadVideoById(nextVid.id);
+              } catch {
+                openCard(nextVid, active.preview);
+                return;
+              }
               clearTimeout(ytWatchdog);
               ytWatchdog = setTimeout(() => {
                 if (ytSession?.token !== token || ytSession.ended || !viewer.open || document.hidden) return;
-                if (ytSession.currentIndex === idx) {
+                if (ytSession.currentIndex === nextIdx && !ytSession.countedIndices.has(nextIdx)) {
                   try {
                     const st = event.target.getPlayerState?.();
                     if (st === api.PlayerState.ENDED || st === api.PlayerState.CUED || st === api.PlayerState.UNSTARTED) {
@@ -1307,7 +1315,7 @@ function playYouTube(video, returnToCards, preview = false) {
                         $("viewer").close();
                         return;
                       }
-                      openCard(ytSession.run[idx + 1], ytSession.preview);
+                      event.target.playVideo();
                     }
                   } catch {}
                 }
