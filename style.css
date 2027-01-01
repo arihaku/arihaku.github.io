@@ -667,7 +667,7 @@ body.child #home-return {
 /* Visibility switching between Home (setup), Library, and Child */
 body.setup:not(.child) main > :is(.library, .today),
 body:not(.setup) .hero,
-body:not(.setup) :is(#my-folders-section, #quick-presets-section, #series, #home-library, #weekday-plan, .parent-reading),
+body:not(.setup) :is(#my-folders-section, #quick-presets-section, #series, #home-library, #weekday-plan, .parent-reading, .feedback-invite, .feedback-nudge),
 body.child :is(.hero, #my-folders-section, #quick-presets-section, #series, #home-library, #weekday-plan, .parent-reading, #active-folder-banner, #library-toolbar, .today, .meta, #viewer .play, #viewer #video-source, .card .actions, .card .fav-fab, footer) {
   display: none;
 }

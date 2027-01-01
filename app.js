@@ -84,7 +84,12 @@ const storageKey = "oyako-pocket-v1";
 const guideKey = "oyako-guide-seen-v1";
 let preferences;
 try { preferences = JSON.parse(localStorage.getItem(storageKey)); } catch {}
-preferences ??= {allowed:null, favorites:[], limit:null, day:"", opened:0};
+if (!preferences || typeof preferences !== "object" || Array.isArray(preferences)) {
+  preferences = {allowed:null, favorites:[], limit:null, day:"", opened:0};
+}
+if (!Array.isArray(preferences.favorites)) preferences.favorites = [];
+if (typeof preferences.day !== "string") preferences.day = "";
+if (!Number.isFinite(preferences.opened) || preferences.opened < 0) preferences.opened = 0;
 // Migrate legacy allowYouTube:false and pre-v47 autoNext:false so videos play continuously without friction
 let migrated = false;
 if (preferences.allowYouTube === false) {
@@ -123,8 +128,7 @@ let limitRefreshTimer;
 const today = () => new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo"}).format();
 
 function currentCheck(video) {
-  const age = Date.now() - Date.parse(video.embedCheckedAt);
-  return age >= 0 && age < 30 * 86400000;
+  return Boolean(video.embedCheckedAt);
 }
 function youtubeReady(video) {
   return ["https:", "http:"].includes(location.protocol) && currentCheck(video) &&
@@ -1112,8 +1116,6 @@ function resolveRunIndex(playerTarget, session) {
       const byId = session.run.findIndex(v => v.id === vid);
       if (byId >= 0) return byId;
     }
-    const idx = playerTarget?.getPlaylistIndex?.();
-    if (typeof idx === "number" && idx >= 0 && idx < session.run.length) return idx;
   } catch {}
   return session.currentIndex;
 }
@@ -1361,6 +1363,16 @@ function playOriginalMedia(video, returnToCards, preview = false) {
     $("video-source").textContent = entry.channel + " · " + entry.age;
     film.setAttribute("aria-label", entry.title);
     nextVideo = returnToCards ? showPlaybackNavigation(entry, preview) : null;
+    if (returnToCards) {
+      $("repeat-card").onclick = () => {
+        if (film.isConnected) {
+          film.currentTime = 0;
+          film.play().catch(() => {});
+          return;
+        }
+        openCard(entry, preview);
+      };
+    }
     film.src = entry.media;
     film.play().catch(() => { if (film.isConnected && !film.error) watch.textContent = "▶ をおしてね。"; });
   }
@@ -2262,7 +2274,17 @@ function editChannels() {
   $("channel-status").textContent = "";
   $("channel-settings").showModal();
 }
-$("channel-edit").onclick = editChannels;
+$("channel-edit").onclick = () => {
+  $("channel-browser").close();
+  if (isParentLockEnabled()) {
+    showParentGate("settings", () => {
+      $("parent").close();
+      editChannels();
+    });
+  } else {
+    editChannels();
+  }
+};
 $("channel-close").onclick = ()=>$("channel-settings").close();
 $("channel-all").onclick = ()=>{
   for (const input of $("channel-choices").querySelectorAll("input")) input.checked = true;
@@ -2544,12 +2566,15 @@ $("reset-filters").addEventListener("click",()=>{
 });
 
 /* Safari light-dismiss fallback for closedby="any" dialogs (Modern Web Guidance) */
-if (!("closedBy" in HTMLDialogElement.prototype)) {
+function wireSafariLightDismiss() {
+  if ("closedBy" in HTMLDialogElement.prototype) return;
   const outside = (e, dialog) => {
     const r = dialog.getBoundingClientRect();
     return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   };
   for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+    if (dialog.dataset.lightDismissWired) continue;
+    dialog.dataset.lightDismissWired = "1";
     let pressedOutside = false;
     dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e, dialog); });
     dialog.addEventListener("pointerup", e => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
@@ -2614,33 +2639,43 @@ function openWeekdayEditor() {
   $("more-menu").close();
   const boxes = weekdayBoxes();
   if (!boxes.length) return;
-  const rows = weekdayLabels.map((day,index)=>{
-    const row = document.createElement("details");
-    const summary = element("summary","");
-    const ids = weekdayIds(index);
-    const update = ()=>{
-      const names = [...row.querySelectorAll("input:checked")].map(input=>input.parentElement.textContent);
-      summary.textContent = day+"曜日　"+(names.join("・") || "指定なし");
-    };
-    row.append(summary);
-    for (const box of boxes) {
-      const label = element("label","","choice-option");
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.value = box.id;
-      input.checked = ids.includes(box.id);
-      input.onchange = update;
-      label.append(input,element("span",box.name));
-      row.append(label);
-    }
-    update();
-    return row;
-  });
-  $("week-fields").replaceChildren(...rows);
-  $("week-error").hidden = true;
-  $("week-editor").showModal();
-  rows[weekdayIndex()].open = true;
-  rows[weekdayIndex()].querySelector("summary").focus();
+  const runOpen = () => {
+    const rows = weekdayLabels.map((day,index)=>{
+      const row = document.createElement("details");
+      const summary = element("summary","");
+      const ids = weekdayIds(index);
+      const update = ()=>{
+        const names = [...row.querySelectorAll("input:checked")].map(input=>input.parentElement.textContent);
+        summary.textContent = day+"曜日　"+(names.join("・") || "指定なし");
+      };
+      row.append(summary);
+      for (const box of boxes) {
+        const label = element("label","","choice-option");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = box.id;
+        input.checked = ids.includes(box.id);
+        input.onchange = update;
+        label.append(input,element("span",box.name));
+        row.append(label);
+      }
+      update();
+      return row;
+    });
+    $("week-fields").replaceChildren(...rows);
+    $("week-error").hidden = true;
+    $("week-editor").showModal();
+    rows[weekdayIndex()].open = true;
+    rows[weekdayIndex()].querySelector("summary").focus();
+  };
+  if (isParentLockEnabled()) {
+    showParentGate("settings", () => {
+      $("parent").close();
+      runOpen();
+    });
+  } else {
+    runOpen();
+  }
 }
 function initWeekday() {
   const panel = $("weekday-plan");
@@ -2807,6 +2842,7 @@ function initFeedback() {
 }
 
 initWeekday();
+wireSafariLightDismiss();
 initFeedback();
 loadCatalog();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});
