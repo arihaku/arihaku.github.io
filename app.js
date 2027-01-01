@@ -995,7 +995,12 @@ function countChildPlayback(video, kind) {
   updateWatchCount();
   return entry;
 }
+let activeFilmTrackCleanup = null;
 function trackPlaybackTime(film, entry) {
+  if (activeFilmTrackCleanup) {
+    activeFilmTrackCleanup();
+    activeFilmTrackCleanup = null;
+  }
   if (!entry) return;
   const record = () => {
     let seconds = 0;
@@ -1004,8 +1009,18 @@ function trackPlaybackTime(film, entry) {
     entry.seconds = Math.round(seconds);
     save();
   };
+  const onEnded = () => {
+    record();
+    cleanup();
+  };
+  const cleanup = () => {
+    film.removeEventListener("pause", record);
+    film.removeEventListener("ended", onEnded);
+    if (activeFilmTrackCleanup === cleanup) activeFilmTrackCleanup = null;
+  };
+  activeFilmTrackCleanup = cleanup;
   film.addEventListener("pause", record);
-  film.addEventListener("ended", record, {once: true});
+  film.addEventListener("ended", onEnded);
 }
 function isAutoNextEnabled(returnToCards, preview = false) {
   if (!returnToCards) return false;
@@ -1062,6 +1077,7 @@ let playerTimeout;
 let ytWatchdog;
 let ytSession = null;
 let ytToken = 0;
+let consecutiveYtErrors = 0;
 
 function loadIframeApi() {
   if (window.YT?.Player) return Promise.resolve(window.YT);
@@ -1090,9 +1106,20 @@ function clearPlayback(destroyYT = true) {
   stopNext();
   clearTimeout(playerTimeout);
   clearTimeout(ytWatchdog);
+  if (activeFilmTrackCleanup) {
+    activeFilmTrackCleanup();
+    activeFilmTrackCleanup = null;
+  }
   $("play-nav").hidden = true;
   $("viewer-progress").hidden = true;
-  $("player").querySelector("video")?.pause();
+  const activeVideo = $("player").querySelector("video");
+  if (activeVideo) {
+    activeVideo.pause();
+    if (destroyYT) {
+      activeVideo.removeAttribute("src");
+      try { activeVideo.load(); } catch {}
+    }
+  }
   $("watch").replaceChildren();
   if (destroyYT) {
     ytToken++;
@@ -1251,7 +1278,7 @@ function playYouTube(video, returnToCards, preview = false) {
             if (!document.hidden) event.target.playVideo();
           } catch {}
           setTimeout(() => {
-            if (ytSession?.token === token && !ytSession.countedIndices.size && viewer.open) {
+            if (ytSession?.token === token && !ytSession.countedIndices.size && viewer.open && !document.hidden) {
               const contNote = active.run.length > 1 ? "（2ほんめからは じどうで つづくよ）" : "";
               message(preferences.childMode
                 ? `うごかない ときは、▶ を おしてね${contNote}`
@@ -1271,6 +1298,7 @@ function playYouTube(video, returnToCards, preview = false) {
               syncYouTubeSessionUI(active);
             }
             if (state === api.PlayerState.PLAYING) {
+              consecutiveYtErrors = 0;
               watch.replaceChildren();
               if (!active.countedIndices.has(active.currentIndex)) {
                 active.countedIndices.add(active.currentIndex);
@@ -1334,13 +1362,18 @@ function playYouTube(video, returnToCards, preview = false) {
         onError(event) {
           const active = ytSession;
           if (!active || active.token !== token) return;
-          const fallbackNext = active.returnToCards
-            ? (active.currentIndex < active.run.length - 1 ? active.run[active.currentIndex + 1] : active.afterRun)
-            : null;
+          consecutiveYtErrors += 1;
+          const offlineFallback = !navigator.onLine && active.afterRun?.source === "original" ? active.afterRun : null;
+          const fallbackNext = offlineFallback ?? (
+            navigator.onLine && active.returnToCards && consecutiveYtErrors < 3
+              ? (active.currentIndex < active.run.length - 1 ? active.run[active.currentIndex + 1] : active.afterRun)
+              : null
+          );
           if (fallbackNext && (!preferences.childMode || active.preview || remainingAllowance() > 0)) {
             openCard(fallbackNext, active.preview);
             return;
           }
+          consecutiveYtErrors = 0;
           handleYouTubeFail(active, event.data);
         }
       }
@@ -2078,6 +2111,7 @@ function showHome(message = "") {
   window.scrollTo(0,0);
 }
 function enterHome() {
+  if ($("viewer").open) $("viewer").close();
   preferences.childMode = false;
   save();
   showHome();
@@ -2248,7 +2282,7 @@ $("viewer").addEventListener("close",() => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     stopNext();
-    embeddedPlayer?.pauseVideo();
+    try { if (embeddedPlayerReady) embeddedPlayer?.pauseVideo?.(); } catch {}
     $("player").querySelector("video")?.pause();
     return;
   }
@@ -2807,6 +2841,7 @@ function initFeedback() {
   const SEEN_KEY = "oyako-feedback-nudge-v1";
   let selectedCat = "ほしい動画・チャンネル";
   let selectedAge = "未回答";
+  let feedbackCloseTimer = null;
 
   const bindChips = (wrapId, attr, onSelect) => {
     const wrap = $(wrapId);
@@ -2825,6 +2860,7 @@ function initFeedback() {
 
   const openFeedback = () => {
     if (preferences.childMode) return;
+    clearTimeout(feedbackCloseTimer);
     if ($("more-menu")?.open) $("more-menu").close();
     $("feedback-status").textContent = "";
     $("feedback-submit").disabled = false;
@@ -2835,7 +2871,11 @@ function initFeedback() {
     const el = $(id);
     if (el) el.addEventListener("click", openFeedback);
   }
-  $("feedback-close")?.addEventListener("click", () => dlg.close());
+  $("feedback-close")?.addEventListener("click", () => {
+    clearTimeout(feedbackCloseTimer);
+    dlg.close();
+  });
+  dlg.addEventListener("close", () => clearTimeout(feedbackCloseTimer));
 
   const nudge = $("feedback-nudge");
   const hideNudge = () => {
@@ -2883,7 +2923,8 @@ function initFeedback() {
       if (typeof gtag === "function") {
         gtag("event", "feedback_submit", { feedback_category: selectedCat, child_age: selectedAge });
       }
-      setTimeout(() => { if (dlg.open) dlg.close(); }, 1800);
+      clearTimeout(feedbackCloseTimer);
+      feedbackCloseTimer = setTimeout(() => { if (dlg.open) dlg.close(); }, 1800);
     } catch {
       $("feedback-status").textContent = "送信できませんでした。下のGoogleフォームリンクからお試しください。";
       submitBtn.disabled = false;

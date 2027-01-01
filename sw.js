@@ -1,5 +1,5 @@
-const name = "oyako-v66";
-const files = ["./","./index.html","./style.css?v=64","./app.js?v=66","./videos.json?v=54","./app.webmanifest","./favicon.ico","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
+const name = "oyako-v67";
+const files = ["./","./index.html","./style.css?v=64","./app.js?v=67","./videos.json?v=54","./app.webmanifest","./favicon.ico","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
 files.push("./ouchieigo.html","./hamigaki.html","./outing.html","./no-related.html","./counting.html","./shapes.html","./colors.html","./finish.html","./privacy.html","./reading.css","./reading.css?v=46");
 files.push("./apple-touch-icon.png","./icon-192.png","./icon-512.png");
 files.push("./plays-1.jpg","./plays-2.jpg","./plays-3.jpg");
@@ -7,7 +7,14 @@ self.addEventListener("install", event => event.waitUntil(caches.open(name).then
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("oyako-") && key !== name).map(key => caches.delete(key))))));
 self.addEventListener("fetch", event => {
   const request = event.request;
-  if (request.method !== "GET" || !files.some(file => new URL(file,self.registration.scope).href === request.url)) return;
+  if (request.method !== "GET") return;
+  const reqUrl = new URL(request.url);
+  const scopeUrl = new URL(self.registration.scope);
+  if (request.mode === "navigate" && reqUrl.origin === scopeUrl.origin && (reqUrl.pathname === scopeUrl.pathname || reqUrl.pathname === scopeUrl.pathname + "index.html")) {
+    event.respondWith(fetch(request).catch(() => cachedResponse(new Request(scopeUrl.href))));
+    return;
+  }
+  if (!files.some(file => new URL(file,self.registration.scope).href === request.url)) return;
   event.respondWith(fetch(request).catch(() => cachedResponse(request)));
 });
 
