@@ -39,8 +39,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="おやこチューブ">
-  <link rel="stylesheet" href="style.css?v=60">
-  <script src="app.js?v=60" defer></script>
+  <link rel="stylesheet" href="style.css?v=62">
+  <script src="app.js?v=62" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJVVT2W0CX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -150,6 +150,23 @@
       <a href="colors.html">英語で色探し</a>
     </nav>
 
+    <section class="feedback-invite" aria-labelledby="feedback-invite-title">
+      <div>
+        <p class="feedback-kicker">ママ・パパの声で改善中</p>
+        <h2 id="feedback-invite-title">「この動画ほしい」「ここが使いにくい」ありませんか？</h2>
+        <p class="helper">匿名・登録なし・10秒で送れます。いただいた声は運営で毎日読み、機能追加や動画追加の参考にしています。</p>
+      </div>
+      <button id="open-feedback-card" type="button" class="feedback-open-btn">💬 ひとこと送る</button>
+    </section>
+
+    <aside id="feedback-nudge" class="feedback-nudge" aria-label="ご意見のご案内" hidden>
+      <p>使い心地はいかがですか？「追加してほしい動画・機能」があればぜひ教えてください☺️</p>
+      <div class="feedback-nudge-actions">
+        <button id="nudge-feedback-open" type="button" class="primary">💬 10秒で送る</button>
+        <button id="nudge-feedback-dismiss" type="button" aria-label="閉じる">今はいい</button>
+      </div>
+    </aside>
+
     <section class="library" aria-labelledby="library-title">
       <div id="active-folder-banner" class="active-folder-banner" hidden>
         <div class="active-folder-info">
@@ -216,6 +233,7 @@
     <div class="footer-links">
       <a class="line-share-link" href="https://lin.ee/QIPQ58H" target="_blank" rel="noopener noreferrer">公式LINEで新着フォルダを受け取る</a>
       <a class="line-share-link" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Foyakotube.com%2F&text=%E5%AD%90%E3%81%A9%E3%82%82%E3%81%ABYouTube%E8%A6%8B%E3%81%9B%E3%82%8B%E6%99%82%E3%80%81%E8%A6%AA%E3%81%8C%E9%81%B8%E3%82%93%E3%81%A0%E5%8B%95%E7%94%BB%E3%81%A0%E3%81%91%E7%B5%B5%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AB%E3%81%A7%E3%81%8D%E3%82%8B%E7%84%A1%E6%96%99%E3%82%B5%E3%82%A4%E3%83%88%E4%BE%BF%E5%88%A9%E3%81%A0%E3%81%A3%E3%81%9F%E3%82%88%EF%BC%81" target="_blank" rel="noopener noreferrer">LINEでママ友・パパに教える</a>
+      <button id="footer-feedback-open" type="button">💬 動画リクエスト・ご意見</button>
       <button id="guide-open" type="button">使い方を見る</button>
       <button id="install-open" type="button" hidden>ホーム画面に追加</button>
       <a href="privacy.html">プライバシーポリシー</a>
@@ -258,6 +276,10 @@
       <button type="button" id="menu-install" class="menu-item" hidden>
         <strong>ホーム画面に追加（アプリ風に使う）</strong>
         <span>iPhone・Androidのホーム画面にアイコンを置く方法</span>
+      </button>
+      <button type="button" id="menu-feedback" class="menu-item">
+        <strong>💬 動画リクエスト・ご意見を送る</strong>
+        <span>「ほしいチャンネル」「使いにくい点」など匿名・10秒で送信</span>
       </button>
       <a class="menu-item menu-line" href="https://lin.ee/QIPQ58H" target="_blank" rel="noopener noreferrer">
         <strong>公式LINEで新着フォルダを受け取る</strong>
@@ -610,6 +632,37 @@
       <button id="pending-review" class="primary" type="button">フォルダに保存する</button>
       <button id="pending-cancel" type="button">戻る</button>
     </div>
+  </dialog>
+
+  <dialog id="feedback-dialog" closedby="any" aria-labelledby="feedback-title">
+    <div class="dialog-head">
+      <h2 id="feedback-title" tabindex="-1" autofocus>リクエスト・ご意見箱</h2>
+      <button type="button" id="feedback-close" class="close">閉じる</button>
+    </div>
+    <p class="helper">匿名・登録なしで10秒で送れます。いただいた声は毎日読んで改善に活かしています☺️</p>
+    <form id="feedback-form">
+      <span class="field-label">カテゴリ（タップで選択）</span>
+      <div class="name-chips feedback-chips" id="feedback-category-chips" role="group" aria-label="カテゴリ">
+        <button type="button" data-fcat="ほしい動画・チャンネル" aria-pressed="true">ほしい動画・チャンネル</button>
+        <button type="button" data-fcat="機能のアイデア" aria-pressed="false">機能のアイデア</button>
+        <button type="button" data-fcat="不具合・再生できない" aria-pressed="false">不具合・再生できない</button>
+        <button type="button" data-fcat="応援・その他" aria-pressed="false">応援・その他</button>
+      </div>
+      <label class="field-label" for="feedback-message">ひとことメッセージ</label>
+      <textarea id="feedback-message" rows="4" maxlength="600" placeholder="例：「○○チャンネルも入れてほしい」「タイマー機能がほしい」「使いやすかった！」など、短いひとことでOKです" required></textarea>
+      <span class="field-label">お子さんの年齢（任意）</span>
+      <div class="name-chips feedback-chips" id="feedback-age-chips" role="group" aria-label="お子さんの年齢">
+        <button type="button" data-fage="0〜1歳" aria-pressed="false">0〜1歳</button>
+        <button type="button" data-fage="2〜3歳" aria-pressed="false">2〜3歳</button>
+        <button type="button" data-fage="4〜6歳" aria-pressed="false">4〜6歳</button>
+        <button type="button" data-fage="未回答" aria-pressed="true">未回答</button>
+      </div>
+      <div class="actions dialog-footer-actions">
+        <button type="submit" id="feedback-submit" class="primary">匿名で送る</button>
+      </div>
+      <p id="feedback-status" class="feedback-status" role="status"></p>
+      <p class="feedback-fallback"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdb6J5wXrwu22pIo_uYZ0uJhEwqPlvD1c9c0GNkeQMtNOxr7A/viewform" target="_blank" rel="noopener noreferrer">うまく送れない場合はGoogleフォームで開く</a></p>
+    </form>
   </dialog>
 
   <dialog id="discard-basket" closedby="none" aria-labelledby="discard-title" aria-describedby="discard-description">

@@ -2694,6 +2694,100 @@ function renderWeekday() {
   for (const start of document.querySelectorAll("[data-week-box]")) start.disabled = $("resume-box").disabled;
 }
 
+function initFeedback() {
+  const dlg = $("feedback-dialog");
+  const form = $("feedback-form");
+  if (!dlg || !form) return;
+
+  const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdb6J5wXrwu22pIo_uYZ0uJhEwqPlvD1c9c0GNkeQMtNOxr7A/formResponse";
+  const SEEN_KEY = "oyako-feedback-nudge-v1";
+  let selectedCat = "ほしい動画・チャンネル";
+  let selectedAge = "未回答";
+
+  const bindChips = (wrapId, attr, onSelect) => {
+    const wrap = $(wrapId);
+    if (!wrap) return;
+    wrap.addEventListener("click", (e) => {
+      const btn = e.target.closest(`button[${attr}]`);
+      if (!btn) return;
+      for (const b of wrap.querySelectorAll(`button[${attr}]`)) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      }
+      onSelect(btn.getAttribute(attr) || "");
+    });
+  };
+  bindChips("feedback-category-chips", "data-fcat", (v) => { selectedCat = v; });
+  bindChips("feedback-age-chips", "data-fage", (v) => { selectedAge = v; });
+
+  const openFeedback = () => {
+    if (preferences.childMode) return;
+    if ($("more-menu")?.open) $("more-menu").close();
+    $("feedback-status").textContent = "";
+    $("feedback-submit").disabled = false;
+    dlg.showModal();
+  };
+
+  for (const id of ["open-feedback-card", "footer-feedback-open", "menu-feedback", "nudge-feedback-open"]) {
+    const el = $(id);
+    if (el) el.addEventListener("click", openFeedback);
+  }
+  $("feedback-close")?.addEventListener("click", () => dlg.close());
+
+  const nudge = $("feedback-nudge");
+  const hideNudge = () => {
+    if (nudge) nudge.hidden = true;
+    try { localStorage.setItem(SEEN_KEY, "1"); } catch {}
+  };
+  $("nudge-feedback-dismiss")?.addEventListener("click", hideNudge);
+
+  const maybeShowNudge = () => {
+    if (!nudge || preferences.childMode) return;
+    try {
+      if (localStorage.getItem(SEEN_KEY)) return;
+      const folderCount = (preferences.baskets || []).length;
+      if (folderCount >= 1) nudge.hidden = false;
+    } catch {}
+  };
+  setTimeout(maybeShowNudge, 2500);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msgEl = $("feedback-message");
+    const message = (msgEl.value || "").trim();
+    if (!message) {
+      $("feedback-status").textContent = "ひとこと入力してください。";
+      msgEl.focus();
+      return;
+    }
+    const submitBtn = $("feedback-submit");
+    submitBtn.disabled = true;
+    $("feedback-status").textContent = "送信しています…";
+    const body = new URLSearchParams();
+    body.set("entry.1048095590", selectedCat);
+    body.set("entry.923677241", message);
+    body.set("entry.830648001", `${selectedAge} | ${location.pathname}`);
+    try {
+      await fetch(FORM_ACTION, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: body.toString(),
+      });
+      msgEl.value = "";
+      $("feedback-status").textContent = "ありがとうございます☺️ いただいた声は毎日読んで改善に活かします！";
+      hideNudge();
+      if (typeof gtag === "function") {
+        gtag("event", "feedback_submit", { feedback_category: selectedCat, child_age: selectedAge });
+      }
+      setTimeout(() => { if (dlg.open) dlg.close(); }, 1800);
+    } catch {
+      $("feedback-status").textContent = "送信できませんでした。下のGoogleフォームリンクからお試しください。";
+      submitBtn.disabled = false;
+    }
+  });
+}
+
 initWeekday();
+initFeedback();
 loadCatalog();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});
