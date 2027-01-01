@@ -841,9 +841,25 @@ function renderVideoCard(v,preview = false,home = false) {
   return card;
 }
 
+function syncViewerCardInfo(video) {
+  fillThumbElement($("dialog-picture"), video, "dialog-picture");
+  $("video-title").textContent = preferences.childMode ? video.pictureLabel : video.title;
+  $("video-source").textContent = video.channel + " · " + video.age;
+  $("activity-title").textContent = video.play.name;
+  $("activity").textContent = video.activity;
+  $("materials").textContent = "用意するもの：" + video.play.materials + " ／ あそびの目安：" + video.play.minutes + "分";
+  $("steps").replaceChildren(...video.play.steps.map(step => element("li", step)));
+  $("prompt").textContent = "声かけの例：" + video.play.prompt;
+}
 function openCard(video,preview = false) {
   if (!permitted(video)) return;
   if (preview && !currentPreviewVideos().includes(video)) return;
+  if (preferences.childMode && !preview && dailyLimit() && preferences.day === today() && preferences.opened >= dailyLimit()) {
+    if ($("viewer").open) $("viewer").close();
+    updateWatchCount();
+    $("limit-finished-title")?.focus();
+    return;
+  }
   $("viewer").querySelector(".close").textContent = preferences.childMode ? "カードにもどる"
     : preview ? "もどる" : document.body.classList.contains("setup") ? "ホームに戻る" : "一覧に戻る";
   const add = $("viewer-add");
@@ -862,15 +878,11 @@ function openCard(video,preview = false) {
     toggleVideoPick(video.id);
     refreshAddBtn();
   };
-  fillThumbElement($("dialog-picture"), video, "dialog-picture");
-  $("video-title").textContent = preferences.childMode ? video.pictureLabel : video.title;
-  $("video-source").textContent = video.channel + " · " + video.age;
-  $("activity-title").textContent = video.play.name;
-  $("activity").textContent = video.activity;
-  $("materials").textContent = "用意するもの：" + video.play.materials + " ／ あそびの目安：" + video.play.minutes + "分";
-  $("steps").replaceChildren(...video.play.steps.map(step => element("li",step)));
-  $("prompt").textContent = "声かけの例：" + video.play.prompt;
-  $("print").onclick = () => window.print();
+  syncViewerCardInfo(video);
+  $("print").onclick = () => {
+    document.body.classList.remove("printing-cards");
+    window.print();
+  };
   const completed = $("complete");
   function renderCompletion() {
     const done = preferences.played?.[video.id] === today();
@@ -1122,8 +1134,7 @@ function resolveRunIndex(playerTarget, session) {
 function syncYouTubeSessionUI(session) {
   const currentVideo = session.run[session.currentIndex] ?? session.video;
   session.video = currentVideo;
-  $("video-title").textContent = preferences.childMode ? currentVideo.pictureLabel : currentVideo.title;
-  $("video-source").textContent = currentVideo.channel + " · " + currentVideo.age;
+  syncViewerCardInfo(currentVideo);
   if (!session.returnToCards) {
     $("viewer-progress").hidden = true;
     $("play-nav").hidden = true;
@@ -1291,6 +1302,11 @@ function playYouTube(video, returnToCards, preview = false) {
                   try {
                     const st = event.target.getPlayerState?.();
                     if (st === api.PlayerState.ENDED || st === api.PlayerState.CUED || st === api.PlayerState.UNSTARTED) {
+                      if (preferences.childMode && !ytSession.preview && remainingAllowance() <= 0) {
+                        ytSession.ended = true;
+                        $("viewer").close();
+                        return;
+                      }
                       openCard(ytSession.run[idx + 1], ytSession.preview);
                     }
                   } catch {}
@@ -1310,9 +1326,11 @@ function playYouTube(video, returnToCards, preview = false) {
         onError(event) {
           const active = ytSession;
           if (!active || active.token !== token) return;
-          if (active.returnToCards && active.currentIndex < active.run.length - 1) {
-            const nextIdx = active.currentIndex + 1;
-            openCard(active.run[nextIdx], active.preview);
+          const fallbackNext = active.returnToCards
+            ? (active.currentIndex < active.run.length - 1 ? active.run[active.currentIndex + 1] : active.afterRun)
+            : null;
+          if (fallbackNext && (!preferences.childMode || active.preview || remainingAllowance() > 0)) {
+            openCard(fallbackNext, active.preview);
             return;
           }
           handleYouTubeFail(active, event.data);
@@ -1357,10 +1375,10 @@ function playOriginalMedia(video, returnToCards, preview = false) {
   let counted = false;
 
   function loadIntoFilm(entry) {
+    if (!canStartPlayback()) return;
     currentVideo = entry;
     counted = false;
-    $("video-title").textContent = preferences.childMode ? entry.pictureLabel : entry.title;
-    $("video-source").textContent = entry.channel + " · " + entry.age;
+    syncViewerCardInfo(entry);
     film.setAttribute("aria-label", entry.title);
     nextVideo = returnToCards ? showPlaybackNavigation(entry, preview) : null;
     if (returnToCards) {
@@ -1374,7 +1392,11 @@ function playOriginalMedia(video, returnToCards, preview = false) {
       };
     }
     film.src = entry.media;
-    film.play().catch(() => { if (film.isConnected && !film.error) watch.textContent = "▶ をおしてね。"; });
+    film.play().catch(() => {
+      if (film.isConnected && !film.error) {
+        watch.replaceChildren(element("p", "▶ をおしてね。", "helper"));
+      }
+    });
   }
 
   film.addEventListener("playing", () => {
@@ -1911,6 +1933,7 @@ $("basket-delete").addEventListener("click",()=>{
     return;
   }
   draftIndex = Math.max(0, draftIndex - 1);
+  staged = [];
   openedBasketState = basketState();
   renderBasket();
   $("basket-message").textContent = `「${current.name}」を削除しました。`;
@@ -2260,6 +2283,7 @@ $("channel-search").addEventListener("input",renderChannels);
 $("channel-browser-close").onclick = ()=>$("channel-browser").close();
 
 function editChannels() {
+  if (!videos.length) return;
   const list = $("channel-choices");
   const names = Object.keys(collections).filter(name=>videos.some(video=>video.channel===name));
   list.replaceChildren(...names.map(name=>{
@@ -2384,76 +2408,94 @@ function showSharedCards() {
   const rawName = (params.get("name") || "").trim().slice(0, 30);
   const sharedName = rawName || "共有されたフォルダ";
   cleanShareUrlParams();
-  if (preferences.childMode) return false;
-  if (quickPicks.size || document.querySelector("dialog[open]")) {
-    $("home-status").textContent = "選択中の動画を確認してから、共有リンクをもう一度開いてください。";
-    return true;
-  }
   const uniqueIds = [...new Set(cardsParam.split(",").map(s => s.trim()).filter(Boolean))];
   const cards = uniqueIds.map(id => videos.find(video => video.id === id && canHandOver(video))).filter(Boolean);
-  $("import-title").textContent = cards.length
-    ? `「${sharedName}」（${cards.length}本）が届きました！`
-    : "フォルダを読み込めませんでした";
-  $("import-info").textContent = cards.length
-    ? "1タップでマイフォルダに保存できます。いまあるフォルダはそのまま残ります。" +
-      (cards.length < uniqueIds.length ? "（利用できない動画は省きました）" : "")
-    : "このリンクから使える動画を見つけられませんでした。";
-  $("import-preview").replaceChildren(...cards.map(video => {
-    const item = element("div", "", "import-item");
-    item.append(
-      createThumb(video),
-      element("strong", video.title),
-      element("small", shortChannelLabel(video.channel))
-    );
-    return item;
-  }));
 
-  const saveImportedFolder = (handToChild) => {
-    const cleanIds = cards.map(v => v.id);
-    if (!cleanIds.length) return;
-    const nextBoxes = preferences.baskets?.length
-      ? structuredClone(preferences.baskets)
-      : (preferences.allowed?.length ? [{id: "first", name: "マイフォルダ", cards: [...preferences.allowed], family: []}] : []);
-    const sharedOrder = cleanIds.join(",");
-    let targetBox = nextBoxes.find(b => b.name === sharedName && (b.cards ?? []).join(",") === sharedOrder);
-    if (!targetBox) {
-      targetBox = {id: crypto.randomUUID(), name: sharedName, cards: cleanIds, family: []};
-      nextBoxes.push(targetBox);
+  const openImportModal = () => {
+    if (quickPicks.size || document.querySelector("dialog[open]")) {
+      $("home-status").textContent = "選択中の動画を確認してから、共有リンクをもう一度開いてください。";
+      return true;
     }
-    const effectiveLimit = dailyLimit(preferences.limit);
-    const limitReached = Boolean(handToChild && effectiveLimit && preferences.day === today() && preferences.opened >= effectiveLimit);
-    const next = {
-      ...preferences,
-      allowYouTube: true,
-      allowed: cleanIds,
-      baskets: nextBoxes,
-      activeBasket: targetBox.id,
-      childMode: Boolean(handToChild && !limitReached)
-    };
-    if (!save(next)) {
-      $("home-status").textContent = "フォルダを保存できませんでした。ブラウザーの設定をご確認ください。";
+    $("import-title").textContent = cards.length
+      ? `「${sharedName}」（${cards.length}本）が届きました！`
+      : "フォルダを読み込めませんでした";
+    $("import-info").textContent = cards.length
+      ? "1タップでマイフォルダに保存できます。いまあるフォルダはそのまま残ります。" +
+        (cards.length < uniqueIds.length ? "（利用できない動画は省きました）" : "")
+      : "このリンクから使える動画を見つけられませんでした。";
+    $("import-preview").replaceChildren(...cards.map(video => {
+      const item = element("div", "", "import-item");
+      item.append(
+        createThumb(video),
+        element("strong", video.title),
+        element("small", shortChannelLabel(video.channel))
+      );
+      return item;
+    }));
+
+    const saveImportedFolder = (handToChild) => {
+      const cleanIds = cards.map(v => v.id);
+      if (!cleanIds.length) return;
+      const nextBoxes = preferences.baskets?.length
+        ? structuredClone(preferences.baskets)
+        : (preferences.allowed?.length ? [{id: "first", name: "マイフォルダ", cards: [...preferences.allowed], family: []}] : []);
+      const sharedOrder = cleanIds.join(",");
+      let targetBox = nextBoxes.find(b => b.name === sharedName && (b.cards ?? []).join(",") === sharedOrder);
+      if (!targetBox) {
+        targetBox = {id: crypto.randomUUID(), name: sharedName, cards: cleanIds, family: []};
+        nextBoxes.push(targetBox);
+      }
+      const effectiveLimit = dailyLimit(preferences.limit);
+      const limitReached = Boolean(handToChild && effectiveLimit && preferences.day === today() && preferences.opened >= effectiveLimit);
+      const next = {
+        ...preferences,
+        allowYouTube: true,
+        allowed: cleanIds,
+        baskets: nextBoxes,
+        activeBasket: targetBox.id,
+        childMode: Boolean(handToChild && !limitReached)
+      };
+      if (!save(next)) {
+        $("home-status").textContent = "フォルダを保存できませんでした。ブラウザーの設定をご確認ください。";
+        $("import-dialog").close();
+        return;
+      }
+      preferences = next;
       $("import-dialog").close();
-      return;
-    }
-    preferences = next;
-    $("import-dialog").close();
-    if (handToChild && !limitReached) {
-      showChildMode();
-    } else if (limitReached) {
-      showHome(`「${sharedName}」を保存しました。今日の視聴上限に達しているため、ホーム画面を開きました。`);
-    } else {
-      showHome(`「${sharedName}」（${cleanIds.length}本）をマイフォルダに保存しました。`);
-      $("my-folders-section")?.scrollIntoView({behavior: "smooth", block: "start"});
-    }
+      if (handToChild && !limitReached) {
+        showChildMode();
+      } else if (limitReached) {
+        showHome(`「${sharedName}」を保存しました。今日の視聴上限に達しているため、ホーム画面を開きました。`);
+      } else {
+        showHome(`「${sharedName}」（${cleanIds.length}本）をマイフォルダに保存しました。`);
+        $("my-folders-section")?.scrollIntoView({behavior: "smooth", block: "start"});
+      }
+    };
+
+    $("import-handoff").hidden = !cards.length;
+    $("import-save-only").hidden = !cards.length;
+    $("import-handoff").onclick = () => saveImportedFolder(true);
+    $("import-save-only").onclick = () => saveImportedFolder(false);
+    $("import-dialog").showModal();
+    $("import-dialog").scrollTop = 0;
+    return true;
   };
 
-  $("import-handoff").hidden = !cards.length;
-  $("import-save-only").hidden = !cards.length;
-  $("import-handoff").onclick = () => saveImportedFolder(true);
-  $("import-save-only").onclick = () => saveImportedFolder(false);
-  $("import-dialog").showModal();
-  $("import-dialog").scrollTop = 0;
-  return true;
+  if (preferences.childMode) {
+    if (!cards.length) return false;
+    if (isParentLockEnabled()) {
+      showParentGate("settings", () => {
+        $("parent").close();
+        enterHome();
+        openImportModal();
+      });
+    } else {
+      enterHome();
+      openImportModal();
+    }
+    return true;
+  }
+  return openImportModal();
 }
 window.addEventListener("hashchange",()=>{
   if (videos.length) showSharedCards();
