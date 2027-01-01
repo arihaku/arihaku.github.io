@@ -1,4 +1,6 @@
 const $ = id => document.getElementById(id);
+const openModal = el => { if (el && !el.open) el.showModal(); };
+const makeId = () => globalThis.crypto?.randomUUID?.() ?? ("box-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8));
 const topics = {
   baby: {label:"赤ちゃん・歌", child:"あかちゃんの うた", picture:"peek"},
   movement: {label:"手・体あそび", child:"てと からだ", picture:"hands"},
@@ -600,7 +602,7 @@ wireChipGroup("save-folder-chips", "save-new-folder-name");
 function openCreateFolderDialog() {
   if (preferences.childMode || !videos.length) return;
   $("new-folder-name").value = "";
-  $("create-folder-dialog").showModal();
+  openModal($("create-folder-dialog"));
   $("new-folder-name").focus();
 }
 $("create-folder-btn").onclick = openCreateFolderDialog;
@@ -611,7 +613,7 @@ $("create-folder-form").addEventListener("submit", event => {
   const name = $("new-folder-name").value.trim();
   if (!name) return;
   const existing = preferences.baskets?.length ? structuredClone(preferences.baskets) : [];
-  const newFolder = {id: crypto.randomUUID(), name, cards: [], family: []};
+  const newFolder = {id: makeId(), name, cards: [], family: []};
   existing.push(newFolder);
   const next = {...preferences, baskets: existing, activeBasket: newFolder.id};
   if (!save(next)) {
@@ -641,7 +643,10 @@ function openSaveFolderDialog(ids) {
       target.cards = [...new Set([...target.cards, ...pendingSaveIds])];
       const added = target.cards.length - before;
       const next = {...preferences, baskets: boxes, activeBasket: target.id, allowed: boxVideos(target).map(v => v.id)};
-      if (!save(next)) return;
+      if (!save(next)) {
+        $("save-folder-summary").textContent = "保存できませんでした。ブラウザーのサイトデータ設定をご確認ください。";
+        return;
+      }
       preferences = next;
       quickPicks.clear();
       $("save-folder-dialog").close();
@@ -654,12 +659,12 @@ function openSaveFolderDialog(ids) {
     return item;
   }));
   $("save-new-folder-name").value = autoBoxName(ids);
-  $("save-folder-dialog").showModal();
+  openModal($("save-folder-dialog"));
 }
 function savePicksToNewFolder(handToChild) {
   const name = $("save-new-folder-name").value.trim() || autoBoxName(pendingSaveIds);
   const existing = preferences.baskets?.length ? structuredClone(preferences.baskets) : [];
-  const newFolder = {id: crypto.randomUUID(), name, cards: [...new Set(pendingSaveIds)], family: []};
+  const newFolder = {id: makeId(), name, cards: [...new Set(pendingSaveIds)], family: []};
   existing.push(newFolder);
   const allowed = boxVideos(newFolder).map(v => v.id);
   const next = {
@@ -669,7 +674,10 @@ function savePicksToNewFolder(handToChild) {
     allowed,
     childMode: Boolean(handToChild && allowed.length)
   };
-  if (!save(next)) return;
+  if (!save(next)) {
+    $("save-folder-summary").textContent = "保存できませんでした。ブラウザーのサイトデータ設定をご確認ください。";
+    return;
+  }
   preferences = next;
   quickPicks.clear();
   $("save-folder-dialog").close();
@@ -700,6 +708,7 @@ function render() {
   $("home-picks").replaceChildren(...(preferences.childMode ? [] : originals.map(v=>renderVideoCard(v,false,true))));
   $("home-availability").textContent = "サムネイルを押すと再生。「＋ 選ぶ」でフォルダにまとめられます。";
   $("guide-start").disabled = catalogFailed;
+  $("guide-sample").disabled = catalogFailed;
   $("open-channels").disabled = catalogFailed;
   $("browse-all-btn").disabled = catalogFailed;
   $("create-folder-btn").disabled = catalogFailed;
@@ -946,7 +955,7 @@ function renderHistory() {
 $("history-open").onclick = ()=>{
   $("more-menu").close();
   renderHistory();
-  $("history").showModal();
+  openModal($("history"));
 };
 $("history-close").onclick = ()=>$("history").close();
 $("history-clear").onclick = ()=>{
@@ -1640,7 +1649,7 @@ function commitQuickBox({name, ids, folderId, limit, autoNext, handToChild, merg
     if (identical) {
       targetBox = identical;
     } else {
-      targetBox = {id:crypto.randomUUID(), name, cards:cleanIds, family:[]};
+      targetBox = {id:makeId(), name, cards:cleanIds, family:[]};
       existingBoxes.push(targetBox);
     }
   }
@@ -1934,10 +1943,10 @@ $("basket-select").addEventListener("change",()=>movePicks(Number($("basket-sele
 $("basket-name").addEventListener("input",()=>{
   const name = $("basket-name").value.trim() || "マイフォルダ";
   basketDrafts[draftIndex].name = name;
-  $("basket-select").options[draftIndex].textContent = name;
+  if ($("basket-select").options[draftIndex]) $("basket-select").options[draftIndex].textContent = name;
 });
 function createBasket() {
-  const box = {id:crypto.randomUUID(),name:"フォルダ "+(basketDrafts.length+1),cards:[],family:[]};
+  const box = {id:makeId(),name:"フォルダ "+(basketDrafts.length+1),cards:[],family:[]};
   basketDrafts.push(box);
   movePicks(basketDrafts.length-1);
 }
@@ -1968,6 +1977,7 @@ $("basket-delete").addEventListener("click",()=>{
     return;
   }
   preferences = next;
+  if (activeAddingFolderId === deletedId) activeAddingFolderId = null;
   render();
   if (!basketDrafts.length) {
     $("parent").close();
@@ -2046,7 +2056,8 @@ $("parent").addEventListener("close",()=>{
 });
 $("gate").addEventListener("submit",event=>{
   event.preventDefault();
-  if (Number($("answer").value.normalize("NFKC"))!==answer) {
+  const rawAnswer = $("answer").value.normalize("NFKC").trim();
+  if (!rawAnswer || Number(rawAnswer)!==answer) {
     $("gate-error").textContent = "計算の答えをもう一度ご確認ください。";
     $("answer").select();
     return;
@@ -2141,7 +2152,7 @@ function startSavedBox(box) {
   if (preferences.childMode || !box) return;
   if (quickPicks.size) {
     $("pending-info").textContent = `まだフォルダに保存していない動画が${quickPicks.size}本あります。先に保存しますか？`;
-    $("pending-picks").showModal();
+    openModal($("pending-picks"));
     return;
   }
   const allowed = boxVideos(box).map(video=>video.id);
@@ -2255,7 +2266,7 @@ $("handoff").addEventListener("click",()=>saveBasket(true));
 $("show-handoff-preview").addEventListener("click",previewBasketFromEditor);
 function requestParentClose() {
   if (!$("controls").hidden && basketState() !== openedBasketState) {
-    $("discard-basket").showModal();
+    openModal($("discard-basket"));
     return;
   }
   $("parent").close();
@@ -2294,7 +2305,7 @@ document.addEventListener("visibilitychange", () => {
 $("menu-open").addEventListener("click",()=>{
   if (preferences.childMode) return;
   $("menu-weekday").hidden = !weekdayBoxes().length;
-  $("more-menu").showModal();
+  openModal($("more-menu"));
 });
 $("menu-close").addEventListener("click",()=>$("more-menu").close());
 $("settings").addEventListener("click",openParent);
@@ -2318,7 +2329,7 @@ function openChannels() {
   if (preferences.childMode || !videos.length) return;
   $("channel-search").value = "";
   renderChannels();
-  $("channel-browser").showModal();
+  openModal($("channel-browser"));
   $("channel-browser").scrollTop = 0;
 }
 for (const id of ["open-channels","change-channel","all-channels"]) $(id).onclick = openChannels;
@@ -2339,7 +2350,7 @@ function editChannels() {
     return label;
   }));
   $("channel-status").textContent = "";
-  $("channel-settings").showModal();
+  openModal($("channel-settings"));
 }
 $("channel-edit").onclick = () => {
   $("channel-browser").close();
@@ -2381,7 +2392,7 @@ $("open-print").onclick = ()=>{
     }
     pages.append(sheet);
   }
-  $("print-preview").showModal();
+  openModal($("print-preview"));
 };
 $("print-close").onclick = ()=>$("print-preview").close();
 $("print-words").onchange = ()=>$("print-pages").classList.toggle("hide-prompts",!$("print-words").checked);
@@ -2395,7 +2406,7 @@ $("share-box").onclick = ()=>{
   $("share-line").href = buildLineShareUrl(draft.name, ids);
   $("share-info").textContent = "";
   $("share-send").hidden = !navigator.share;
-  $("share-dialog").showModal();
+  openModal($("share-dialog"));
 };
 $("share-close").onclick = ()=>$("share-dialog").close();
 $("share-copy").onclick = async()=>{
@@ -2485,7 +2496,7 @@ function showSharedCards() {
       const sharedOrder = cleanIds.join(",");
       let targetBox = nextBoxes.find(b => b.name === sharedName && (b.cards ?? []).join(",") === sharedOrder);
       if (!targetBox) {
-        targetBox = {id: crypto.randomUUID(), name: sharedName, cards: cleanIds, family: []};
+        targetBox = {id: makeId(), name: sharedName, cards: cleanIds, family: []};
         nextBoxes.push(targetBox);
       }
       const effectiveLimit = dailyLimit(preferences.limit);
@@ -2519,7 +2530,7 @@ function showSharedCards() {
     $("import-save-only").hidden = !cards.length;
     $("import-handoff").onclick = () => saveImportedFolder(true);
     $("import-save-only").onclick = () => saveImportedFolder(false);
-    $("import-dialog").showModal();
+    openModal($("import-dialog"));
     $("import-dialog").scrollTop = 0;
     return true;
   };
@@ -2578,7 +2589,7 @@ function showInstallGuide() {
   $("install-note").textContent = preferences.baskets?.length || preferences.allowed?.length
     ? "Safariで作ったフォルダが表示されない場合があります。追加後はホーム画面のアイコンから開いてください。"
     : "ホーム画面のアイコンから開くと、アプリのようにすぐ使えます。";
-  $("install-guide").showModal();
+  openModal($("install-guide"));
   $("install-guide").scrollTop = 0;
 }
 async function triggerInstall() {
@@ -2609,7 +2620,7 @@ function showGuide() {
   $("guide-details").open = false;
   $("guide-sharing").hidden = !["https:", "http:"].includes(location.protocol);
   $("guide-sample").hidden = Boolean(preferences.allowed?.length || preferences.baskets?.length || quickPicks.size);
-  $("guide").showModal();
+  openModal($("guide"));
   $("guide").scrollTop = 0;
 }
 $("guide-open").addEventListener("click",showGuide);
@@ -2749,9 +2760,9 @@ function openWeekdayEditor() {
     });
     $("week-fields").replaceChildren(...rows);
     $("week-error").hidden = true;
-    $("week-editor").showModal();
+    openModal($("week-editor"));
     rows[weekdayIndex()].open = true;
-    rows[weekdayIndex()].querySelector("summary").focus();
+    rows[weekdayIndex()].querySelector("summary")?.focus();
   };
   if (isParentLockEnabled()) {
     showParentGate("settings", () => {
@@ -2865,7 +2876,7 @@ function initFeedback() {
     if ($("more-menu")?.open) $("more-menu").close();
     $("feedback-status").textContent = "";
     $("feedback-submit").disabled = false;
-    dlg.showModal();
+    openModal(dlg);
   };
 
   for (const id of ["open-feedback-card", "footer-feedback-open", "menu-feedback", "nudge-feedback-open"]) {

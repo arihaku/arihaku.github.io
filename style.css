@@ -102,6 +102,7 @@ input[type="checkbox"] {
   z-index: 10;
   border-bottom: 1px solid #e6eae4;
   background: rgba(255, 255, 255, .96);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   padding-top: env(safe-area-inset-top, 0px);
 }
@@ -275,29 +276,6 @@ body.child #home-return {
   color: var(--teal);
   font-weight: 700;
   font-size: .92rem;
-}
-#saved-boxes { margin-top: .55rem; }
-#saved-boxes summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  font-weight: 700;
-  font-size: .92rem;
-  color: var(--teal);
-  cursor: pointer;
-}
-#saved-box-list {
-  list-style: none;
-  display: grid;
-  gap: .45rem;
-  margin: .25rem 0 0;
-  padding: 0;
-}
-#saved-box-list button {
-  width: 100%;
-  text-align: left;
-  overflow-wrap: anywhere;
-  background: var(--paper);
 }
 
 .hero-actions {
@@ -997,6 +975,7 @@ body.child .cover-button .picture::after { width: 40px; height: 40px; font-size:
   margin: 1rem auto 0;
   padding: .6rem;
   background: rgba(255, 255, 255, .97);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid #c5dbd0;
   border-radius: 20px;
