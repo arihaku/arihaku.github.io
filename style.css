@@ -22,6 +22,14 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
 html:has(#quick-review:not([hidden])) {
   scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
 }
@@ -1567,10 +1575,11 @@ label.youtube-option { display: flex; align-items: center; gap: .6rem; min-heigh
 
 @media print {
   body { background: #fff; }
-  body > *:not(#viewer) { display: none !important; }
+  body:where(:has(#viewer)) > *:not(#viewer) { display: none !important; }
   #viewer[open] { position: static; margin: 0; padding: 0; width: 100%; max-width: none; max-height: none; background: #fff; overflow: visible; box-shadow: none; border: 0; }
   #viewer::backdrop, #viewer .close, #player, #watch, #viewer-add, .play .actions, .dialog-picture { display: none !important; }
   body.child #viewer .play, .play { display: block; background: #fff; break-inside: avoid; border: 1px solid #aaa; }
+  body.printing-cards #viewer { display: none !important; }
   body.printing-cards #print-preview[open] { display: block !important; position: static; margin: 0; padding: 0; width: 100%; max-width: none; max-height: none; overflow: visible; box-shadow: none; border: 0; }
   #print-preview::backdrop, #print-preview > :not(#print-pages) { display: none; }
   .print-sheet { gap: 6mm; margin: 0; break-after: page; break-inside: avoid; grid-template-rows: repeat(2, 120mm); }

@@ -251,19 +251,26 @@ function startAddingToFolder(folderId) {
   showLibrary();
 }
 
+function clampName(value, max = 30) {
+  return Array.from(String(value ?? "").trim())
+    .filter(ch => ch.length > 1 || ch.charCodeAt(0) < 0xD800 || ch.charCodeAt(0) > 0xDFFF)
+    .slice(0, max)
+    .join("");
+}
+
 function buildFolderShareUrl(name, ids) {
   const base = ["https:", "http:"].includes(location.protocol)
     ? location.origin + location.pathname
     : "https://oyakotube.com/";
   const url = new URL(base);
   url.searchParams.set("openExternalBrowser", "1");
-  const safeName = (name || "マイフォルダ").trim().slice(0, 30);
+  const safeName = clampName(name || "マイフォルダ", 30);
   url.hash = "cards=" + ids.join(",") + (safeName ? "&name=" + encodeURIComponent(safeName) : "");
   return url.href;
 }
 
 function buildLineShareUrl(name, ids) {
-  const safeName = (name || "マイフォルダ").trim().slice(0, 30) || "マイフォルダ";
+  const safeName = clampName(name || "マイフォルダ", 30) || "マイフォルダ";
   const shareUrl = buildFolderShareUrl(safeName, ids);
   const shareText = `おやこチューブで作った「${safeName}」（${ids.length}本）のフォルダを送るね！保存すると、選んだ順にカードが並ぶよ。`;
   return `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
@@ -610,7 +617,7 @@ $("create-first-folder-btn").onclick = openCreateFolderDialog;
 $("create-folder-close").onclick = () => $("create-folder-dialog").close();
 $("create-folder-form").addEventListener("submit", event => {
   event.preventDefault();
-  const name = $("new-folder-name").value.trim();
+  const name = clampName($("new-folder-name").value, 30);
   if (!name) return;
   const existing = preferences.baskets?.length ? structuredClone(preferences.baskets) : [];
   const newFolder = {id: makeId(), name, cards: [], family: []};
@@ -662,7 +669,7 @@ function openSaveFolderDialog(ids) {
   openModal($("save-folder-dialog"));
 }
 function savePicksToNewFolder(handToChild) {
-  const name = $("save-new-folder-name").value.trim() || autoBoxName(pendingSaveIds);
+  const name = clampName($("save-new-folder-name").value, 30) || autoBoxName(pendingSaveIds);
   const existing = preferences.baskets?.length ? structuredClone(preferences.baskets) : [];
   const newFolder = {id: makeId(), name, cards: [...new Set(pendingSaveIds)], family: []};
   existing.push(newFolder);
@@ -1941,7 +1948,7 @@ function showOrganizer(targetFolderId = null) {
 }
 $("basket-select").addEventListener("change",()=>movePicks(Number($("basket-select").value)));
 $("basket-name").addEventListener("input",()=>{
-  const name = $("basket-name").value.trim() || "マイフォルダ";
+  const name = clampName($("basket-name").value, 30) || "マイフォルダ";
   basketDrafts[draftIndex].name = name;
   if ($("basket-select").options[draftIndex]) $("basket-select").options[draftIndex].textContent = name;
 });
@@ -2459,7 +2466,7 @@ function showSharedCards() {
     cleanShareUrlParams();
     return false;
   }
-  const rawName = (params.get("name") || "").trim().slice(0, 30);
+  const rawName = clampName(params.get("name") || "", 30);
   const sharedName = rawName || "共有されたフォルダ";
   cleanShareUrlParams();
   const uniqueIds = [...new Set(cardsParam.split(",").map(s => s.trim()).filter(Boolean))];
