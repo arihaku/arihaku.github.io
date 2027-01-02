@@ -698,6 +698,25 @@ $("save-new-folder-form").addEventListener("submit", event => {
   savePicksToNewFolder(true);
 });
 
+const homeFeaturedIds = ["2iAu2j49Fe4", "Ixc4ajY2HJw", "CaqHOvgAnO0", "fN1Cyr0ZK9M", "hTqtGJwsJVE", "GnVLJowv6eU"];
+function homePickVideos() {
+  const hidden = new Set(preferences.hiddenChannels ?? []);
+  const curated = homeFeaturedIds
+    .map(id => videos.find(v => v.id === id && canHandOver(v) && !hidden.has(v.channel)))
+    .filter(Boolean);
+  if (curated.length >= 6) return curated.slice(0, 6);
+  const picked = new Set(curated.map(v => v.id));
+  for (const v of videos) {
+    if (curated.length >= 6) break;
+    if (v.source !== "original" && canHandOver(v) && !hidden.has(v.channel) && !picked.has(v.id)) {
+      curated.push(v);
+      picked.add(v.id);
+    }
+  }
+  if (!curated.length) return videos.filter(canHandOver).slice(0, 6);
+  return curated;
+}
+
 function render() {
   document.body.classList.toggle("child", Boolean(preferences.childMode));
   renderToday();
@@ -711,8 +730,8 @@ function render() {
   $("menu-open").hidden = Boolean(preferences.childMode);
   const catalogFailed = !$("catalog-error").hidden;
   $("home-library").hidden = catalogFailed || Boolean(preferences.childMode);
-  const originals = videos.filter(v=>v.source==="original");
-  $("home-picks").replaceChildren(...(preferences.childMode ? [] : originals.map(v=>renderVideoCard(v,false,true))));
+  const featuredPicks = preferences.childMode ? [] : homePickVideos();
+  $("home-picks").replaceChildren(...featuredPicks.map(v=>renderVideoCard(v,false,true)));
   $("home-availability").textContent = "サムネイルを押すと再生。「＋ 選ぶ」でフォルダにまとめられます。";
   $("guide-start").disabled = catalogFailed;
   $("guide-sample").disabled = catalogFailed;

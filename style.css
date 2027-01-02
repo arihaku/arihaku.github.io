@@ -590,8 +590,8 @@ body.child #home-return {
 }
 #home-picks {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: .85rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 #home-picks .card { padding: .48rem; }
 #home-picks .cover-button { background: transparent; border-radius: 12px; }

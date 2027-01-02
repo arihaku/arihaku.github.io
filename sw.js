@@ -1,5 +1,5 @@
-const name = "oyako-v75";
-const files = ["./","./index.html","./style.css?v=74","./app.js?v=74","./videos.json?v=54","./app.webmanifest","./favicon.ico","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
+const name = "oyako-v76";
+const files = ["./","./index.html","./style.css?v=76","./app.js?v=76","./videos.json?v=54","./app.webmanifest","./favicon.ico","./icon.svg","./pictures.jpg","./pocket-hero.jpg","./felt-cards.jpg","./donuts.mp4","./shapes.mp4","./more-pictures.jpg","./kana-ri.mp4","./wash-hands.mp4","./balloons.mp4","./seed-story.mp4"];
 files.push("./synapusyu-shimajiro.html","./about.html","./ouchieigo.html","./hamigaki.html","./outing.html","./no-related.html","./counting.html","./shapes.html","./colors.html","./finish.html","./privacy.html","./reading.css","./reading.css?v=49");
 files.push("./apple-touch-icon.png","./icon-192.png","./icon-512.png");
 files.push("./plays-1.jpg","./plays-2.jpg","./plays-3.jpg");
